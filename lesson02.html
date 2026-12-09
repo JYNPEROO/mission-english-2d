@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L02 · Two Clubs, One Thursday｜45 分钟情景课</title>
+<style>
+  :root{
+    --cream:#F5EFE4; --paper:#FFFDF8; --navy:#2E4057; --navy-2:#1F2E40;
+    --brick:#E07A5F; --brick-2:#C9654C; --sage:#81B29A; --sage-2:#5E9179;
+    --sand:#E8DCC8; --muted:#7A7468; --line:#DDD2BE;
+    --shadow:0 18px 40px rgba(46,64,87,.12);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(circle at 12% 0%, rgba(224,122,95,.10), transparent 30%),
+      radial-gradient(circle at 88% 8%, rgba(129,178,154,.14), transparent 34%),
+      var(--cream);
+    color:var(--navy);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.55;
+    min-height:100vh;
+  }
+  button{font-family:inherit}
+  .wrap{max-width:1400px;margin:0 auto;padding:18px 22px 56px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:10px 16px;margin:0 -6px 18px;
+    background:rgba(255,253,248,.92);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 8px 24px rgba(46,64,87,.07);
+  }
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 320px}
+  .brand .mark{
+    width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.5px;
+   }
+  .brand b{display:block;font-size:14px;line-height:1.1;white-space:nowrap}
+  .brand span{display:block;font-size:11.5px;color:var(--muted)}
+
+  .timer{
+    display:flex;align-items:center;gap:10px;margin-left:auto;
+    background:var(--navy);color:#fff;border-radius:16px;padding:8px 14px 8px 8px;
+    box-shadow:0 10px 24px rgba(46,64,87,.24);
+  }
+  .timer .dial{
+    width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--sage) var(--p,100%), rgba(255,255,255,.16) 0);
+    position:relative;flex:none;
+  }
+  .timer .dial::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--navy)}
+  .timer .digits{position:relative;font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;letter-spacing:.4px}
+  .timer .lab{font-size:10.5px;color:#B9C6D6;letter-spacing:.8px;text-transform:uppercase}
+  .timer.warn{background:#8C3B2A}
+  .timer.warn .dial::before{background:#8C3B2A}
+  .timer.over{animation:pulse 1s infinite}
+  @keyframes pulse{50%{transform:scale(1.03)}}
+  .tbtns{display:flex;gap:6px}
+  .tbtn{
+    border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);color:#fff;
+    border-radius:10px;padding:8px 11px;font-size:12.5px;cursor:pointer;font-weight:600;
+  }
+  .tbtn:hover{background:rgba(255,255,255,.20)}
+  .tbtn.primary{background:var(--brick);border-color:var(--brick)}
+  .tbtn.primary:hover{background:var(--brick-2)}
+
+  .progress{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .pdot{
+    display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:5px 10px;font-size:11.5px;color:var(--muted);cursor:pointer;
+  }
+  .pdot i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+  .pdot.on{color:var(--navy);border-color:var(--navy);font-weight:700}
+  .pdot.on i{background:var(--brick)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    margin:8px 0 16px;
+  }
+  .eyebrow{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--brick);font-weight:800}
+  h1{font-size:clamp(26px,3.2vw,42px);line-height:1.08;margin:6px 0 6px;letter-spacing:-.8px}
+  h1 em{font-style:normal;color:var(--brick)}
+  .sub{color:var(--muted);font-size:13.5px;max-width:700px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .badge{font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;color:var(--muted)}
+  .badge b{color:var(--navy)}
+  .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;
+    padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 rgba(46,64,87,.06)
+  }
+  .btn:hover{border-color:var(--navy);transform:translateY(-1px)}
+  .btn.accent{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn.accent:hover{background:var(--navy-2)}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+  @media (max-width:1080px){.layout{grid-template-columns:1fr}}
+
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    background:var(--paper);box-shadow:var(--shadow);
+  }
+  .scene-bg{position:absolute;inset:0;z-index:0}
+  .scene-bg img{width:100%;height:100%;object-fit:cover;display:block}
+  .scene-bg .fallback{position:absolute;inset:0}
+  .scene-bg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,253,248,.18) 0%,rgba(255,253,248,.55) 52%,rgba(255,253,248,.96) 100%)}
+  .s1 .fallback{background:
+      linear-gradient(180deg,#CFE3EA 0%,#E9F0E8 48%,#D9CDB8 49%,#C9B99E 100%);}
+  .s2 .fallback{background:
+      linear-gradient(180deg,#EAD9C4 0%,#E5CBB0 46%,#C9A987 47%,#B39272 100%);}
+  .s3 .fallback{background:
+      linear-gradient(180deg,#D8E2D5 0%,#E8E4D4 46%,#C9B79B 47%,#B7A184 100%);}
+  .s4 .fallback{background:
+      linear-gradient(180deg,#DDE6D7 0%,#E8E0CA 46%,#C7BCA0 47%,#B6A88A 100%);}
+  .stage-inner{position:relative;z-index:1;padding:20px 22px 22px;min-height:540px;display:flex;flex-direction:column}
+  .stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .tabs{display:flex;gap:7px;flex-wrap:wrap}
+  .tab{
+    border:1px solid rgba(46,64,87,.22);background:rgba(255,253,248,.82);color:var(--navy);
+    border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-weight:700;
+  }
+  .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab small{opacity:.65;font-weight:500;margin-left:4px}
+  .stage-tools{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{
+    border:1px solid rgba(46,64,87,.22);background:rgba(255,253,248,.8);
+    border-radius:9px;padding:6px 10px;font-size:11.5px;cursor:pointer;color:var(--navy);font-weight:600;
+  }
+  .chip:hover{background:#fff}
+  .placeholder-note{
+    position:absolute;right:14px;top:64px;z-index:3;font-size:10.5px;color:#6B6255;
+    background:rgba(255,253,248,.82);border:1px dashed rgba(46,64,87,.28);border-radius:8px;padding:3px 7px;
+  }
+
+  .scene-meta{margin:16px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;max-width:880px}
+  @media (max-width:680px){.scene-meta{grid-template-columns:1fr}}
+  .meta-item{font-size:12px;color:var(--muted);background:rgba(255,253,248,.72);border-left:3px solid var(--sage);padding:6px 10px;border-radius:0 8px 8px 0}
+  .meta-item b{display:block;color:var(--brick);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1px}
+
+  /* dialogue */
+  .dialogue{margin-top:10px;display:flex;flex-direction:column;gap:12px;max-width:980px}
+  .line{display:flex;gap:11px;align-items:flex-start}
+  .line.student{flex-direction:row-reverse}
+  .avatar{
+    width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;position:relative;
+    background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;
+    border:2px solid rgba(255,255,255,.8);box-shadow:0 4px 10px rgba(46,64,87,.16);margin-top:2px;
+  }
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+  .line.student .avatar{background:var(--brick)}
+  .bubble{
+    background:rgba(255,253,248,.96);border:1px solid rgba(46,64,87,.10);
+    border-radius:16px 16px 16px 5px;padding:11px 14px 10px;box-shadow:0 6px 16px rgba(46,64,87,.08);
+    max-width:min(720px,82%);
+  }
+  .line.student .bubble{border-radius:16px 16px 5px 16px;background:#FFF8F1;border-color:rgba(224,122,95,.25)}
+  .who{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .who b{color:var(--navy);letter-spacing:.3px}
+  .line.student .who b{color:var(--brick)}
+  .en{font-size:clamp(16px,1.35vw,19px);line-height:1.45;color:var(--navy-2);font-weight:500}
+  .line.student .en{font-weight:600}
+  .mini{
+    border:0;background:transparent;color:var(--muted);font-size:11px;cursor:pointer;padding:2px 4px;border-radius:6px;
+  }
+  .mini:hover{background:rgba(46,64,87,.08);color:var(--navy)}
+  .answer-area{margin-top:4px}
+  .answer-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .reveal{
+    border:1px dashed rgba(224,122,95,.55);background:#fff;color:var(--brick-2);
+    border-radius:9px;padding:5px 10px;font-size:12px;cursor:pointer;font-weight:700;
+  }
+  .reveal:hover{background:#FFF1EA}
+  .answer-text{display:none;margin-top:8px;background:#fff;border-left:3px solid var(--brick);padding:8px 10px;border-radius:0 8px 8px 0}
+  .answer-text.show{display:block}
+  .answer-text .t{font-size:16px;font-weight:700;color:var(--navy-2)}
+  .variant{display:none;margin-top:7px;font-size:13.5px;color:var(--muted)}
+  .variant.show{display:block}
+  .variant b{color:var(--sage-2);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;margin-right:6px}
+  .vbtn{border:0;background:rgba(129,178,154,.18);color:#3E6B58;border-radius:8px;padding:4px 8px;font-size:11.5px;cursor:pointer;font-weight:700}
+  .rec-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .mic{
+    width:34px;height:34px;border-radius:50%;border:1px solid rgba(46,64,87,.18);background:#fff;
+    cursor:pointer;display:grid;place-items:center;font-size:15px;color:var(--navy);flex:none;
+  }
+  .mic:hover{border-color:var(--brick);color:var(--brick)}
+  .mic.rec{background:var(--brick);color:#fff;border-color:var(--brick);animation:pulse 1s infinite}
+  .rec-hint{font-size:11px;color:var(--muted)}
+  .rec-row audio{height:32px;max-width:230px}
+
+  .npc-only{font-size:12px;color:var(--muted);margin:10px 0 0}
+  .stage-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+  .close-line{font-size:12.5px;color:var(--muted);font-style:italic;max-width:760px}
+  .nextbtn{background:var(--brick);color:#fff;border:0;border-radius:11px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:13px}
+  .nextbtn:hover{background:var(--brick-2)}
+
+  /* caption + cast */
+  .subtitle{
+    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;
+    width:max-content;max-width:min(760px,78%);padding:9px 16px;border-radius:12px;
+    background:rgba(24,35,30,.58);backdrop-filter:blur(8px);
+    color:#fff;font-size:15px;line-height:1.45;text-align:center;
+    opacity:0;transition:opacity .18s;pointer-events:none;
+    box-shadow:0 8px 22px rgba(0,0,0,.16);
+  }
+  .subtitle.show{opacity:1}
+  .subtitle b{display:block;font-size:9.5px;letter-spacing:.14em;color:#F0C99B;text-transform:uppercase;margin-bottom:1px}
+  .subtitle span{display:block;text-wrap:balance}
+  .cast-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .cast-layer img{
+    position:absolute;right:2%;bottom:0;height:92%;max-width:46%;
+    object-fit:contain;object-position:bottom right;
+    opacity:0;transition:opacity .25s;filter:drop-shadow(-10px 14px 24px rgba(46,64,87,.18));
+  }
+  .cast-layer img.on{opacity:1}
+  .stage.has-cast .dialogue,.stage.has-cast .scene-meta{max-width:min(700px,63%)}
+  .turn-meter{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+  .turn-meter b{color:var(--navy);font-variant-numeric:tabular-nums}
+  .line.done .who::after{content:"✓";color:var(--sage-2);font-weight:800;margin-left:2px}
+  .pacing{display:flex;flex-direction:column;gap:5px;margin:2px 0 8px}
+  .pace-row{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:baseline;font-size:12px;color:var(--muted)}
+  .pace-row b{color:var(--brick);font-variant-numeric:tabular-nums;font-size:11.5px}
+  .pace-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:4px}
+  .keys{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7}
+  @media (max-width:760px){
+    .subtitle{max-width:88%;bottom:12px;font-size:13.5px;padding:8px 12px}
+    .cast-layer img{height:70%;max-width:54%;right:-2%}
+    .stage.has-cast .dialogue,.stage.has-cast .scene-meta{max-width:100%}
+  }
+
+  /* ---------- side ---------- */
+  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px}
+  @media (max-width:1080px){.side{position:static}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 20px rgba(46,64,87,.06)}
+  .card h3{margin:0 0 8px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--brick)}
+  .card p{margin:0;font-size:12.5px;color:var(--muted)}
+  .words{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .wcard{
+    perspective:600px;height:64px;cursor:pointer;
+  }
+  .wcard .inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+  .wcard.flip .inner{transform:rotateY(180deg)}
+  .wcard .face{
+    position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px 6px;text-align:center;
+    border:1px solid var(--line);background:#fff;
+  }
+  .wcard .front b{font-size:11.5px;line-height:1.15;color:var(--navy)}
+  .wcard .front span{font-size:9.5px;color:var(--muted);margin-top:2px}
+  .wcard .back{transform:rotateY(180deg);background:var(--navy);color:#fff;border-color:var(--navy)}
+  .wcard .back b{font-size:11px}
+  .wcard .back span{font-size:9px;color:#C9D4E2;margin-top:2px;line-height:1.2}
+
+  .tasks{display:flex;flex-direction:column;gap:7px}
+  .task{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;cursor:pointer;color:var(--navy)}
+  .task input{margin-top:3px;accent-color:var(--sage-2);width:15px;height:15px}
+  .task.done span{text-decoration:line-through;color:var(--muted)}
+
+  .flow{font-size:12px;color:var(--muted)}
+  .flow summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:12.5px}
+  .flow ol{margin:8px 0 0;padding-left:18px}
+  .flow li{margin:4px 0}
+  .flow b{color:var(--brick);font-variant-numeric:tabular-nums}
+
+  /* ---------- 返回 / 情景对话 ---------- */
+  .navback{
+    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;
+  }
+  .navback:hover{border-color:var(--brick);color:var(--brick)}
+  .mode-btn{background:var(--brick)!important;border-color:var(--brick)!important;color:#fff!important}
+  .mode-btn:hover{background:var(--brick-2)!important}
+
+  /* ---------- 沉浸式情景对话 ---------- */
+  .immersive{position:fixed;inset:0;z-index:300;display:none;background:#0b1310;color:#fff;overflow:hidden}
+  body.immersion-open{overflow:hidden}
+  body.immersion-open .immersive{display:block}
+  .im-bg{position:absolute;inset:0;background:#0b1310}
+  .im-bg img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.78);transform:scale(1.02)}
+  .im-bg .im-veil{position:absolute;inset:0;background:
+    linear-gradient(180deg,rgba(8,15,12,.35) 0%,rgba(8,15,12,.08) 38%,rgba(8,15,12,.72) 100%),
+    radial-gradient(80% 60% at 25% 45%,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+  .im-top{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;gap:14px;padding:16px 22px;flex-wrap:wrap}
+  .im-top a{color:#fff;text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 11px;backdrop-filter:blur(8px)}
+  .im-top a:hover{background:rgba(255,255,255,.22)}
+  .im-scene{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-right:auto}
+  .im-tools{display:flex;gap:7px;flex-wrap:wrap}
+  .im-tools button{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+  .im-tools button:hover{background:rgba(255,255,255,.22)}
+  .im-tools button.on{background:var(--brick);border-color:var(--brick)}
+  .im-cast{position:absolute;left:4%;bottom:0;height:78%;width:38%;z-index:2;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+  .im-cast img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.42));animation:imIn .5s ease both}
+  .im-mono{width:220px;height:300px;border-radius:24px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:72px;font-weight:900;color:rgba(255,255,255,.55);letter-spacing:.04em}
+  .im-bottom{position:absolute;left:50%;bottom:5.5%;transform:translateX(-50%);width:min(920px,92%);z-index:5;background:rgba(12,20,16,.74);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 20px 14px;backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .im-speaker{color:#F0A58F;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+  .im-text{font-size:clamp(18px,2.2vw,27px);line-height:1.45;font-weight:650;margin:6px 0 12px;min-height:2.9em;color:#fff;text-wrap:pretty}
+  .im-text.you{color:#FFE9D8}
+  .im-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .im-bar button{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);color:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .im-bar button:hover{background:rgba(255,255,255,.20)}
+  .im-bar button:disabled{opacity:.35;cursor:not-allowed}
+  .im-bar .im-next{background:var(--brick);border-color:var(--brick);margin-left:auto}
+  .im-progress{font-size:12px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+  .im-hint{font-size:11px;color:rgba(255,255,255,.5);margin-left:4px}
+  @keyframes imIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media(max-width:760px){
+    .im-cast{left:0;width:52%;height:62%;opacity:.55}
+    .im-bottom{bottom:3%;padding:14px 14px 12px;width:94%}
+    .im-text{font-size:18px;min-height:3.2em}
+    .im-top{padding:10px 12px;gap:8px}
+    .im-scene{display:none}
+    .im-mono{width:120px;height:170px;font-size:40px}
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.2);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- print ---------- */
+  @media print{
+    .topbar,.side,.hero-actions,.stage-tools,.rec-row,.reveal{display:none!important}
+    .layout{display:block}
+    .stage{box-shadow:none}
+    .answer-text{display:block!important}
+  }
+
+  /* voice check */
+  .voice{border:1px solid rgba(46,64,87,.25);background:#fff;color:var(--navy);border-radius:999px;padding:7px 11px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .voice:hover{border-color:var(--brick);color:var(--brick)}
+  .voice.listening{background:var(--brick);border-color:var(--brick);color:#fff;animation:pulse 1.1s infinite}
+  .voice-box{display:none;margin-top:9px;padding:10px 12px;border:1px dashed rgba(46,64,87,.28);border-radius:12px;background:#fffdf8;font-size:12px;line-height:1.5}
+  .voice-box.show{display:block}
+  .vstatus{color:var(--muted);font-size:12px}
+  .vstatus.err{color:#9B2C2C}
+  .vtrans{min-height:18px;color:var(--ink);font-size:13px;margin-top:3px}
+  .vtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .vscore{border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;letter-spacing:.04em}
+  .vscore.ok{background:#E8F5EE;color:#1E6B43}
+  .vscore.no{background:#FDECEA;color:#9B2C2C}
+  .vheard{margin-top:6px;color:#333;font-size:13px;line-height:1.5;word-break:break-word}
+  .vmiss{margin-top:5px;color:var(--muted);font-size:11.5px}
+  .vactions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .vactions button{border:1px solid rgba(46,64,87,.18);background:#fff;color:var(--navy);border-radius:8px;padding:5px 9px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+  .vactions button:hover{border-color:var(--brick);color:var(--brick)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="navback" href="index.html">← 课程目录</a>
+    <div class="brand">
+      <div class="mark">L02</div>
+      <div><b>MISSION ENGLISH · 2D 情景课</b><span>第 2 课 / 12 · 45 分钟</span></div>
+    </div>
+
+    <div class="progress" id="progress">
+      <button class="pdot on" data-phase="0"><i></i>热身</button>
+      <button class="pdot" data-phase="1"><i></i>Scene 1</button>
+      <button class="pdot" data-phase="2"><i></i>Scene 2</button>
+      <button class="pdot" data-phase="3"><i></i>Scene 3</button>
+      <button class="pdot" data-phase="4"><i></i>产出</button>
+    </div>
+
+    <div class="timer" id="timer">
+      <div class="dial" id="dial"><div class="digits" id="digits">45:00</div></div>
+      <div>
+        <div class="lab">课堂计时</div>
+        <div class="tbtns">
+          <button class="tbtn primary" id="startBtn">开始</button>
+          <button class="tbtn" id="pauseBtn">暂停</button>
+          <button class="tbtn" id="addBtn">+1 分</button>
+          <button class="tbtn" id="setBtn">设定</button>
+          <button class="tbtn" id="resetBtn">重置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Mission M02 · 必修第一册 · Unit 1 Teenage Life · A2</div>
+      <h1>Two Clubs, <em>One Thursday</em></h1>
+      <div class="sub">在同一个周四报名合唱团和机器人社，并在截止前把时间表谈成。三幕 24 个学生轮，逐句开口。</div>
+      <div class="badges">
+        <span class="badge"><b>3</b> 场景</span>
+        <span class="badge"><b>24</b> 学生轮</span>
+        <span class="badge"><b>12</b> 核心词</span>
+        <span class="badge"><b>45:00</b> 计时</span>
+        <span class="badge">语音识别 · 逐句判定</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn accent mode-btn" id="immersionBtn">▶ 进入情景对话</button>
+      <button class="btn" id="showAllBtn">显示全部答句</button>
+      <button class="btn" id="hideAllBtn">收起答句</button>
+      <button class="btn" id="speakSceneBtn">朗读本幕 NPC</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <main class="stage" id="stage">
+      <div class="scene-bg" id="sceneBg">
+        <div class="fallback"></div>
+        <img id="bgImg" alt="" style="display:none">
+        <div class="veil"></div>
+      </div>
+      <div class="cast-layer" id="castLayer"></div>
+      <div class="stage-inner">
+        <div class="stage-top">
+          <div class="tabs" id="tabs"></div>
+          <div class="stage-tools">
+            <button class="chip" id="prevScene">← 上一幕</button>
+            <button class="chip" id="nextScene">下一幕 →</button>
+            <button class="chip" id="subToggle">字幕 开</button>
+          </div>
+        </div>
+
+        <div class="scene-meta" id="sceneMeta"></div>
+        <div class="dialogue" id="dialogue"></div>
+
+        <div class="stage-foot">
+          <div class="close-line" id="closeLine"></div>
+          <div class="turn-meter" id="turnMeter">本幕 <b>0</b>/8 · 全课 <b>0</b>/24</div>
+          <button class="nextbtn" id="nextLineBtn">下一句（→）</button>
+        </div>
+      </div>
+      <div class="subtitle" id="subtitle"><b id="subWho">NPC</b><span id="subText"></span></div>
+    </main>
+
+    <aside class="side">
+      <div class="card">
+        <h3>本课任务</h3>
+        <div class="tasks" id="tasks">
+          <label class="task"><input type="checkbox"><span>问清 club fair, east hall 的位置</span></label>
+          <label class="task"><input type="checkbox"><span>完成：sign up for a Thursday club before the five o&#x27;clock deadline</span></label>
+          <label class="task"><input type="checkbox"><span>处理：the printed form is full of template placeholders, and only one Thursday club is allowed</span></label>
+          <label class="task"><input type="checkbox"><span>用 3 个目标词各说一句</span></label>
+          <label class="task"><input type="checkbox"><span>60 秒产出：book the pitch for the class team and keep the choir place</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="wordTitle">12 个核心词 · 点卡翻面</h3>
+        <div class="words" id="words"></div>
+      </div>
+
+      <div class="card">
+        <h3>45 分钟节奏</h3>
+        <div class="pacing">
+          <div class="pace-row"><b>0–3</b><span>热身：读 3 个任务，先猜本课卡在哪</span></div>
+          <div class="pace-row"><b>3–15</b><span>Scene 1：8 轮，先听 NPC，再逐句说</span></div>
+          <div class="pace-row"><b>15–27</b><span>Scene 2：8 轮，换角色、换说法</span></div>
+          <div class="pace-row"><b>27–39</b><span>Scene 3：8 轮，处理规则冲突</span></div>
+          <div class="pace-row"><b>39–45</b><span>产出：60 秒复述 + 出门条</span></div>
+        </div>
+        <p class="pace-note">24 轮 × 约 1.5 分钟 + 9 分钟热身/产出 ≈ 45 分钟。每幕 8 轮未说完，不自动跳幕。</p>
+        <p class="keys">快捷键：<b>空格</b> 开始/暂停计时 · <b>→</b> 下一句 · <b>S</b> 显示全部答句 · <b>Esc</b> 收起全部</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="immersive" id="immersive" aria-hidden="true">
+  <div class="im-bg">
+    <img id="imBg" alt="">
+    <div class="im-veil"></div>
+  </div>
+  <div class="im-cast" id="imCast"></div>
+  <div class="im-top">
+    <a href="index.html">← 课程目录</a>
+    <div class="im-scene" id="imScene">Scene 1</div>
+    <div class="im-tools">
+      <button id="imMusic" type="button">♪ 音乐</button>
+      <button id="imAuto" type="button">▶ 自动</button>
+      <button id="imExit" type="button">退出</button>
+    </div>
+  </div>
+  <div class="im-bottom">
+    <div class="im-speaker" id="imSpeaker">WREN</div>
+    <div class="im-text" id="imText"></div>
+    <div class="im-bar">
+      <button id="imPrev" type="button">← 上一句</button>
+      <span class="im-progress" id="imProgress">1 / 16</span>
+      <span class="im-hint">空格下一句 · Esc 退出</span>
+      <button class="im-next" id="imNext" type="button">继续 →</button>
+    </div>
+  </div>
+  <audio id="imBgm" loop preload="none"></audio>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="voice.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ================= data ================= */
+  let totalSeconds = 45 * 60;
+
+  const CAST = {
+  "Dilan Ross": {
+    "color": "#2E4057",
+    "img": "assets/chars/L02_CH01_dilan_ross_neutral.webp",
+    "role": "student activities office clerk",
+    "bust": ""
+  }
+};
+
+  const SCENES = [
+  {
+    "no": 1,
+    "name": "The Table With Two Lists",
+    "short": "club fair",
+    "bg": "assets/bg/L02_BG01_placeholder.webp",
+    "place": "club fair, east hall",
+    "goal": "sign up for a Thursday club before the five o'clock deadline",
+    "obstacle": "the printed form is full of template placeholders, and only one Thursday club is allowed",
+    "close": "Dilan writes \"choir\" on the list and slides Form 12 across the table.",
+    "lines": [
+      {
+        "n": "You are late, freshman. The sign-up table closes at five."
+      },
+      {
+        "y": "I ran from the bus, so where do I sign?"
+      },
+      {
+        "n": "Here. But the printer left a line that says sign up for something."
+      },
+      {
+        "y": "It is confusing, so does that mean a club name?"
+      },
+      {
+        "n": "No, the template broke. Ignore it and write your name."
+      },
+      {
+        "y": "Actually I want two clubs, the choir and the robotics team."
+      },
+      {
+        "n": "One Thursday club only. That is teenage life here, and every teenager knows it."
+      },
+      {
+        "y": "Two clubs on one Thursday is a real challenge for me."
+      },
+      {
+        "n": "Two graduates quit in June, so two places opened. The choir attracts freshmen, and robotics is full."
+      },
+      {
+        "y": "I prefer to keep both, so is there a solution before five?"
+      },
+      {
+        "n": "Form 12 moves a club to another day, and it needs two signatures by four tomorrow."
+      },
+      {
+        "y": "Then which club do you recommend for a beginner like me?"
+      },
+      {
+        "n": "The choir. It is suitable for a beginner, and every generation sings there."
+      },
+      {
+        "y": "I might be attracted to robots, but the choir is my home."
+      },
+      {
+        "n": "Then write your name. The editor of the school paper wants a photo later."
+      },
+      {
+        "y": "So the content of the form is only my name, right?"
+      }
+    ],
+    "npc": "Dilan Ross"
+  },
+  {
+    "no": 2,
+    "name": "Twenty Minutes in Room 4",
+    "short": "music block key desk",
+    "bg": "assets/bg/L02_BG02_placeholder.webp",
+    "place": "music block key desk, ground floor",
+    "goal": "book a piano room and record a trial tape before Friday",
+    "obstacle": "the youth choir has Room B, the ballet class takes Room 4 at six, and the key comes with a forty-yuan deposit",
+    "close": "Dilan hands over a brass key with the number 4 scratched on it.",
+    "lines": [
+      {
+        "n": "Key desk. Make it quick, I lock up at six."
+      },
+      {
+        "y": "I need a piano room for the choir trial tonight."
+      },
+      {
+        "n": "The youth choir has Room B until seven, and the ballet class has Room 4 at six."
+      },
+      {
+        "y": "Then give me any slot before six, because I am not picky."
+      },
+      {
+        "n": "Room 4, four forty to five. Twenty minutes, and the key is your responsibility."
+      },
+      {
+        "y": "I will keep it in my bag and focus on one song."
+      },
+      {
+        "n": "The advanced choir sings at eight, so book in advance next time."
+      },
+      {
+        "y": "I only need one room for tonight, not far in advance."
+      },
+      {
+        "n": "Lose the key and you pay forty yuan. Write the title and topic here."
+      },
+      {
+        "y": "The title is \"Paper Boats\", and the topic is leaving home."
+      },
+      {
+        "n": "Do not confuse the verses. An adult must be in the building."
+      },
+      {
+        "y": "I am confused about the high note in the second line."
+      },
+      {
+        "n": "Breathe low, then sing it twice. Our tuner is an expert at high notes."
+      },
+      {
+        "y": "Then an expert can show me where to breathe in that line."
+      },
+      {
+        "n": "Extra noise is not allowed. I am the volunteer at the door tonight."
+      },
+      {
+        "y": "I am addicted to singing, so I will keep the noise down."
+      }
+    ],
+    "npc": "NPC"
+  },
+  {
+    "no": 3,
+    "name": "The Pitch Is Not Free at Seven",
+    "short": "sports office window",
+    "bg": "assets/bg/L02_BG03_placeholder.webp",
+    "place": "sports office window, beside the football pitch",
+    "goal": "book the pitch for the class team and keep the choir place",
+    "obstacle": "the pitch is taken at seven, the only free hour is five to six, and the choir starts at six thirty",
+    "close": "Dilan stamps the pitch sheet, and the stamp reads \"17:00-18:00\".",
+    "lines": [
+      {
+        "n": "Sports office. Pitch bookings only, and I close at five."
+      },
+      {
+        "y": "I need the pitch on Thursday at seven for my class team."
+      },
+      {
+        "n": "Seven is gone. The year two team has it until eight."
+      },
+      {
+        "y": "So when is it free, because we only need one hour?"
+      },
+      {
+        "n": "Five to six is free, but you must clean up by six ten."
+      },
+      {
+        "y": "Five to six works, because my choir starts at six thirty."
+      },
+      {
+        "n": "The choir freshman with the full schedule. You are responsible for the keys."
+      },
+      {
+        "y": "I want to be responsible for the pitch as well, not just the keys."
+      },
+      {
+        "n": "Being responsible means the keys, the nets, and good behaviour."
+      },
+      {
+        "y": "Then my team can clean up and carry the cones back to the shed."
+      },
+      {
+        "n": "Cones and nets, and the shed key comes back to me by six."
+      },
+      {
+        "y": "Weak movement is why we need the practice, obviously."
+      },
+      {
+        "n": "Fine. Five to six, no studs, and one adult stays on the grass."
+      },
+      {
+        "y": "What about the form for the club move, and does one adult stay?"
+      },
+      {
+        "n": "Form 12, office by Friday at four, signed by both leaders."
+      },
+      {
+        "y": "Then I have one day to find two signatures."
+      }
+    ],
+    "npc": "NPC"
+  }
+];
+
+  const WORDS = [
+  [
+    "prefer",
+    "vt. 较喜欢",
+    "Use this word in your own sentence."
+  ],
+  [
+    "suitable for",
+    "对……适合的",
+    "Use this word in your own sentence."
+  ],
+  [
+    "actually",
+    "adv. 事实上；的确",
+    "Use this word in your own sentence."
+  ],
+  [
+    "challenge",
+    "n. & vt. 挑战；艰巨任务；怀疑；向……挑战",
+    "Use this word in your own sentence."
+  ],
+  [
+    "freshman",
+    "n. （大学或高中）一年级新生",
+    "Use this word in your own sentence."
+  ],
+  [
+    "confusing",
+    "adj. 难以理解的；不清楚的",
+    "Use this word in your own sentence."
+  ],
+  [
+    "recommend",
+    "vt. 建议；推荐；介绍",
+    "Use this word in your own sentence."
+  ],
+  [
+    "quit",
+    "vi. & vt. 停止；戒掉；离开（工作职位、学校等）",
+    "Use this word in your own sentence."
+  ],
+  [
+    "responsibility",
+    "n. 责任；义务",
+    "Use this word in your own sentence."
+  ],
+  [
+    "solution",
+    "n. 解决办法；答案",
+    "Use this word in your own sentence."
+  ],
+  [
+    "schedule",
+    "n. & vt. 工作计划；日程安排；安排；预定",
+    "Use this word in your own sentence."
+  ],
+  [
+    "focus on",
+    "集中；特别关注",
+    "Use this word in your own sentence."
+  ]
+];
+
+  /* ================= dom ================= */
+  const $ = (s) => document.querySelector(s);
+  const stage = $("#stage");
+  const bgImg = $("#bgImg");
+  const tabs = $("#tabs");
+  const meta = $("#sceneMeta");
+  const dialogue = $("#dialogue");
+  const closeLine = $("#closeLine");
+  const digits = $("#digits");
+  const dial = $("#dial");
+  const timerBox = $("#timer");
+  const toastEl = $("#toast");
+  const LESSON_ID = (document.querySelector(".mark")?.textContent || "L01").trim();
+  const PROGRESS_KEY = "me2d_progress_" + LESSON_ID;
+  const TIMER_KEY = "me2d_timer_min";
+  const SUB_KEY = "me2d_sub_on";
+
+  let done = new Set();
+  let subOn = true;
+  let subTimer = null;
+  const subEl = $("#subtitle"), subWho = $("#subWho"), subText = $("#subText");
+
+  function loadProgress(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+      if (raw && Array.isArray(raw.done)) done = new Set(raw.done);
+      return raw && Number.isInteger(raw.scene) ? Math.max(0, Math.min(2, raw.scene)) : 0;
+    } catch(e){ return 0; }
+  }
+  function saveProgress(){
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({scene: sceneIndex, done: Array.from(done)})); } catch(e){}
+  }
+  function markDone(id){
+    if (!id) return;
+    done.add(id);
+    const el = document.getElementById(id);
+    if (el) el.classList.add("done");
+    saveProgress();
+    updateMeter();
+  }
+  function updateMeter(){
+    const s = SCENES[sceneIndex];
+    if (!s) return;
+    const ids = s.lines.map((l, i) => l.y ? "y" + sceneIndex + "_" + i : null).filter(Boolean);
+    const inScene = ids.filter(id => done.has(id)).length;
+    $("#turnMeter").innerHTML = "本幕 <b>" + inScene + "</b>/" + ids.length + " · 全课 <b>" + done.size + "</b>/24";
+  }
+  function setSubtitle(text, who){
+    if (!subOn || !text){ subEl.classList.remove("show"); return; }
+    subWho.textContent = who || "NPC";
+    subText.textContent = text;
+    subEl.classList.add("show");
+    clearTimeout(subTimer);
+    subTimer = setTimeout(() => subEl.classList.remove("show"), 9000);
+  }
+  function applySubToggle(){
+    if (!subOn) subEl.classList.remove("show");
+    $("#subToggle").textContent = "字幕 " + (subOn ? "开" : "关");
+  }
+  function loadSub(){
+    try { subOn = localStorage.getItem(SUB_KEY) !== "0"; } catch(e){ subOn = true; }
+  }
+
+  let sceneIndex = 0;
+  let currentRec = null;       // {lineEl, recorder, stream, chunks}
+  let currentVoice = null;     // {id, ctrl, btn, box}
+  let speaking = false;
+  let authCtx = null;
+
+  /* ================= toast ================= */
+  let toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  /* ================= timer ================= */
+  let remaining = totalSeconds;
+  let tick = null;
+  let running = false;
+
+  function fmt(s){
+    s = Math.max(0, Math.round(s));
+    const m = Math.floor(s / 60), sec = s % 60;
+    return String(m).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
+  }
+  function paintTimer(){
+    digits.textContent = fmt(remaining);
+    const p = Math.max(0, Math.min(1, remaining / Math.max(1, totalSeconds)));
+    dial.style.setProperty("--p", (p * 100).toFixed(2) + "%");
+    timerBox.classList.toggle("warn", remaining <= 300);
+    timerBox.classList.toggle("over", remaining <= 0);
+  }
+  function startTimer(){
+    if (running) return;
+    if (remaining <= 0) remaining = totalSeconds;
+    running = true;
+    ensureAudio();
+    tick = setInterval(() => {
+      remaining -= 1;
+      paintTimer();
+      if (remaining === 0){
+        stopTimer();
+        beep(3);
+        toast("时间到：收尾，不拖堂。");
+      }
+    }, 1000);
+    paintTimer();
+  }
+  function stopTimer(){
+    running = false;
+    clearInterval(tick);
+    tick = null;
+  }
+  function resetTimer(){
+    stopTimer();
+    remaining = totalSeconds;
+    paintTimer();
+  }
+  function addMinute(){
+    remaining = Math.min(3600, remaining + 60);
+    paintTimer();
+    toast("加 1 分钟，剩余 " + fmt(remaining));
+  }
+  function setDuration(min, silent){
+    min = Math.max(1, Math.min(60, Math.round(min)));
+    totalSeconds = min * 60;
+    remaining = totalSeconds;
+    stopTimer();
+    paintTimer();
+    try { localStorage.setItem(TIMER_KEY, String(min)); } catch(e){}
+    if (!silent) toast("倒计时设为 " + min + " 分钟");
+  }
+  function loadTimer(){
+    let min = 45;
+    try { min = parseFloat(localStorage.getItem(TIMER_KEY) || "45"); } catch(e){}
+    if (!isFinite(min) || min < 1 || min > 60) min = 45;
+    totalSeconds = min * 60;
+    remaining = totalSeconds;
+  }
+  function ensureAudio(){
+    if (!authCtx){
+      try { authCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+    }
+    if (authCtx && authCtx.state === "suspended") authCtx.resume();
+  }
+  function beep(times){
+    if (!authCtx) return;
+    for (let i = 0; i < times; i++){
+      const o = authCtx.createOscillator(), g = authCtx.createGain();
+      const t = authCtx.currentTime + i * 0.28;
+      o.type = "sine"; o.frequency.value = 660;
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(g); g.connect(authCtx.destination);
+      o.start(t); o.stop(t + 0.24);
+    }
+  }
+
+  $("#startBtn").onclick = startTimer;
+  $("#pauseBtn").onclick = () => { stopTimer(); toast("已暂停"); };
+  $("#resetBtn").onclick = () => { resetTimer(); toast("回到 " + fmt(totalSeconds)); };
+  $("#setBtn").onclick = () => {
+    const cur = Math.round(totalSeconds / 60);
+    const v = prompt("设置倒计时（1–60 分钟，当前 " + cur + " 分钟）：", String(cur));
+    if (v === null) return;
+    const n = parseInt(v, 10);
+    if (!isFinite(n) || n < 1 || n > 60){ toast("请输入 1–60 之间的整数分钟"); return; }
+    setDuration(n);
+  };
+  $("#addBtn").onclick = addMinute;
+
+  /* ================= speech ================= */
+  function pickVoice(){
+    if (!("speechSynthesis" in window)) return null;
+    const vs = speechSynthesis.getVoices();
+    return vs.find(v => /en-GB/i.test(v.lang)) ||
+           vs.find(v => /en-US/i.test(v.lang)) ||
+           vs.find(v => /^en/i.test(v.lang)) || null;
+  }
+  function speak(text, btn){
+    if (!("speechSynthesis" in window)){ toast("当前浏览器不支持朗读。"); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB"; u.rate = 0.88; u.pitch = 1;
+    const v = pickVoice(); if (v) u.voice = v;
+    if (btn){ btn.textContent = "■"; u.onend = () => { btn.textContent = "▶"; }; }
+    speechSynthesis.speak(u);
+  }
+  function stopSpeak(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); speaking = false; }
+  function speakScene(){
+    const s = SCENES[sceneIndex];
+    const npcLines = s.lines.filter(l => l.n).map(l => l.n);
+    if (!("speechSynthesis" in window)){ toast("当前浏览器不支持朗读。"); return; }
+    stopSpeak(); speaking = true;
+    let i = 0;
+    const next = () => {
+      if (!speaking || i >= npcLines.length) { speaking = false; return; }
+      const u = new SpeechSynthesisUtterance(npcLines[i++]);
+      u.lang = "en-GB"; u.rate = 0.88;
+      const v = pickVoice(); if (v) u.voice = v;
+      u.onend = next;
+      speechSynthesis.speak(u);
+    };
+    next();
+    toast("朗读本幕 NPC：" + s.short);
+  }
+
+  /* ================= render ================= */
+  function avatarFor(name, cls){
+    const c = name === "you"
+      ? {color:"#E07A5F", img:"", role:""}
+      : (CAST[name] || {color:"#2E4057", img:"", role:""});
+    const initial = name === "you" ? "ME" : name.split(" ").map(x => x[0]).join("").slice(0,2).toUpperCase();
+    return '<div class="avatar ' + (cls || "") + '" style="background:' + c.color + '">' +
+           '<span>' + initial + '</span>' +
+           '<img src="' + c.img + '" alt="" onerror="this.remove()">' +
+           '</div>';
+  }
+
+  function npcNameForScene(i){
+    const s = SCENES[i];
+    return (s && s.npc) || "NPC";
+  }
+
+  function renderCast(){
+    const layer = $("#castLayer");
+    const name = npcNameForScene(sceneIndex);
+    const c = CAST[name];
+    layer.innerHTML = "";
+    stage.classList.remove("has-cast");
+    if (!c || !c.bust) return;
+    const img = document.createElement("img");
+    img.alt = "";
+    img.src = c.bust;
+    img.onload = () => { img.classList.add("on"); stage.classList.add("has-cast"); };
+    img.onerror = () => { img.remove(); stage.classList.remove("has-cast"); };
+    layer.appendChild(img);
+  }
+
+  function renderTabs(){
+    tabs.innerHTML = SCENES.map((s, i) =>
+      '<button class="tab ' + (i === sceneIndex ? "on" : "") + '" data-i="' + i + '">' +
+      "Scene " + s.no + "<small>" + s.short + "</small></button>"
+    ).join("");
+    tabs.querySelectorAll(".tab").forEach(b => b.onclick = () => switchScene(+b.dataset.i));
+  }
+
+  function renderMeta(){
+    const s = SCENES[sceneIndex];
+    meta.innerHTML =
+      '<div class="meta-item"><b>Place</b>' + s.place + '</div>' +
+      '<div class="meta-item"><b>Goal</b>' + s.goal + '</div>' +
+      '<div class="meta-item" style="border-left-color:#E07A5F"><b>Obstacle</b>' + s.obstacle + '</div>' +
+      '<div class="meta-item" style="border-left-color:#2E4057"><b>Your job</b>先自己说，再看参考；点麦克风逐句录。</div>';
+  }
+
+  function renderDialogue(){
+    const s = SCENES[sceneIndex];
+    const npcName = npcNameForScene(sceneIndex);
+    let html = '';
+    let studentNo = 0;
+    s.lines.forEach((l, i) => {
+      if (l.n){
+        html += '<div class="line npc" data-i="' + i + '">' +
+          avatarFor(npcName) +
+          '<div class="bubble"><div class="who"><b>' + npcName + '</b><span>' + (CAST[npcName]?.role || "") + '</span>' +
+          '<button class="mini speak" data-i="' + i + '" title="朗读这句">▶</button></div>' +
+          '<div class="en" lang="en">' + l.n + '</div></div></div>';
+      } else {
+        studentNo++;
+        const id = "y" + sceneIndex + "_" + i;
+        const isDone = done.has(id);
+        html += '<div class="line student' + (isDone ? " done" : "") + '" data-i="' + i + '" id="' + id + '">' +
+          avatarFor("you","") +
+          '<div class="bubble"><div class="who"><b>YOU</b><span>你的回答 · 第 ' + studentNo + ' 句</span></div>' +
+          '<div class="answer-area">' +
+            '<div class="answer-actions">' +
+              '<button class="reveal" data-target="' + id + '">看参考答句</button>' +
+              (l.v ? '<button class="vbtn" data-target="' + id + '">变体</button>' : '') +
+              '<span class="rec-hint">先自己说</span>' +
+            '</div>' +
+            '<div class="answer-text' + (isDone ? " show" : "") + '"><div class="t" lang="en">' + l.y + '</div>' +
+              (l.v ? '<div class="variant"><b>Another way</b><span lang="en">' + l.v + '</span></div>' : '') +
+            '</div>' +
+            '<div class="rec-row">' +
+              '<button class="voice" data-line="' + id + '">🎤 语音</button>' +
+              '<button class="mic" data-line="' + id + '" title="录这一句">🎙</button>' +
+              '<span class="rec-hint">点“语音”逐句说；点麦克风只录音</span>' +
+            '</div>' +
+            '<div class="voice-box" data-box="' + id + '"></div>' +
+          '</div></div></div>';
+      }
+    });
+    dialogue.innerHTML = html;
+    closeLine.textContent = s.close;
+    const firstNpc = s.lines.find(l => l.n);
+    if (firstNpc) setSubtitle(firstNpc.n, npcName);
+
+    dialogue.querySelectorAll(".speak").forEach(b => {
+      b.onclick = () => speak(SCENES[sceneIndex].lines[+b.dataset.i].n, b);
+    });
+    dialogue.querySelectorAll(".reveal").forEach(b => {
+      b.onclick = () => {
+        const el = document.getElementById(b.dataset.target);
+        const t = el.querySelector(".answer-text");
+        const on = t.classList.toggle("show");
+        b.textContent = on ? "收起答句" : "看参考答句";
+        if (on) markDone(b.dataset.target);
+      };
+    });
+    dialogue.querySelectorAll(".vbtn").forEach(b => {
+      b.onclick = () => {
+        const el = document.getElementById(b.dataset.target);
+        const v = el.querySelector(".variant");
+        const on = v.classList.toggle("show");
+        b.style.opacity = on ? ".55" : "1";
+      };
+    });
+    dialogue.querySelectorAll(".mic").forEach(b => {
+      b.onclick = () => toggleRecord(b.dataset.line, b);
+    });
+    dialogue.querySelectorAll(".voice").forEach(b => {
+      b.onclick = () => toggleVoice(b.dataset.line, b);
+    });
+    dialogue.querySelectorAll(".line").forEach(n => {
+      n.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        const t = n.querySelector(".en");
+        if (!t) return;
+        setSubtitle(t.textContent.trim(), n.classList.contains("student") ? "YOU" : npcName);
+      });
+    });
+    updateMeter();
+  }
+
+  function paintBg(){
+    const s = SCENES[sceneIndex];
+    stage.className = "stage s" + (sceneIndex + 1);
+    bgImg.style.display = "none";
+    bgImg.onload = () => { bgImg.style.display = "block"; };
+    bgImg.onerror = () => { bgImg.style.display = "none"; };
+    bgImg.src = s.bg;
+    if (bgImg.complete && bgImg.naturalWidth) bgImg.style.display = "block";
+  }
+
+  function switchScene(i, silent){
+    if (i < 0 || i >= SCENES.length) return;
+    stopSpeak();
+    stopRecording();
+    stopVoice();
+    sceneIndex = i;
+    renderTabs();
+    renderMeta();
+    renderDialogue();
+    renderCast();
+    paintBg();
+    setPhase(i);
+    saveProgress();
+    window.scrollTo({top: 0, behavior: "smooth"});
+    if (!silent) toast("Scene " + SCENES[i].no + " · " + SCENES[i].short);
+  }
+
+  function setPhase(i){
+    document.querySelectorAll(".pdot").forEach((b, k) => b.classList.toggle("on", k === Math.min(4, i)));
+  }
+  document.querySelectorAll(".pdot").forEach(b => {
+    b.onclick = () => {
+      const p = +b.dataset.phase;
+      if (p <= 2) switchScene(p);
+      else { setPhase(p); toast(p === 3 ? "Scene 3 在学习中心" : "产出：9:05 迟到 60 秒"); }
+    };
+  });
+
+  /* ================= words ================= */
+  function renderWords(){
+    $("#words").innerHTML = WORDS.map(([w, pos, ex]) =>
+      '<div class="wcard" tabindex="0"><div class="inner">' +
+      '<div class="face front"><b>' + w + '</b><span>点一下看释义</span></div>' +
+      '<div class="face back"><b>' + w + '</b><span>' + pos + '<br>' + ex + '</span></div>' +
+      '</div></div>'
+    ).join("");
+    $("#words").querySelectorAll(".wcard").forEach(c => {
+      const flip = () => c.classList.toggle("flip");
+      c.onclick = flip;
+      c.onkeydown = (e) => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); flip(); } };
+    });
+  }
+
+  /* ================= tasks ================= */
+  document.querySelectorAll("#tasks input").forEach(cb => {
+    cb.onchange = () => cb.closest(".task").classList.toggle("done", cb.checked);
+  });
+
+  /* ================= show all ================= */
+  $("#showAllBtn").onclick = () => {
+    document.querySelectorAll(".answer-text").forEach(t => t.classList.add("show"));
+    document.querySelectorAll(".reveal").forEach(b => b.textContent = "收起答句");
+    toast("已显示全部参考答句");
+  };
+  $("#hideAllBtn").onclick = () => {
+    document.querySelectorAll(".answer-text").forEach(t => t.classList.remove("show"));
+    document.querySelectorAll(".variant").forEach(v => v.classList.remove("show"));
+    document.querySelectorAll(".reveal").forEach(b => b.textContent = "看参考答句");
+  };
+  $("#speakSceneBtn").onclick = speakScene;
+  $("#subToggle").onclick = () => {
+    subOn = !subOn;
+    try { localStorage.setItem(SUB_KEY, subOn ? "1" : "0"); } catch(e){}
+    applySubToggle();
+    if (subOn){
+      const s = SCENES[sceneIndex];
+      const l = s.lines.find(x => x.n);
+      if (l) setSubtitle(l.n, npcNameForScene(sceneIndex));
+    }
+    toast(subOn ? "字幕已开（半透明，不挡脸）" : "字幕已关");
+  };
+
+  $("#prevScene").onclick = () => switchScene(sceneIndex - 1);
+  $("#nextScene").onclick = () => switchScene(sceneIndex + 1);
+
+  function revealNext(){
+    const nodes = [...dialogue.querySelectorAll(".line.student")];
+    const first = nodes.find(n => !done.has(n.id));
+    if (first){
+      if (!first.querySelector(".answer-text.show")) first.querySelector(".reveal").click();
+      first.scrollIntoView({behavior:"smooth", block:"center"});
+    } else if (sceneIndex < SCENES.length - 1){
+      switchScene(sceneIndex + 1);
+    } else {
+      toast("本课 24 轮已完成；用 60 秒复述三幕，再收尾。");
+    }
+  }
+  $("#nextLineBtn").onclick = revealNext;
+
+
+  /* ================= immersion ================= */
+  let imLines = [], imIndex = 0, imAuto = false, imAutoTimer = null, imBgmOn = false;
+  const imBgm = $("#imBgm");
+  imBgm.src = "assets/audio/bgm/" + LESSON_ID + ".mp3";
+
+  function imBuild(){
+    imLines = [];
+    const s = SCENES[sceneIndex];
+    s.lines.forEach((l) => {
+      if (l.n) imLines.push({who:"npc", text:l.n});
+      if (l.y) imLines.push({who:"you", text:l.y});
+    });
+  }
+
+  function imRender(){
+    if (!imLines.length) imBuild();
+    const s = SCENES[sceneIndex];
+    const line = imLines[Math.min(imIndex, imLines.length - 1)];
+    const npc = npcNameForScene(sceneIndex);
+    const c = CAST[npc];
+
+    $("#imScene").textContent = "Scene " + s.no + " · " + s.short;
+    $("#imBg").src = s.bg;
+    $("#imBg").style.display = "block";
+
+    const cast = $("#imCast");
+    cast.innerHTML = "";
+    if (c && c.bust){
+      const img = document.createElement("img");
+      img.alt = npc;
+      img.src = c.bust;
+      img.onerror = () => { img.remove(); };
+      cast.appendChild(img);
+    } else {
+      const mono = document.createElement("div");
+      mono.className = "im-mono";
+      mono.textContent = (npc || "N").slice(0, 2).toUpperCase();
+      cast.appendChild(mono);
+    }
+
+    $("#imSpeaker").textContent = line.who === "you" ? "YOU" : npc.toUpperCase();
+    $("#imText").textContent = line.text;
+    $("#imText").className = "im-text" + (line.who === "you" ? " you" : "");
+    $("#imProgress").textContent = (imIndex + 1) + " / " + imLines.length;
+    $("#imPrev").disabled = imIndex === 0 && sceneIndex === 0;
+    $("#imNext").textContent = (imIndex >= imLines.length - 1 && sceneIndex >= SCENES.length - 1) ? "完成" : "继续 →";
+  }
+
+  function imNext(){
+    if (imIndex < imLines.length - 1){
+      imIndex++;
+    } else if (sceneIndex < SCENES.length - 1){
+      switchScene(sceneIndex + 1, true);
+      imBuild();
+      imIndex = 0;
+    } else {
+      imStopAuto();
+      toast("三幕完成。可以退出，用 60 秒复述一遍。");
+      return;
+    }
+    imRender();
+  }
+
+  function imPrev(){
+    if (imIndex > 0){
+      imIndex--;
+    } else if (sceneIndex > 0){
+      switchScene(sceneIndex - 1, true);
+      imBuild();
+      imIndex = imLines.length - 1;
+    }
+    imRender();
+  }
+
+  function imStopAuto(){
+    imAuto = false;
+    clearInterval(imAutoTimer);
+    imAutoTimer = null;
+    $("#imAuto").classList.remove("on");
+    $("#imAuto").textContent = "▶ 自动";
+  }
+
+  function imToggleAuto(){
+    if (imAuto) { imStopAuto(); return; }
+    imAuto = true;
+    $("#imAuto").classList.add("on");
+    $("#imAuto").textContent = "❚❚ 自动";
+    imAutoTimer = setInterval(imNext, 3400);
+  }
+
+  function imToggleMusic(){
+    if (imBgmOn){
+      imBgm.pause();
+      imBgmOn = false;
+      $("#imMusic").classList.remove("on");
+      $("#imMusic").textContent = "♪ 音乐";
+      return;
+    }
+    imBgm.volume = 0.32;
+    imBgm.play().then(() => {
+      imBgmOn = true;
+      $("#imMusic").classList.add("on");
+      $("#imMusic").textContent = "♪ 音乐开";
+    }).catch(() => {
+      $("#imMusic").textContent = "♪ 无 BGM";
+      toast("把 " + LESSON_ID + ".mp3 放进 assets/audio/bgm/ 就有背景音乐。");
+    });
+  }
+
+  function enterImmersion(){
+    imBuild();
+    imIndex = 0;
+    document.body.classList.add("immersion-open");
+    $("#immersive").setAttribute("aria-hidden", "false");
+    imRender();
+    if (imBgm.paused) imToggleMusic();
+  }
+
+  function exitImmersion(){
+    imStopAuto();
+    document.body.classList.remove("immersion-open");
+    $("#immersive").setAttribute("aria-hidden", "true");
+    imBgm.pause();
+    imBgmOn = false;
+    $("#imMusic").classList.remove("on");
+    $("#imMusic").textContent = "♪ 音乐";
+  }
+
+  $("#immersionBtn").onclick = enterImmersion;
+  $("#imExit").onclick = exitImmersion;
+  $("#imNext").onclick = imNext;
+  $("#imPrev").onclick = imPrev;
+  $("#imAuto").onclick = imToggleAuto;
+  $("#imMusic").onclick = imToggleMusic;
+
+  /* ================= voice check ================= */
+  function esc(s){
+    return String(s || "").replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function stopVoice(){
+    if (!currentVoice) return;
+    const v = currentVoice;
+    currentVoice = null;
+    v.btn.classList.remove("listening");
+    v.btn.textContent = "🎤 语音";
+    try { v.ctrl.stop(); } catch(e) {}
+  }
+
+  function toggleVoice(id, btn){
+    if (currentVoice && currentVoice.id === id) { stopVoice(); return; }
+    if (currentVoice) stopVoice();
+    startVoice(id, btn);
+  }
+
+  function startVoice(id, btn){
+    const line = document.getElementById(id);
+    if (!line) return;
+    if (!window.VoiceCheck || !VoiceCheck.supported()){
+      toast("这个浏览器不支持语音识别，请用 Chrome / Edge");
+      return;
+    }
+    const answer = line.querySelector(".answer-text .t");
+    const variant = line.querySelector(".variant span");
+    const box = line.querySelector(".voice-box");
+    const expected = answer ? answer.textContent.trim() : "";
+    const variants = variant ? [variant.textContent.trim()] : [];
+    box.classList.add("show");
+    box.innerHTML = '<div class="vstatus">正在听… 说完停 1 秒自动判定</div><div class="vtrans"></div>';
+    btn.classList.add("listening");
+    btn.textContent = "■ 停止";
+
+    function reset(){
+      btn.classList.remove("listening");
+      btn.textContent = "🎤 语音";
+      if (currentVoice && currentVoice.id === id) currentVoice = null;
+    }
+
+    const ctrl = VoiceCheck.listen({
+      expected: expected,
+      variants: variants,
+      onUpdate: function(u){
+        const t = box.querySelector(".vtrans");
+        if (t) t.textContent = u.transcript || "…";
+      },
+      onError: function(err){
+        reset();
+        const msg = err === "not-allowed" ? "麦克风没被允许：点地址栏的锁，允许麦克风后再试。" :
+                    err === "unsupported" ? "这个浏览器不支持语音识别，请用 Chrome / Edge。" :
+                    "没听清（" + err + "），再点一次语音。";
+        box.innerHTML = '<div class="vstatus err">' + msg + "</div>";
+      },
+      onResult: function(res){
+        reset();
+        if (res.pass) markDone(id);
+        renderVoiceResult(box, res, id, btn);
+      }
+    });
+    if (!ctrl){ reset(); return; }
+    currentVoice = {id: id, ctrl: ctrl, btn: btn, box: box};
+  }
+
+  function renderVoiceResult(box, res, id, btn){
+    const pct = Math.round(res.score * 100);
+    const miss = (res.missing || []).slice(0, 6);
+    box.classList.add("show");
+    box.innerHTML =
+      '<div class="vtop"><span class="vscore ' + (res.pass ? "ok" : "no") + '">' +
+        (res.pass ? "✓ 通过" : "再试一次") + " · " + pct +
+      '</span><span class="vstatus">' + (res.pass ? "关键词和数字都对上了" : "识别到 " + pct + " 分") + '</span></div>' +
+      '<div class="vheard">' + (esc(res.transcript) || "（没有听到英文）") + '</div>' +
+      '<div class="vmiss">' + (res.pass ? "可以点“看参考答句”对照。" : "还差：" + (miss.length ? esc(miss.join(" / ")) : "关键信息")) + '</div>' +
+      '<div class="vactions"><button class="vretry">再说一次</button><button class="vshow">看参考答句</button><button class="vedit">修正识别文本</button></div>';
+
+    box.querySelector(".vretry").onclick = function(){ startVoice(id, btn); };
+    box.querySelector(".vshow").onclick = function(){
+      const r = document.getElementById(id);
+      const reveal = r ? r.querySelector(".reveal") : null;
+      if (reveal) reveal.click();
+    };
+    box.querySelector(".vedit").onclick = function(){
+      const t = prompt("把识别文本改成你实际说的英文：", res.transcript || "");
+      if (t === null) return;
+      const line = document.getElementById(id);
+      const variant = line ? line.querySelector(".variant span") : null;
+      const expected = line ? (line.querySelector(".answer-text .t") || {}).textContent || "" : "";
+      const r = VoiceCheck.score(t, expected, variant ? [variant.textContent.trim()] : []);
+      renderVoiceResult(box, r, id, btn);
+    };
+  }
+
+  /* ================= recording ================= */
+  function stopRecording(){
+    if (!currentRec) return;
+    const {recorder, stream, btn} = currentRec;
+    try { recorder.stop(); } catch(e){}
+    stream.getTracks().forEach(t => t.stop());
+    btn.classList.remove("rec");
+    btn.textContent = "🎙";
+    currentRec = null;
+  }
+  async function toggleRecord(id, btn){
+    if (currentRec && currentRec.id === id){ stopRecording(); return; }
+    if (currentRec) stopRecording();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      toast("此浏览器不支持录音，请用 Chrome/Edge，并通过 localhost 打开。");
+      return;
+    }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    } catch(e){
+      toast("麦克风未授权或不可用：请允许麦克风，并用 http://localhost 打开。");
+      return;
+    }
+    let mime = "";
+    if (window.MediaRecorder){
+      mime = ["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(m => MediaRecorder.isTypeSupported(m)) || "";
+    }
+    if (!window.MediaRecorder){ stream.getTracks().forEach(t=>t.stop()); toast("此浏览器不支持 MediaRecorder。"); return; }
+
+    const chunks = [];
+    const rec = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
+    currentRec = {id, recorder:rec, stream, btn, chunks};
+    btn.classList.add("rec"); btn.textContent = "■";
+
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const blob = new Blob(chunks, {type: mime || "audio/webm"});
+      const url = URL.createObjectURL(blob);
+      const line = document.getElementById(id);
+      const row = line.querySelector(".rec-row");
+      row.querySelectorAll("audio").forEach(a => a.remove());
+      const a = document.createElement("audio");
+      a.controls = true; a.src = url;
+      row.appendChild(a);
+      btn.classList.remove("rec"); btn.textContent = "🎙";
+      currentRec = null;
+      toast("已录好，点播放回听。");
+    };
+    rec.start();
+    toast("录音中……再点一次停止");
+  }
+
+  /* ================= keyboard ================= */
+  document.addEventListener("keydown", (e) => {
+    if (document.body.classList.contains("immersion-open")){
+      if (e.key === "Escape"){ exitImmersion(); return; }
+      if (e.key === "ArrowRight" || e.code === "Space"){ e.preventDefault(); imNext(); return; }
+      if (e.key === "ArrowLeft"){ e.preventDefault(); imPrev(); return; }
+    }
+    const tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
+    if (e.code === "Space"){ e.preventDefault(); running ? stopTimer() : startTimer(); }
+    else if (e.key === "ArrowRight"){
+      e.preventDefault();
+      revealNext();
+    }
+    else if (e.key.toLowerCase() === "s"){ $("#showAllBtn").click(); }
+    else if (e.key === "Escape"){ $("#hideAllBtn").click(); stopSpeak(); stopRecording(); }
+  });
+
+  /* ================= init ================= */
+  const startScene = loadProgress();
+  loadSub();
+  loadTimer();
+  renderTabs();
+  renderMeta();
+  renderDialogue();
+  renderCast();
+  paintBg();
+  renderWords();
+  const coreBadge = [...document.querySelectorAll(".badges .badge")].find(x => x.textContent.includes("核心词"));
+  if (coreBadge) coreBadge.innerHTML = "<b>" + WORDS.length + "</b> 核心词";
+  const wordTitle = $("#wordTitle");
+  if (wordTitle) wordTitle.textContent = WORDS.length + " 个核心词 · 点卡翻面";
+  paintTimer();
+  applySubToggle();
+  if (startScene > 0) switchScene(startScene, true);
+  if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+})();
+</script>
+</body>
+</html>
