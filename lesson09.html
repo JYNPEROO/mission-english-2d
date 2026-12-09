@@ -1,1539 +1,721 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L09 · Sleep Is a Skill｜45 分钟情景课</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L09 · 三幕实验课 | Sleep Is a Skill</title>
 <style>
-  :root{
-    --cream:#F5EFE4; --paper:#FFFDF8; --navy:#2E4057; --navy-2:#1F2E40;
-    --brick:#E07A5F; --brick-2:#C9654C; --sage:#81B29A; --sage-2:#5E9179;
-    --sand:#E8DCC8; --muted:#7A7468; --line:#DDD2BE;
-    --shadow:0 18px 40px rgba(46,64,87,.12);
-    --radius:20px;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:
-      radial-gradient(circle at 12% 0%, rgba(224,122,95,.10), transparent 30%),
-      radial-gradient(circle at 88% 8%, rgba(129,178,154,.14), transparent 34%),
-      var(--cream);
-    color:var(--navy);
-    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    line-height:1.55;
-    min-height:100vh;
-  }
-  button{font-family:inherit}
-  .wrap{max-width:1400px;margin:0 auto;padding:18px 22px 56px}
+:root{
+  --ink:#14221B; --ink2:#24382D; --cream:#F6F0E4; --paper:#EFE6D4;
+  --brick:#C9654A; --brick2:#A94E38; --sage:#7FA38F; --gold:#E4B363;
+  --line:rgba(20,34,27,.14); --shadow:0 22px 70px rgba(0,0,0,.38);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC",serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);overflow:hidden}
+button{font:inherit}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-  /* ---------- top bar ---------- */
-  .topbar{
-    position:sticky;top:0;z-index:20;
-    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-    padding:10px 16px;margin:0 -6px 18px;
-    background:rgba(255,253,248,.92);
-    backdrop-filter:blur(10px);
-    border:1px solid var(--line);border-radius:16px;
-    box-shadow:0 8px 24px rgba(46,64,87,.07);
-  }
-  .brand{display:flex;align-items:center;gap:10px;flex:0 0 320px}
-  .brand .mark{
-    width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;
-    display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.5px;
-   }
-  .brand b{display:block;font-size:14px;line-height:1.1;white-space:nowrap}
-  .brand span{display:block;font-size:11.5px;color:var(--muted)}
+/* ---------- start ---------- */
+.start{position:fixed;inset:0;z-index:80;display:grid;place-items:center;overflow:hidden;background:#09110D}
+.start-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.52);transform:scale(1.03)}
+.start-shade{position:absolute;inset:0;background:radial-gradient(60% 60% at 70% 45%,rgba(0,0,0,.05),rgba(5,10,8,.72) 78%),linear-gradient(90deg,rgba(5,10,8,.88),rgba(5,10,8,.22))}
+.start-actor{position:absolute;right:0;bottom:-2%;height:72%;opacity:.82;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.start-card{position:relative;z-index:2;justify-self:start;margin-left:6vw;width:min(680px,86vw);padding:42px 44px 34px;background:rgba(246,240,228,.96);color:var(--ink);border-radius:26px;box-shadow:var(--shadow)}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--brick);margin-bottom:12px}
+.start h1{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;margin:0 0 14px;letter-spacing:-.02em}
+.start h1 em{font-style:italic;color:var(--brick)}
+.start p{font-size:14px;line-height:1.85;color:#3C4A42;margin:0 0 20px;max-width:58ch}
+.start-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.start-meta span{font-size:11px;font-weight:700;background:#E9DFCC;border:1px solid #D8C9AE;color:#4B3F2F;border-radius:999px;padding:6px 10px}
+.start-btn{border:0;background:var(--brick);color:#fff;border-radius:14px;padding:14px 22px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(201,101,74,.3)}
+.start-btn:hover{background:var(--brick2);transform:translateY(-1px)}
+.start-note{display:block;margin-top:12px;font-size:11.5px;color:#6B6254;line-height:1.6}
 
-  .timer{
-    display:flex;align-items:center;gap:10px;margin-left:auto;
-    background:var(--navy);color:#fff;border-radius:16px;padding:8px 14px 8px 8px;
-    box-shadow:0 10px 24px rgba(46,64,87,.24);
-  }
-  .timer .dial{
-    width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
-    background:conic-gradient(var(--sage) var(--p,100%), rgba(255,255,255,.16) 0);
-    position:relative;flex:none;
-  }
-  .timer .dial::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--navy)}
-  .timer .digits{position:relative;font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;letter-spacing:.4px}
-  .timer .lab{font-size:10.5px;color:#B9C6D6;letter-spacing:.8px;text-transform:uppercase}
-  .timer.warn{background:#8C3B2A}
-  .timer.warn .dial::before{background:#8C3B2A}
-  .timer.over{animation:pulse 1s infinite}
-  @keyframes pulse{50%{transform:scale(1.03)}}
-  .tbtns{display:flex;gap:6px}
-  .tbtn{
-    border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);color:#fff;
-    border-radius:10px;padding:8px 11px;font-size:12.5px;cursor:pointer;font-weight:600;
-  }
-  .tbtn:hover{background:rgba(255,255,255,.20)}
-  .tbtn.primary{background:var(--brick);border-color:var(--brick)}
-  .tbtn.primary:hover{background:var(--brick-2)}
+/* ---------- app / stage ---------- */
+.app{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .35s}
+body.started .app{opacity:1;pointer-events:auto}
+body.started .start{display:none}
+.stage{position:absolute;inset:0;overflow:hidden;background:#0A120E}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.94) brightness(.72);transform:scale(1.02);transition:opacity .45s,transform 6s ease}
+.bg.fade{opacity:0}
+.veil{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(6,12,9,.58) 0%,rgba(6,12,9,.04) 32%,rgba(6,12,9,.20) 58%,rgba(6,12,9,.84) 100%),
+  radial-gradient(66% 58% at 28% 44%,rgba(0,0,0,0),rgba(0,0,0,.46))}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px clamp(14px,2.5vw,26px);background:linear-gradient(180deg,rgba(5,12,9,.72),rgba(5,12,9,0));flex-wrap:wrap}
+.navback{color:#fff;text-decoration:none;font-size:12px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 12px;backdrop-filter:blur(10px)}
+.navback:hover{background:rgba(255,255,255,.24)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:38px;height:38px;border-radius:12px;background:var(--brick);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.04em;flex:0 0 auto}
+.brand b{display:block;font-size:13px;line-height:1.2}
+.brand small{display:block;font-size:10.5px;color:rgba(255,255,255,.6);margin-top:1px}
+.scene-pill{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F4D7C8;background:rgba(201,101,74,.22);border:1px solid rgba(240,165,143,.4);border-radius:999px;padding:7px 10px}
+.topright{margin-left:auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.timer-btn,.icon-btn{border:1px solid rgba(255,255,255,.22);background:rgba(12,22,17,.46);color:#fff;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);white-space:nowrap}
+.timer-btn:hover,.icon-btn:hover{background:rgba(255,255,255,.18)}
+.timer-btn.low{color:#FFD2C2;border-color:rgba(255,150,120,.6)}
+.icon-btn.on{background:var(--brick);border-color:var(--brick)}
+.progress-line{position:absolute;top:0;left:0;right:0;z-index:25;height:3px;background:rgba(255,255,255,.12)}
+.progress-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--brick));transition:width .3s}
 
-  .progress{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-  .pdot{
-    display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
-    border-radius:999px;padding:5px 10px;font-size:11.5px;color:var(--muted);cursor:pointer;
-  }
-  .pdot i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
-  .pdot.on{color:var(--navy);border-color:var(--navy);font-weight:700}
-  .pdot.on i{background:var(--brick)}
+.loc{position:absolute;left:clamp(16px,3vw,34px);top:88px;z-index:9;max-width:min(400px,42vw);padding:12px 18px 13px 16px;border-left:2px solid var(--gold);border-radius:0 12px 12px 0;background:linear-gradient(90deg,rgba(7,13,10,.72),rgba(7,13,10,.34) 72%,transparent);backdrop-filter:blur(3px);text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.loc .eyebrow2{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#F0C99B}
+.loc h2{font-family:var(--serif);text-transform:capitalize;font-size:clamp(18px,2.2vw,28px);line-height:1.14;margin:5px 0 4px}
+.loc p{font-size:11.5px;line-height:1.55;margin:0;color:rgba(255,255,255,.72)}
+.actor{position:absolute;left:clamp(2%,5vw,8%);bottom:10vh;height:min(60vh,680px);width:auto;z-index:6;pointer-events:none;filter:drop-shadow(0 30px 38px rgba(0,0,0,.45));transition:opacity .25s,transform .35s}
+.actor img{display:block;height:100%;width:auto;max-width:none;animation:actorIn .45s ease both}
+.actor.out{opacity:0;transform:translateY(10px)}
+@keyframes actorIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mouth{position:absolute;left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh);transform:translate(-50%,-50%) scaleY(calc(.10 + var(--open,0) * .90));transform-origin:center;background:#3A1414;border-radius:50% 50% 46% 46%;opacity:0;overflow:hidden;box-shadow:0 0 0 1px rgba(70,20,20,.35);transition:opacity .12s}
+.actor.talking .mouth{opacity:.96}
+.mouth:before{content:"";position:absolute;left:2%;right:2%;top:0;height:36%;background:#F8E9DC}
+.mouth:after{content:"";position:absolute;left:24%;right:24%;bottom:0;height:38%;background:#B95A58;border-radius:50% 50% 0 0}
+.mouth-shadow{position:absolute;left:var(--mx);top:var(--my);width:calc(var(--mw) * 1.15);height:calc(var(--mh) * .75);transform:translate(-50%,-50%);background:rgba(40,10,10,.18);border-radius:50%;filter:blur(2px);opacity:0}
+.actor.talking .mouth-shadow{opacity:1}
 
-  /* ---------- hero ---------- */
-  .hero{
-    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
-    margin:8px 0 16px;
-  }
-  .eyebrow{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--brick);font-weight:800}
-  h1{font-size:clamp(26px,3.2vw,42px);line-height:1.08;margin:6px 0 6px;letter-spacing:-.8px}
-  h1 em{font-style:normal;color:var(--brick)}
-  .sub{color:var(--muted);font-size:13.5px;max-width:700px}
-  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .badge{font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;color:var(--muted)}
-  .badge b{color:var(--navy)}
-  .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{
-    border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;
-    padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 rgba(46,64,87,.06)
-  }
-  .btn:hover{border-color:var(--navy);transform:translateY(-1px)}
-  .btn.accent{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .btn.accent:hover{background:var(--navy-2)}
+/* subtitle + controls */
+.dock{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1040px,94vw);z-index:15;background:linear-gradient(180deg,rgba(9,17,13,.66),rgba(9,17,13,.86));border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.4);backdrop-filter:blur(14px);padding:12px 16px 10px}
+.speaker-row{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.speaker{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#F0A58F}
+.speaker.you{color:#9FD6B8}
+.speaker-role{font-size:10.5px;color:rgba(255,255,255,.55)}
+.line{font-family:var(--serif);font-size:clamp(17px,2.05vw,25px);line-height:1.5;letter-spacing:.002em;color:#FFF9F0;min-height:2.1em;text-wrap:pretty}
+.line.you{font-family:var(--sans);font-weight:650;color:#FFF1E3}
+.w{display:inline;border-radius:4px;padding:0 1px;transition:background .09s,color .09s}
+.w.said{color:rgba(255,255,255,.7)}
+.w.active{background:rgba(228,179,99,.3);color:#fff;box-shadow:0 1px 0 rgba(228,179,99,.6)}
+.line.you .w.active{background:rgba(127,163,143,.28)}
+.feedback{min-height:16px;font-size:12px;line-height:1.5;color:#F3C9B7;margin-top:2px}
+.feedback.ok{color:#A9E0C2}.feedback.bad{color:#FFC2B0}
+.controls{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ctrl{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.ctrl:hover{background:rgba(255,255,255,.18)}
+.ctrl:disabled{opacity:.35;cursor:not-allowed}
+.ctrl.main{background:var(--brick);border-color:var(--brick);margin-left:auto;padding:9px 18px}
+.ctrl.main:hover{background:var(--brick2)}
+.mic{border:0;width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#E07A5F,#B9503A);color:#fff;font-size:23px;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(201,101,74,.42);flex:0 0 auto;transition:transform .15s}
+.mic:hover{transform:translateY(-2px)}
+.mic.listening{animation:micPulse 1.15s infinite;background:linear-gradient(145deg,#E4B363,#C97E3C)}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(228,179,99,.55),0 10px 26px rgba(201,101,74,.35)}50%{box-shadow:0 0 0 14px rgba(228,179,99,0),0 10px 26px rgba(201,101,74,.35)}}
+.hint{font-size:11px;color:rgba(255,255,255,.55);line-height:1.45;flex:1 1 180px}
+.live{font-size:11.5px;color:#BFE3D0;min-height:16px;margin-top:4px}
+.live b{color:#fff}
+.fix-asr{border:0;background:none;color:#F0C99B;text-decoration:underline;font:inherit;cursor:pointer;padding:0 4px}
+.fix-input{width:min(360px,52vw);border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.24);color:#fff;border-radius:7px;padding:4px 7px;font:inherit;font-size:12px;margin:0 4px}
+.tmin{width:56px;border:1px solid #CBB99B;background:#fff;border-radius:8px;padding:6px;font-size:11.5px;color:#3F3325}
 
-  /* ---------- layout ---------- */
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
-  @media (max-width:1080px){.layout{grid-template-columns:1fr}}
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s}
+body.drawer-open .scrim{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:45;width:min(440px,92vw);background:var(--cream);color:var(--ink);transform:translateX(104%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+body.drawer-open .drawer{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.drawer-head b{font-family:var(--serif);font-size:20px}
+.close-x{border:0;background:#E7DCC8;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--ink)}
+.drawer-tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dtab{border:1px solid #D9CCB4;background:#F1E8D8;border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer;color:#4A3D2C}
+.dtab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.drawer-body{overflow:auto;padding:14px 18px 30px;flex:1}
+.dsec{display:none}.dsec.on{display:block}
+.dsec h3{font-family:var(--serif);font-size:16px;margin:6px 0 8px}
+.dsec p{font-size:12px;line-height:1.7;color:#5B5142;margin:0 0 12px}
+.script-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #DED2BD;cursor:pointer}
+.script-item:hover{background:#EFE5D4}
+.script-item .who{font-size:9.5px;font-weight:900;letter-spacing:.08em;color:var(--brick);flex:0 0 54px;padding-top:2px}
+.script-item .txt{font-size:12px;line-height:1.55;color:#2C3B31}
+.script-item.you .who{color:#4E7F68}
+.script-item.you .txt{color:#4C5A52}
+.word-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.word-card{background:#F1E7D5;border:1px solid #DCCCB2;border-radius:10px;padding:8px 9px}
+.word-card b{display:block;font-size:12.5px}
+.word-card small{display:block;font-size:10px;color:#6A5E4B;margin-top:2px;line-height:1.4}
+.task{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55;padding:7px 0;border-bottom:1px dashed #DED2BD}
+.task input{margin-top:2px;accent-color:var(--brick)}
+.timer-panel{background:#F1E7D5;border:1px solid #DCCCB2;border-radius:12px;padding:12px;margin-bottom:14px}
+.timer-panel .big{font-family:var(--serif);font-size:34px;font-variant-numeric:tabular-nums}
+.timer-panel .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.timer-panel button{border:1px solid #CBB99B;background:#fff;border-radius:8px;padding:6px 9px;font-size:11.5px;font-weight:800;cursor:pointer;color:#3F3325}
 
-  /* ---------- stage ---------- */
-  .stage{
-    position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
-    background:var(--paper);box-shadow:var(--shadow);
-  }
-  .scene-bg{position:absolute;inset:0;z-index:0}
-  .scene-bg img{width:100%;height:100%;object-fit:cover;display:block}
-  .scene-bg .fallback{position:absolute;inset:0}
-  .scene-bg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,253,248,.18) 0%,rgba(255,253,248,.55) 52%,rgba(255,253,248,.96) 100%)}
-  .s1 .fallback{background:
-      linear-gradient(180deg,#CFE3EA 0%,#E9F0E8 48%,#D9CDB8 49%,#C9B99E 100%);}
-  .s2 .fallback{background:
-      linear-gradient(180deg,#EAD9C4 0%,#E5CBB0 46%,#C9A987 47%,#B39272 100%);}
-  .s3 .fallback{background:
-      linear-gradient(180deg,#D8E2D5 0%,#E8E4D4 46%,#C9B79B 47%,#B7A184 100%);}
-  .s4 .fallback{background:
-      linear-gradient(180deg,#DDE6D7 0%,#E8E0CA 46%,#C7BCA0 47%,#B6A88A 100%);}
-  .stage-inner{position:relative;z-index:1;padding:20px 22px 22px;min-height:540px;display:flex;flex-direction:column}
-  .stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .tabs{display:flex;gap:7px;flex-wrap:wrap}
-  .tab{
-    border:1px solid rgba(46,64,87,.22);background:rgba(255,253,248,.82);color:var(--navy);
-    border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-weight:700;
-  }
-  .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .tab small{opacity:.65;font-weight:500;margin-left:4px}
-  .stage-tools{display:flex;gap:7px;flex-wrap:wrap}
-  .chip{
-    border:1px solid rgba(46,64,87,.22);background:rgba(255,253,248,.8);
-    border-radius:9px;padding:6px 10px;font-size:11.5px;cursor:pointer;color:var(--navy);font-weight:600;
-  }
-  .chip:hover{background:#fff}
-  .placeholder-note{
-    position:absolute;right:14px;top:64px;z-index:3;font-size:10.5px;color:#6B6255;
-    background:rgba(255,253,248,.82);border:1px dashed rgba(46,64,87,.28);border-radius:8px;padding:3px 7px;
-  }
+/* scene flash / end */
+.scene-flash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;opacity:0;background:rgba(7,13,10,.55);transition:opacity .25s}
+.scene-flash.show{opacity:1}
+.scene-flash div{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px 30px;text-align:center;box-shadow:var(--shadow);transform:translateY(8px);transition:.3s}
+.scene-flash.show div{transform:none}
+.scene-flash b{display:block;font-family:var(--serif);font-size:30px}
+.scene-flash span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brick);font-weight:900;margin-bottom:4px}
+.end{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(5,10,8,.78);padding:16px}
+.end.show{display:grid}
+.end-card{width:min(560px,94vw);background:var(--cream);color:var(--ink);border-radius:22px;padding:30px 30px 24px;box-shadow:var(--shadow)}
+.end-card h2{font-family:var(--serif);font-size:34px;margin:0 0 8px}
+.end-card p{font-size:13px;line-height:1.75;color:#4E5A51;margin:0 0 16px}
+.end-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.end-stats div{background:#EFE5D4;border-radius:10px;padding:10px}
+.end-stats b{display:block;font-size:22px;font-family:var(--serif)}
+.end-stats span{font-size:10px;color:#6C604D}
+.end-actions{display:flex;gap:8px;flex-wrap:wrap}
+.end-actions button,.end-actions a{border:1px solid #D3C3A9;background:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;color:var(--ink)}
+.end-actions .primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,14px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.18);padding:9px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-  .scene-meta{margin:16px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;max-width:880px}
-  @media (max-width:680px){.scene-meta{grid-template-columns:1fr}}
-  .meta-item{font-size:12px;color:var(--muted);background:rgba(255,253,248,.72);border-left:3px solid var(--sage);padding:6px 10px;border-radius:0 8px 8px 0}
-  .meta-item b{display:block;color:var(--brick);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1px}
-
-  /* dialogue */
-  .dialogue{margin-top:10px;display:flex;flex-direction:column;gap:12px;max-width:980px}
-  .line{display:flex;gap:11px;align-items:flex-start}
-  .line.student{flex-direction:row-reverse}
-  .avatar{
-    width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;position:relative;
-    background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;
-    border:2px solid rgba(255,255,255,.8);box-shadow:0 4px 10px rgba(46,64,87,.16);margin-top:2px;
-  }
-  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-  .line.student .avatar{background:var(--brick)}
-  .bubble{
-    background:rgba(255,253,248,.96);border:1px solid rgba(46,64,87,.10);
-    border-radius:16px 16px 16px 5px;padding:11px 14px 10px;box-shadow:0 6px 16px rgba(46,64,87,.08);
-    max-width:min(720px,82%);
-  }
-  .line.student .bubble{border-radius:16px 16px 5px 16px;background:#FFF8F1;border-color:rgba(224,122,95,.25)}
-  .who{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:3px}
-  .who b{color:var(--navy);letter-spacing:.3px}
-  .line.student .who b{color:var(--brick)}
-  .en{font-size:clamp(16px,1.35vw,19px);line-height:1.45;color:var(--navy-2);font-weight:500}
-  .line.student .en{font-weight:600}
-  .mini{
-    border:0;background:transparent;color:var(--muted);font-size:11px;cursor:pointer;padding:2px 4px;border-radius:6px;
-  }
-  .mini:hover{background:rgba(46,64,87,.08);color:var(--navy)}
-  .answer-area{margin-top:4px}
-  .answer-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .reveal{
-    border:1px dashed rgba(224,122,95,.55);background:#fff;color:var(--brick-2);
-    border-radius:9px;padding:5px 10px;font-size:12px;cursor:pointer;font-weight:700;
-  }
-  .reveal:hover{background:#FFF1EA}
-  .answer-text{display:none;margin-top:8px;background:#fff;border-left:3px solid var(--brick);padding:8px 10px;border-radius:0 8px 8px 0}
-  .answer-text.show{display:block}
-  .answer-text .t{font-size:16px;font-weight:700;color:var(--navy-2)}
-  .variant{display:none;margin-top:7px;font-size:13.5px;color:var(--muted)}
-  .variant.show{display:block}
-  .variant b{color:var(--sage-2);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;margin-right:6px}
-  .vbtn{border:0;background:rgba(129,178,154,.18);color:#3E6B58;border-radius:8px;padding:4px 8px;font-size:11.5px;cursor:pointer;font-weight:700}
-  .rec-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
-  .mic{
-    width:34px;height:34px;border-radius:50%;border:1px solid rgba(46,64,87,.18);background:#fff;
-    cursor:pointer;display:grid;place-items:center;font-size:15px;color:var(--navy);flex:none;
-  }
-  .mic:hover{border-color:var(--brick);color:var(--brick)}
-  .mic.rec{background:var(--brick);color:#fff;border-color:var(--brick);animation:pulse 1s infinite}
-  .rec-hint{font-size:11px;color:var(--muted)}
-  .rec-row audio{height:32px;max-width:230px}
-
-  .npc-only{font-size:12px;color:var(--muted);margin:10px 0 0}
-  .stage-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-  .close-line{font-size:12.5px;color:var(--muted);font-style:italic;max-width:760px}
-  .nextbtn{background:var(--brick);color:#fff;border:0;border-radius:11px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:13px}
-  .nextbtn:hover{background:var(--brick-2)}
-
-  /* caption + cast */
-  .subtitle{
-    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;
-    width:max-content;max-width:min(760px,78%);padding:9px 16px;border-radius:12px;
-    background:rgba(24,35,30,.58);backdrop-filter:blur(8px);
-    color:#fff;font-size:15px;line-height:1.45;text-align:center;
-    opacity:0;transition:opacity .18s;pointer-events:none;
-    box-shadow:0 8px 22px rgba(0,0,0,.16);
-  }
-  .subtitle.show{opacity:1}
-  .subtitle b{display:block;font-size:9.5px;letter-spacing:.14em;color:#F0C99B;text-transform:uppercase;margin-bottom:1px}
-  .subtitle span{display:block;text-wrap:balance}
-  .cast-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .cast-layer img{
-    position:absolute;right:2%;bottom:0;height:92%;max-width:46%;
-    object-fit:contain;object-position:bottom right;
-    opacity:0;transition:opacity .25s;filter:drop-shadow(-10px 14px 24px rgba(46,64,87,.18));
-  }
-  .cast-layer img.on{opacity:1}
-  .stage.has-cast .dialogue,.stage.has-cast .scene-meta{max-width:min(700px,63%)}
-  .turn-meter{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.02em;white-space:nowrap}
-  .turn-meter b{color:var(--navy);font-variant-numeric:tabular-nums}
-  .line.done .who::after{content:"✓";color:var(--sage-2);font-weight:800;margin-left:2px}
-  .pacing{display:flex;flex-direction:column;gap:5px;margin:2px 0 8px}
-  .pace-row{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:baseline;font-size:12px;color:var(--muted)}
-  .pace-row b{color:var(--brick);font-variant-numeric:tabular-nums;font-size:11.5px}
-  .pace-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:4px}
-  .keys{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7}
-  @media (max-width:760px){
-    .subtitle{max-width:88%;bottom:12px;font-size:13.5px;padding:8px 12px}
-    .cast-layer img{height:70%;max-width:54%;right:-2%}
-    .stage.has-cast .dialogue,.stage.has-cast .scene-meta{max-width:100%}
-  }
-
-  /* ---------- side ---------- */
-  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px}
-  @media (max-width:1080px){.side{position:static}}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 20px rgba(46,64,87,.06)}
-  .card h3{margin:0 0 8px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--brick)}
-  .card p{margin:0;font-size:12.5px;color:var(--muted)}
-  .words{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .wcard{
-    perspective:600px;height:64px;cursor:pointer;
-  }
-  .wcard .inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
-  .wcard.flip .inner{transform:rotateY(180deg)}
-  .wcard .face{
-    position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;
-    display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px 6px;text-align:center;
-    border:1px solid var(--line);background:#fff;
-  }
-  .wcard .front b{font-size:11.5px;line-height:1.15;color:var(--navy)}
-  .wcard .front span{font-size:9.5px;color:var(--muted);margin-top:2px}
-  .wcard .back{transform:rotateY(180deg);background:var(--navy);color:#fff;border-color:var(--navy)}
-  .wcard .back b{font-size:11px}
-  .wcard .back span{font-size:9px;color:#C9D4E2;margin-top:2px;line-height:1.2}
-
-  .tasks{display:flex;flex-direction:column;gap:7px}
-  .task{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;cursor:pointer;color:var(--navy)}
-  .task input{margin-top:3px;accent-color:var(--sage-2);width:15px;height:15px}
-  .task.done span{text-decoration:line-through;color:var(--muted)}
-
-  .flow{font-size:12px;color:var(--muted)}
-  .flow summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:12.5px}
-  .flow ol{margin:8px 0 0;padding-left:18px}
-  .flow li{margin:4px 0}
-  .flow b{color:var(--brick);font-variant-numeric:tabular-nums}
-
-  /* ---------- 返回 / 情景对话 ---------- */
-  .navback{
-    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
-    color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;
-    border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;
-  }
-  .navback:hover{border-color:var(--brick);color:var(--brick)}
-  .mode-btn{background:var(--brick)!important;border-color:var(--brick)!important;color:#fff!important}
-  .mode-btn:hover{background:var(--brick-2)!important}
-
-  /* ---------- 沉浸式情景对话 ---------- */
-  .immersive{position:fixed;inset:0;z-index:300;display:none;background:#0b1310;color:#fff;overflow:hidden}
-  body.immersion-open{overflow:hidden}
-  body.immersion-open .immersive{display:block}
-  .im-bg{position:absolute;inset:0;background:#0b1310}
-  .im-bg img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.78);transform:scale(1.02)}
-  .im-bg .im-veil{position:absolute;inset:0;background:
-    linear-gradient(180deg,rgba(8,15,12,.35) 0%,rgba(8,15,12,.08) 38%,rgba(8,15,12,.72) 100%),
-    radial-gradient(80% 60% at 25% 45%,rgba(0,0,0,.05),rgba(0,0,0,.45))}
-  .im-top{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;gap:14px;padding:16px 22px;flex-wrap:wrap}
-  .im-top a{color:#fff;text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 11px;backdrop-filter:blur(8px)}
-  .im-top a:hover{background:rgba(255,255,255,.22)}
-  .im-scene{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-right:auto}
-  .im-tools{display:flex;gap:7px;flex-wrap:wrap}
-  .im-tools button{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
-  .im-tools button:hover{background:rgba(255,255,255,.22)}
-  .im-tools button.on{background:var(--brick);border-color:var(--brick)}
-  .im-cast{position:absolute;left:4%;bottom:0;height:78%;width:38%;z-index:2;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
-  .im-cast img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.42));animation:imIn .5s ease both}
-  .im-mono{width:220px;height:300px;border-radius:24px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:72px;font-weight:900;color:rgba(255,255,255,.55);letter-spacing:.04em}
-  .im-bottom{position:absolute;left:50%;bottom:5.5%;transform:translateX(-50%);width:min(920px,92%);z-index:5;background:rgba(12,20,16,.74);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 20px 14px;backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
-  .im-speaker{color:#F0A58F;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-  .im-text{font-size:clamp(18px,2.2vw,27px);line-height:1.45;font-weight:650;margin:6px 0 12px;min-height:2.9em;color:#fff;text-wrap:pretty}
-  .im-text.you{color:#FFE9D8}
-  .im-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .im-bar button{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);color:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
-  .im-bar button:hover{background:rgba(255,255,255,.20)}
-  .im-bar button:disabled{opacity:.35;cursor:not-allowed}
-  .im-bar .im-next{background:var(--brick);border-color:var(--brick);margin-left:auto}
-  .im-progress{font-size:12px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
-  .im-hint{font-size:11px;color:rgba(255,255,255,.5);margin-left:4px}
-  @keyframes imIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  @media(max-width:760px){
-    .im-cast{left:0;width:52%;height:62%;opacity:.55}
-    .im-bottom{bottom:3%;padding:14px 14px 12px;width:94%}
-    .im-text{font-size:18px;min-height:3.2em}
-    .im-top{padding:10px 12px;gap:8px}
-    .im-scene{display:none}
-    .im-mono{width:120px;height:170px;font-size:40px}
-  }
-
-  /* ---------- toast ---------- */
-  .toast{
-    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
-    background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;
-    opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.2);
-  }
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-  /* ---------- print ---------- */
-  @media print{
-    .topbar,.side,.hero-actions,.stage-tools,.rec-row,.reveal{display:none!important}
-    .layout{display:block}
-    .stage{box-shadow:none}
-    .answer-text{display:block!important}
-  }
-
-  /* voice check */
-  .voice{border:1px solid rgba(46,64,87,.25);background:#fff;color:var(--navy);border-radius:999px;padding:7px 11px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
-  .voice:hover{border-color:var(--brick);color:var(--brick)}
-  .voice.listening{background:var(--brick);border-color:var(--brick);color:#fff;animation:pulse 1.1s infinite}
-  .voice-box{display:none;margin-top:9px;padding:10px 12px;border:1px dashed rgba(46,64,87,.28);border-radius:12px;background:#fffdf8;font-size:12px;line-height:1.5}
-  .voice-box.show{display:block}
-  .vstatus{color:var(--muted);font-size:12px}
-  .vstatus.err{color:#9B2C2C}
-  .vtrans{min-height:18px;color:var(--ink);font-size:13px;margin-top:3px}
-  .vtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .vscore{border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;letter-spacing:.04em}
-  .vscore.ok{background:#E8F5EE;color:#1E6B43}
-  .vscore.no{background:#FDECEA;color:#9B2C2C}
-  .vheard{margin-top:6px;color:#333;font-size:13px;line-height:1.5;word-break:break-word}
-  .vmiss{margin-top:5px;color:var(--muted);font-size:11.5px}
-  .vactions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-  .vactions button{border:1px solid rgba(46,64,87,.18);background:#fff;color:var(--navy);border-radius:8px;padding:5px 9px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
-  .vactions button:hover{border-color:var(--brick);color:var(--brick)}
-
+@media(max-width:820px){
+  .start-card{justify-self:center;margin-left:0;width:min(680px,92vw);padding:28px 22px 24px;border-radius:20px}
+  .start-actor{right:-22%;height:62%;opacity:.35}
+  .loc{top:78px;max-width:60vw}
+  .loc p{display:none}
+  .loc{background:linear-gradient(90deg,rgba(7,13,10,.72),rgba(7,13,10,.15));padding:9px 12px}
+  .actor{left:50%;transform:translateX(-50%);bottom:26vh;height:46vh}
+  .actor.out{transform:translateX(-50%) translateY(10px)}
+  .topbar{padding:10px 12px;gap:8px}
+  .brand b{font-size:12px}.brand small{display:none}
+  .mark{width:32px;height:32px}
+  .scene-pill{font-size:9.5px;padding:6px 8px}
+  .timer-btn{padding:7px 9px;font-size:11px}
+  .icon-btn{padding:7px 9px;font-size:11px}
+  .dock{width:96vw;padding:11px 12px 10px;bottom:max(8px,env(safe-area-inset-bottom))}
+  .line{font-size:16.5px;min-height:2.8em}
+  .mic{width:54px;height:54px;font-size:20px}
+  .ctrl{padding:7px 9px;font-size:11px}
+  .hint{display:none}
+  .controls{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <div class="topbar">
-    <a class="navback" href="index.html">← 课程目录</a>
-    <div class="brand">
-      <div class="mark">L09</div>
-      <div><b>MISSION ENGLISH · 2D 情景课</b><span>第 9 课 / 12 · 45 分钟</span></div>
-    </div>
-
-    <div class="progress" id="progress">
-      <button class="pdot on" data-phase="0"><i></i>热身</button>
-      <button class="pdot" data-phase="1"><i></i>Scene 1</button>
-      <button class="pdot" data-phase="2"><i></i>Scene 2</button>
-      <button class="pdot" data-phase="3"><i></i>Scene 3</button>
-      <button class="pdot" data-phase="4"><i></i>产出</button>
-    </div>
-
-    <div class="timer" id="timer">
-      <div class="dial" id="dial"><div class="digits" id="digits">45:00</div></div>
-      <div>
-        <div class="lab">课堂计时</div>
-        <div class="tbtns">
-          <button class="tbtn primary" id="startBtn">开始</button>
-          <button class="tbtn" id="pauseBtn">暂停</button>
-          <button class="tbtn" id="addBtn">+1 分</button>
-          <button class="tbtn" id="setBtn">设定</button>
-          <button class="tbtn" id="resetBtn">重置</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Mission M09 · 选择性必修第三册 · Unit 2 Healthy Lifestyle · A2+</div>
-      <h1>Sleep Is <em>a Skill</em></h1>
-      <div class="sub">用一周改掉熬夜习惯：从校医室拿规则，到健身房抢名额，再去超市按预算换早餐。三幕 24 个学生轮，逐句开口。</div>
-      <div class="badges">
-        <span class="badge"><b>3</b> 场景</span>
-        <span class="badge"><b>24</b> 学生轮</span>
-        <span class="badge"><b>12</b> 核心词</span>
-        <span class="badge"><b>45:00</b> 计时</span>
-        <span class="badge">语音识别 · 逐句判定</span>
-      </div>
-    </div>
-    <div class="hero-actions">
-      <button class="btn accent mode-btn" id="immersionBtn">▶ 进入情景对话</button>
-      <button class="btn" id="showAllBtn">显示全部答句</button>
-      <button class="btn" id="hideAllBtn">收起答句</button>
-      <button class="btn" id="speakSceneBtn">朗读本幕 NPC</button>
-    </div>
-  </div>
-
-  <div class="layout">
-    <main class="stage" id="stage">
-      <div class="scene-bg" id="sceneBg">
-        <div class="fallback"></div>
-        <img id="bgImg" alt="" style="display:none">
-        <div class="veil"></div>
-      </div>
-      <div class="cast-layer" id="castLayer"></div>
-      <div class="stage-inner">
-        <div class="stage-top">
-          <div class="tabs" id="tabs"></div>
-          <div class="stage-tools">
-            <button class="chip" id="prevScene">← 上一幕</button>
-            <button class="chip" id="nextScene">下一幕 →</button>
-            <button class="chip" id="subToggle">字幕 开</button>
-          </div>
-        </div>
-
-        <div class="scene-meta" id="sceneMeta"></div>
-        <div class="dialogue" id="dialogue"></div>
-
-        <div class="stage-foot">
-          <div class="close-line" id="closeLine"></div>
-          <div class="turn-meter" id="turnMeter">本幕 <b>0</b>/8 · 全课 <b>0</b>/24</div>
-          <button class="nextbtn" id="nextLineBtn">下一句（→）</button>
-        </div>
-      </div>
-      <div class="subtitle" id="subtitle"><b id="subWho">NPC</b><span id="subText"></span></div>
-    </main>
-
-    <aside class="side">
-      <div class="card">
-        <h3>本课任务</h3>
-        <div class="tasks" id="tasks">
-          <label class="task"><input type="checkbox"><span>问清 school clinic, Thursday, 3:40 p.m. 的位置</span></label>
-          <label class="task"><input type="checkbox"><span>完成：get a plan for the morning dizziness before the weekend</span></label>
-          <label class="task"><input type="checkbox"><span>处理：the nurse will not hand out pills; she hands out rules and a card</span></label>
-          <label class="task"><input type="checkbox"><span>用 3 个目标词各说一句</span></label>
-          <label class="task"><input type="checkbox"><span>60 秒产出：swap the sweet cereal for something cheaper that keeps you full</span></label>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 id="wordTitle">12 个核心词 · 点卡翻面</h3>
-        <div class="words" id="words"></div>
-      </div>
-
-      <div class="card">
-        <h3>45 分钟节奏</h3>
-        <div class="pacing">
-          <div class="pace-row"><b>0–3</b><span>热身：读 3 个任务，先猜本课卡在哪</span></div>
-          <div class="pace-row"><b>3–15</b><span>Scene 1：8 轮，先听 NPC，再逐句说</span></div>
-          <div class="pace-row"><b>15–27</b><span>Scene 2：8 轮，换角色、换说法</span></div>
-          <div class="pace-row"><b>27–39</b><span>Scene 3：8 轮，处理规则冲突</span></div>
-          <div class="pace-row"><b>39–45</b><span>产出：60 秒复述 + 出门条</span></div>
-        </div>
-        <p class="pace-note">24 轮 × 约 1.5 分钟 + 9 分钟热身/产出 ≈ 45 分钟。每幕 8 轮未说完，不自动跳幕。</p>
-        <p class="keys">快捷键：<b>空格</b> 开始/暂停计时 · <b>→</b> 下一句 · <b>S</b> 显示全部答句 · <b>Esc</b> 收起全部</p>
-      </div>
-    </aside>
+<div class="start" id="start">
+  <img class="start-bg" src="assets/bg/M09S1.webp" alt="" onerror="this.style.display='none'">
+  <div class="start-shade"></div>
+  <img class="start-actor" src="assets/chars/noor.webp" alt="" onerror="this.style.display='none'">
+  <div class="start-card">
+    <div class="kicker">Mission 09 · L09 · 三幕实验课</div>
+    <h1>Sleep Is <em>a Skill</em></h1>
+    <p>用一周改掉熬夜习惯：从校医室拿规则，到健身房抢名额，再去超市按预算换早餐。三幕 24 轮，每一句都要你开口。</p>
+    <div class="start-meta"><span>3 场景</span><span>24 轮</span><span>45 分钟</span><span>嘴型 / 字幕 / 语音同步</span><span>L09</span></div>
+    <button class="start-btn" id="startBtn">▶ 开始三幕</button>
+    <small class="start-note">建议戴耳机。NPC 有配音与逐词字幕；你的回合请点麦克风用英语回答。首次使用需允许麦克风权限（Chrome / Edge）。</small>
   </div>
 </div>
 
-<div class="immersive" id="immersive" aria-hidden="true">
-  <div class="im-bg">
-    <img id="imBg" alt="">
-    <div class="im-veil"></div>
-  </div>
-  <div class="im-cast" id="imCast"></div>
-  <div class="im-top">
-    <a href="index.html">← 课程目录</a>
-    <div class="im-scene" id="imScene">Scene 1</div>
-    <div class="im-tools">
-      <button id="imMusic" type="button">♪ 音乐</button>
-      <button id="imAuto" type="button">▶ 自动</button>
-      <button id="imExit" type="button">退出</button>
+<div class="app" id="app">
+  <main class="stage">
+    <img class="bg" id="bg" alt="">
+    <div class="veil"></div>
+    <div class="progress-line"><i id="progressBar"></i></div>
+    <header class="topbar">
+      <a class="navback" href="index.html">← 课程目录</a>
+      <div class="brand"><div class="mark">L09</div><div><b id="brandTitle">Sleep Is a Skill</b><small>三幕实验课 · 嘴型与语音同步</small></div></div>
+      <div class="scene-pill" id="scenePill">Scene 1 / 3 · 校医室</div>
+      <div class="topright">
+        <button class="timer-btn" id="timerBtn" type="button" aria-label="暂停或继续计时">45:00</button>
+        <button class="icon-btn" id="drawerBtn" type="button" aria-label="打开剧本与词汇">☰ 剧本</button>
+        <button class="icon-btn" id="musicBtn" type="button" aria-label="开关背景音乐">♪ 音乐</button>
+        <button class="icon-btn" id="autoBtn" type="button" aria-label="自动播放">▶ 自动</button>
+      </div>
+    </header>
+
+    <section class="loc" aria-live="polite">
+      <div class="eyebrow2" id="locKicker">SCENE 1</div>
+      <h2 id="locName">school clinic</h2>
+      <p id="locGoal">get a plan for the morning dizziness before the weekend</p>
+    </section>
+
+    <div class="actor" id="actor" style="--mx:50.0%;--my:51.19%;--mw:7.0%;--mh:2.94%">
+      <img id="actorImg" src="assets/chars/noor.webp" alt="Noor Haddad" onerror="this.style.visibility='hidden'">
+      <div class="mouth-shadow" aria-hidden="true"></div>
+      <div class="mouth" aria-hidden="true"></div>
     </div>
+
+    <section class="dock" aria-label="当前台词与回答">
+      <div class="speaker-row"><span class="speaker" id="speaker">NOOR HADDAD</span><span class="speaker-role" id="speakerRole">前台</span><span class="progress-text" id="lineProgress" style="margin-left:auto;font-size:11px;color:rgba(255,255,255,.55)">1 / 16</span></div>
+      <div class="line" id="line" aria-live="polite"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="controls">
+        <button class="ctrl" id="prevBtn" type="button">← 上一句</button>
+        <button class="ctrl" id="replayBtn" type="button">↻ 重播</button>
+        <button class="mic" id="micBtn" type="button" aria-label="按住说话" style="display:none">🎙</button>
+        <span class="hint" id="hint">听 NPC 说完，点继续。</span>
+        <button class="ctrl main" id="nextBtn" type="button">继续 →</button>
+      </div>
+      <div class="live" id="live"></div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="剧本、词汇与计时">
+  <div class="drawer-head"><b>本课面板</b><button class="close-x" id="drawerClose" type="button" aria-label="关闭">×</button></div>
+  <div class="drawer-tabs">
+    <button class="dtab on" data-tab="script" type="button">剧本</button>
+    <button class="dtab" data-tab="words" type="button">核心词</button>
+    <button class="dtab" data-tab="tasks" type="button">任务</button>
+    <button class="dtab" data-tab="timer" type="button">计时</button>
   </div>
-  <div class="im-bottom">
-    <div class="im-speaker" id="imSpeaker">WREN</div>
-    <div class="im-text" id="imText"></div>
-    <div class="im-bar">
-      <button id="imPrev" type="button">← 上一句</button>
-      <span class="im-progress" id="imProgress">1 / 16</span>
-      <span class="im-hint">空格下一句 · Esc 退出</span>
-      <button class="im-next" id="imNext" type="button">继续 →</button>
-    </div>
+  <div class="drawer-body">
+    <section class="dsec on" id="sec-script"><h3 id="scriptTitle">Scene 1 · 校门</h3><p>点任意一句跳转。NPC 句有配音；你的句子会显示参考答句。</p><div id="scriptList"></div></section>
+    <section class="dsec" id="sec-words"><h3>14 个核心词</h3><p>本课词表；点开剧本可随时回看。</p><div class="word-grid" id="wordGrid"></div></section>
+    <section class="dsec" id="sec-tasks"><h3>三幕任务</h3><div id="taskList"></div></section>
+    <section class="dsec" id="sec-timer"><h3>课堂计时</h3><div class="timer-panel"><div class="big" id="drawerTimer">45:00</div><div class="row"><button id="tPause" type="button">暂停 / 继续</button><button id="t45" type="button">45 分钟</button><button id="t30" type="button">30 分钟</button><input id="tCustomMin" class="tmin" type="number" min="1" max="60" value="20" aria-label="自定义分钟"><button id="tCustom" type="button">设为</button><button id="tReset" type="button">重置</button></div></div><p>建议：3 分钟热身 + 24 轮 × 1.5 分钟 + 6 分钟产出。页面不会因为你停在一句就跳幕。</p></section>
   </div>
-  <audio id="imBgm" loop preload="none"></audio>
+</aside>
+
+<div class="scene-flash" id="sceneFlash"><div><span id="flashKicker">SCENE 2</span><b id="flashTitle">宿舍 · Room 314</b></div></div>
+
+<div class="end" id="end">
+  <div class="end-card">
+    <h2>三幕走完了。</h2>
+    <p>你刚刚在三个真实场景里说了 24 轮英语。现在用 60 秒复述：你从哪里来、卡在哪、怎么解决、最后定下了什么。</p>
+    <div class="end-stats"><div><b id="statNpc">0</b><span>NPC 句听完</span></div><div><b id="statPass">0</b><span>语音通过</span></div><div><b id="statTime">0:00</b><span>用时</span></div></div>
+    <div class="end-actions"><button class="primary" id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
-
+<audio id="bgm" loop preload="auto"></audio>
 <script src="voice.js"></script>
 <script>
+const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme": "用一周改掉熬夜习惯：从校医室拿规则，到健身房抢名额，再去超市按预算换早餐", "setting": "a school clinic, then the gym downstairs, then a supermarket near the school", "cast": {"Noor Haddad": {"role": "Noor Haddad", "cn": "校医室", "img": "assets/chars/noor.webp", "bg": "assets/bg/M09S1.webp", "mx": 50.0, "my": 51.19, "mw": 7.0, "mh": 2.94}, "Gym Coach": {"role": "Gym Coach", "cn": "健身房", "img": "assets/chars/gymcoach.webp", "bg": "assets/bg/M09S2.webp", "mx": 50.0, "my": 42.0, "mw": 5.2, "mh": 2.4}, "Supermarket Assistant": {"role": "Supermarket Assistant", "cn": "超市", "img": "assets/chars/supermarket.webp", "bg": "assets/bg/M09S3.webp", "mx": 50.0, "my": 56.0, "mw": 7.0, "mh": 2.94}}, "scenes": [{"no": 1, "name": "The Rule on a Card", "short": "校医室", "place": "school clinic", "goal": "get a plan for the morning dizziness before the weekend", "obstacle": "the nurse will not hand out pills; she hands out rules and a card", "npc": "Noor Haddad", "bg": "assets/bg/M09S1.webp", "lines": [{"who": "npc", "text": "Sit down. You look worn out, and your face is grey.", "audio": "assets/audio/l09/s1_01.mp3", "words": [{"text": "Sit", "start": 0.102, "end": 0.349}, {"text": "down", "start": 0.376, "end": 0.779}, {"text": "You", "start": 1.875, "end": 2.018}, {"text": "look", "start": 2.031, "end": 2.214}, {"text": "worn", "start": 2.24, "end": 2.5}, {"text": "out", "start": 2.539, "end": 2.813}, {"text": "and", "start": 3.125, "end": 3.281}, {"text": "your", "start": 3.307, "end": 3.424}, {"text": "face", "start": 3.464, "end": 3.75}, {"text": "is", "start": 3.776, "end": 3.893}, {"text": "grey", "start": 3.906, "end": 4.219}]}, {"who": "you", "text": "I feel dizzy every morning, and I skip breakfast most days.", "variants": []}, {"who": "npc", "text": "How long has this been going on, and how often do you wake?", "audio": "assets/audio/l09/s1_02.mp3", "words": [{"text": "How", "start": 0.102, "end": 0.232}, {"text": "long", "start": 0.349, "end": 0.558}, {"text": "has", "start": 0.662, "end": 0.857}, {"text": "this", "start": 0.896, "end": 1.053}, {"text": "been", "start": 1.066, "end": 1.235}, {"text": "going", "start": 1.274, "end": 1.547}, {"text": "on", "start": 1.613, "end": 1.795}, {"text": "and", "start": 2.016, "end": 2.329}, {"text": "how", "start": 2.368, "end": 2.511}, {"text": "often", "start": 2.615, "end": 2.902}, {"text": "do", "start": 2.915, "end": 3.045}, {"text": "you", "start": 3.045, "end": 3.123}, {"text": "wake", "start": 3.136, "end": 3.461}]}, {"who": "you", "text": "Three weeks, and I wake up repeatedly around two in the morning.", "variants": []}, {"who": "npc", "text": "Any flu or fever? I need to examine you properly.", "audio": "assets/audio/l09/s1_03.mp3", "words": [{"text": "Any", "start": 0.102, "end": 0.336}, {"text": "flu", "start": 0.376, "end": 0.688}, {"text": "or", "start": 0.74, "end": 0.844}, {"text": "fever", "start": 0.922, "end": 1.313}, {"text": "I", "start": 2.396, "end": 2.422}, {"text": "need", "start": 2.552, "end": 2.786}, {"text": "to", "start": 2.8, "end": 2.943}, {"text": "examine", "start": 2.995, "end": 3.464}, {"text": "you", "start": 3.49, "end": 3.633}, {"text": "properly", "start": 3.646, "end": 4.102}]}, {"who": "you", "text": "No fever, but I feel stressed out before every test.", "variants": []}, {"who": "npc", "text": "Your pulse is fine. How many sugary drinks do you have daily?", "audio": "assets/audio/l09/s1_04.mp3", "words": [{"text": "Your", "start": 0.102, "end": 0.219}, {"text": "pulse", "start": 0.271, "end": 0.61}, {"text": "is", "start": 0.649, "end": 0.792}, {"text": "fine", "start": 0.818, "end": 1.222}, {"text": "How", "start": 2.305, "end": 2.435}, {"text": "many", "start": 2.526, "end": 2.76}, {"text": "sugary", "start": 2.8, "end": 3.164}, {"text": "drinks", "start": 3.216, "end": 3.529}, {"text": "do", "start": 3.594, "end": 3.75}, {"text": "you", "start": 3.75, "end": 3.854}, {"text": "have", "start": 3.88, "end": 4.023}, {"text": "daily", "start": 4.062, "end": 4.453}]}, {"who": "you", "text": "Two bottles, usually late, and a pill when my head hurts.", "variants": []}, {"who": "npc", "text": "That late sugar is a cue for your brain to stay awake.", "audio": "assets/audio/l09/s1_05.mp3", "words": [{"text": "That", "start": 0.102, "end": 0.297}, {"text": "late", "start": 0.336, "end": 0.584}, {"text": "sugar", "start": 0.623, "end": 1.014}, {"text": "is", "start": 1.118, "end": 1.313}, {"text": "a", "start": 1.313, "end": 1.417}, {"text": "cue", "start": 1.43, "end": 1.743}, {"text": "for", "start": 1.834, "end": 1.951}, {"text": "your", "start": 1.951, "end": 2.068}, {"text": "brain", "start": 2.094, "end": 2.433}, {"text": "to", "start": 2.472, "end": 2.615}, {"text": "stay", "start": 2.615, "end": 2.823}, {"text": "awake", "start": 2.915, "end": 3.266}]}, {"who": "you", "text": "So sugar keeps me awake, and I rely on it to study?", "variants": []}, {"who": "npc", "text": "Exactly. So no screens after ten thirty, and start straight away.", "audio": "assets/audio/l09/s1_06.mp3", "words": [{"text": "Exactly", "start": 0.102, "end": 0.727}, {"text": "So", "start": 1.797, "end": 2.018}, {"text": "no", "start": 2.083, "end": 2.24}, {"text": "screens", "start": 2.318, "end": 2.786}, {"text": "after", "start": 2.826, "end": 3.229}, {"text": "ten", "start": 3.229, "end": 3.464}, {"text": "thirty", "start": 3.542, "end": 3.997}, {"text": "and", "start": 4.245, "end": 4.505}, {"text": "start", "start": 4.583, "end": 4.935}, {"text": "straight", "start": 5.0, "end": 5.339}, {"text": "away", "start": 5.365, "end": 5.664}]}, {"who": "you", "text": "What if the light from my phone disturbs my roommate?", "variants": []}, {"who": "npc", "text": "Then read paper. Come back Monday at eight, before your first class.", "audio": "assets/audio/l09/s1_07.mp3", "words": [{"text": "Then", "start": 0.102, "end": 0.362}, {"text": "read", "start": 0.441, "end": 0.714}, {"text": "paper", "start": 0.805, "end": 1.196}, {"text": "Come", "start": 2.292, "end": 2.474}, {"text": "back", "start": 2.539, "end": 2.799}, {"text": "Monday", "start": 2.878, "end": 3.281}, {"text": "at", "start": 3.385, "end": 3.49}, {"text": "eight", "start": 3.555, "end": 3.854}, {"text": "before", "start": 4.154, "end": 4.544}, {"text": "your", "start": 4.57, "end": 4.688}, {"text": "first", "start": 4.74, "end": 5.091}, {"text": "class", "start": 5.169, "end": 5.534}]}, {"who": "you", "text": "Monday at eight, no screens after ten thirty. That is clear.", "variants": []}, {"who": "npc", "text": "One more thing: the gym plan starts Thursday at five, room twelve, twelve places.", "audio": "assets/audio/l09/s1_08.mp3", "words": [{"text": "One", "start": 0.102, "end": 0.336}, {"text": "more", "start": 0.389, "end": 0.597}, {"text": "thing", "start": 0.623, "end": 0.87}, {"text": "the", "start": 1.287, "end": 1.443}, {"text": "gym", "start": 1.456, "end": 1.691}, {"text": "plan", "start": 1.756, "end": 2.042}, {"text": "starts", "start": 2.12, "end": 2.524}, {"text": "Thursday", "start": 2.563, "end": 3.084}, {"text": "at", "start": 3.214, "end": 3.305}, {"text": "five", "start": 3.357, "end": 3.774}, {"text": "room", "start": 4.034, "end": 4.295}, {"text": "twelve", "start": 4.36, "end": 4.79}, {"text": "twelve", "start": 4.946, "end": 5.415}, {"text": "places", "start": 5.467, "end": 5.935}]}, {"who": "you", "text": "Is it free, or do I need a specialist's note?", "variants": []}]}, {"no": 2, "name": "Thirteen Names", "short": "健身房", "place": "gym room twelve", "goal": "take one of the twelve places on the sleep and movement plan", "obstacle": "the list is closed, because twelve names plus one extra already fill it", "npc": "Gym Coach", "bg": "assets/bg/M09S2.webp", "lines": [{"who": "npc", "text": "You are early. Is this your first time in room twelve?", "audio": "assets/audio/l09/s2_01.mp3", "words": [{"text": "You", "start": 0.102, "end": 0.349}, {"text": "are", "start": 0.362, "end": 0.545}, {"text": "early", "start": 0.571, "end": 1.066}, {"text": "Is", "start": 1.966, "end": 2.188}, {"text": "this", "start": 2.214, "end": 2.396}, {"text": "your", "start": 2.422, "end": 2.578}, {"text": "first", "start": 2.591, "end": 2.904}, {"text": "time", "start": 2.93, "end": 3.177}, {"text": "in", "start": 3.203, "end": 3.333}, {"text": "room", "start": 3.359, "end": 3.568}, {"text": "twelve", "start": 3.594, "end": 4.102}]}, {"who": "you", "text": "Yes, the nurse sent me, and I brought her card.", "variants": []}, {"who": "npc", "text": "Good. But the list is full: twelve names, and one extra.", "audio": "assets/audio/l09/s2_02.mp3", "words": [{"text": "Good", "start": 0.102, "end": 0.61}, {"text": "But", "start": 1.51, "end": 1.68}, {"text": "the", "start": 1.706, "end": 1.81}, {"text": "list", "start": 1.836, "end": 2.135}, {"text": "is", "start": 2.161, "end": 2.279}, {"text": "full", "start": 2.292, "end": 2.617}, {"text": "twelve", "start": 2.8, "end": 3.099}, {"text": "names", "start": 3.125, "end": 3.503}, {"text": "and", "start": 3.698, "end": 3.854}, {"text": "one", "start": 3.867, "end": 4.063}, {"text": "extra", "start": 4.089, "end": 4.531}]}, {"who": "you", "text": "She told me twelve places, so I thought I had one.", "variants": []}, {"who": "npc", "text": "Number twelve stopped coming, so I closed the list.", "audio": "assets/audio/l09/s2_03.mp3", "words": [{"text": "Number", "start": 0.102, "end": 0.493}, {"text": "twelve", "start": 0.506, "end": 0.792}, {"text": "stopped", "start": 0.818, "end": 1.144}, {"text": "coming", "start": 1.17, "end": 1.56}, {"text": "so", "start": 1.834, "end": 1.99}, {"text": "I", "start": 2.003, "end": 2.068}, {"text": "closed", "start": 2.094, "end": 2.472}, {"text": "the", "start": 2.498, "end": 2.589}, {"text": "list", "start": 2.602, "end": 3.006}]}, {"who": "you", "text": "Then put me on the waitlist for next week.", "variants": []}, {"who": "npc", "text": "Fine, but come twice a week, or you lose the place.", "audio": "assets/audio/l09/s2_04.mp3", "words": [{"text": "Fine", "start": 0.102, "end": 0.532}, {"text": "but", "start": 0.792, "end": 0.948}, {"text": "come", "start": 0.975, "end": 1.157}, {"text": "twice", "start": 1.183, "end": 1.469}, {"text": "a", "start": 1.495, "end": 1.573}, {"text": "week", "start": 1.599, "end": 1.886}, {"text": "or", "start": 2.081, "end": 2.198}, {"text": "you", "start": 2.224, "end": 2.342}, {"text": "lose", "start": 2.368, "end": 2.589}, {"text": "the", "start": 2.615, "end": 2.719}, {"text": "place", "start": 2.745, "end": 3.201}]}, {"who": "you", "text": "Tuesdays and Fridays work, because my classes end early.", "variants": []}, {"who": "npc", "text": "Good. Our plan will be composed of three parts: move, eat, sleep.", "audio": "assets/audio/l09/s2_05.mp3", "words": [{"text": "Good", "start": 0.102, "end": 0.61}, {"text": "Our", "start": 1.51, "end": 1.771}, {"text": "plan", "start": 1.784, "end": 2.057}, {"text": "will", "start": 2.07, "end": 2.174}, {"text": "be", "start": 2.201, "end": 2.318}, {"text": "composed", "start": 2.344, "end": 2.839}, {"text": "of", "start": 2.865, "end": 2.956}, {"text": "three", "start": 2.982, "end": 3.203}, {"text": "parts", "start": 3.216, "end": 3.62}, {"text": "move", "start": 3.789, "end": 4.128}, {"text": "eat", "start": 4.349, "end": 4.544}, {"text": "sleep", "start": 4.753, "end": 5.182}]}, {"who": "you", "text": "Which part will help most with falling asleep?", "variants": []}, {"who": "npc", "text": "Movement. Twenty minutes of physical work, then a slow walk.", "audio": "assets/audio/l09/s2_06.mp3", "words": [{"text": "Movement", "start": 0.102, "end": 0.935}, {"text": "Twenty", "start": 1.836, "end": 2.201}, {"text": "minutes", "start": 2.214, "end": 2.578}, {"text": "of", "start": 2.591, "end": 2.708}, {"text": "physical", "start": 2.734, "end": 3.203}, {"text": "work", "start": 3.229, "end": 3.555}, {"text": "then", "start": 3.724, "end": 3.893}, {"text": "a", "start": 3.919, "end": 3.984}, {"text": "slow", "start": 4.01, "end": 4.284}, {"text": "walk", "start": 4.297, "end": 4.714}]}, {"who": "you", "text": "Does the walk enhance my sleep, or just refresh my legs?", "variants": []}, {"who": "npc", "text": "Both. A small reward each week keeps the discipline going.", "audio": "assets/audio/l09/s2_07.mp3", "words": [{"text": "Both", "start": 0.102, "end": 0.636}, {"text": "A", "start": 1.536, "end": 1.667}, {"text": "small", "start": 1.68, "end": 2.018}, {"text": "reward", "start": 2.031, "end": 2.422}, {"text": "each", "start": 2.448, "end": 2.643}, {"text": "week", "start": 2.669, "end": 2.956}, {"text": "keeps", "start": 2.982, "end": 3.229}, {"text": "the", "start": 3.242, "end": 3.359}, {"text": "discipline", "start": 3.385, "end": 3.867}, {"text": "going", "start": 3.88, "end": 4.297}]}, {"who": "you", "text": "A reward sounds better than a pill, honestly.", "variants": []}, {"who": "npc", "text": "Then pick one small reward for Sunday, and tell me what it is.", "audio": "assets/audio/l09/s2_08.mp3", "words": [{"text": "Then", "start": 0.102, "end": 0.336}, {"text": "pick", "start": 0.362, "end": 0.571}, {"text": "one", "start": 0.597, "end": 0.818}, {"text": "small", "start": 0.831, "end": 1.144}, {"text": "reward", "start": 1.157, "end": 1.547}, {"text": "for", "start": 1.573, "end": 1.73}, {"text": "Sunday", "start": 1.756, "end": 2.198}, {"text": "and", "start": 2.342, "end": 2.472}, {"text": "tell", "start": 2.498, "end": 2.693}, {"text": "me", "start": 2.706, "end": 2.81}, {"text": "what", "start": 2.836, "end": 3.006}, {"text": "it", "start": 3.032, "end": 3.136}, {"text": "is", "start": 3.149, "end": 3.527}]}, {"who": "you", "text": "I'll choose a new water bottle, not a dessert.", "variants": []}]}, {"no": 3, "name": "Sunday Aisle Nine", "short": "超市", "place": "supermarket, nutrition aisle nine", "goal": "swap the sweet cereal for something cheaper that keeps you full", "obstacle": "the cheap cereal is sugary, and the nut bar costs more per gram", "npc": "Supermarket Assistant", "bg": "assets/bg/M09S3.webp", "lines": [{"who": "npc", "text": "This is the aisle I meant. Read the label before you decide.", "audio": "assets/audio/l09/s3_01.mp3", "words": [{"text": "This", "start": 0.1, "end": 0.35}, {"text": "is", "start": 0.362, "end": 0.463}, {"text": "the", "start": 0.475, "end": 0.6}, {"text": "aisle", "start": 0.613, "end": 0.925}, {"text": "I", "start": 0.938, "end": 1.012}, {"text": "meant", "start": 1.025, "end": 1.488}, {"text": "Read", "start": 2.35, "end": 2.6}, {"text": "the", "start": 2.612, "end": 2.712}, {"text": "label", "start": 2.725, "end": 3.075}, {"text": "before", "start": 3.087, "end": 3.438}, {"text": "you", "start": 3.45, "end": 3.562}, {"text": "decide", "start": 3.575, "end": 4.162}]}, {"who": "you", "text": "It says sugary on the front, but how much is inside?", "variants": []}, {"who": "npc", "text": "Nine grams a bowl. The nut bar has none, and it costs less.", "audio": "assets/audio/l09/s3_02.mp3", "words": [{"text": "Nine", "start": 0.1, "end": 0.412}, {"text": "grams", "start": 0.425, "end": 0.738}, {"text": "a", "start": 0.75, "end": 0.8}, {"text": "bowl", "start": 0.812, "end": 1.262}, {"text": "The", "start": 2.125, "end": 2.25}, {"text": "nut", "start": 2.263, "end": 2.487}, {"text": "bar", "start": 2.5, "end": 2.725}, {"text": "has", "start": 2.737, "end": 2.925}, {"text": "none", "start": 2.938, "end": 3.35}, {"text": "and", "start": 3.562, "end": 3.663}, {"text": "it", "start": 3.675, "end": 3.775}, {"text": "costs", "start": 3.788, "end": 4.188}, {"text": "less", "start": 4.2, "end": 4.725}]}, {"who": "you", "text": "The nut bar is cheaper, but will it keep me full?", "variants": []}, {"who": "npc", "text": "Yes, with yogurt. Now look behind you, at the escalator.", "audio": "assets/audio/l09/s3_03.mp3", "words": [{"text": "Yes", "start": 0.1, "end": 0.613}, {"text": "with", "start": 0.725, "end": 0.887}, {"text": "yogurt", "start": 0.9, "end": 1.45}, {"text": "Now", "start": 2.312, "end": 2.525}, {"text": "look", "start": 2.538, "end": 2.725}, {"text": "behind", "start": 2.737, "end": 3.138}, {"text": "you", "start": 3.15, "end": 3.4}, {"text": "at", "start": 3.55, "end": 3.675}, {"text": "the", "start": 3.688, "end": 3.763}, {"text": "escalator", "start": 3.775, "end": 4.55}]}, {"who": "you", "text": "Why are the cigarette and alcohol shelves near the escalator?", "variants": []}, {"who": "npc", "text": "Because the shop wants them seen. That is psychology, not health.", "audio": "assets/audio/l09/s3_04.mp3", "words": [{"text": "Because", "start": 0.1, "end": 0.438}, {"text": "the", "start": 0.45, "end": 0.537}, {"text": "shop", "start": 0.55, "end": 0.887}, {"text": "wants", "start": 0.9, "end": 1.15}, {"text": "them", "start": 1.163, "end": 1.312}, {"text": "seen", "start": 1.325, "end": 1.812}, {"text": "That", "start": 2.675, "end": 2.913}, {"text": "is", "start": 2.925, "end": 3.025}, {"text": "psychology", "start": 3.038, "end": 3.825}, {"text": "not", "start": 3.975, "end": 4.175}, {"text": "health", "start": 4.188, "end": 4.65}]}, {"who": "you", "text": "So the shop lets sugar dominate the whole aisle on purpose?", "variants": []}, {"who": "npc", "text": "Yes. And tobacco is still sold here, which I find negative.", "audio": "assets/audio/l09/s3_05.mp3", "words": [{"text": "Yes", "start": 0.1, "end": 0.7}, {"text": "And", "start": 1.562, "end": 1.725}, {"text": "tobacco", "start": 1.738, "end": 2.212}, {"text": "is", "start": 2.225, "end": 2.337}, {"text": "still", "start": 2.35, "end": 2.562}, {"text": "sold", "start": 2.575, "end": 2.85}, {"text": "here", "start": 2.862, "end": 3.15}, {"text": "which", "start": 3.35, "end": 3.513}, {"text": "I", "start": 3.525, "end": 3.587}, {"text": "find", "start": 3.6, "end": 3.875}, {"text": "negative", "start": 3.888, "end": 4.487}]}, {"who": "you", "text": "I will take the nut bar and delete the sweet drinks.", "variants": []}, {"who": "npc", "text": "Good. The three-for-two offer ends Sunday, so decide tonight.", "audio": "assets/audio/l09/s3_06.mp3", "words": [{"text": "Good", "start": 0.1, "end": 0.55}, {"text": "The", "start": 1.413, "end": 1.55}, {"text": "three-for-two", "start": 1.562, "end": 2.138}, {"text": "offer", "start": 2.15, "end": 2.475}, {"text": "ends", "start": 2.487, "end": 2.663}, {"text": "Sunday", "start": 2.675, "end": 3.175}, {"text": "so", "start": 3.288, "end": 3.462}, {"text": "decide", "start": 3.475, "end": 3.85}, {"text": "tonight", "start": 3.862, "end": 4.375}]}, {"who": "you", "text": "Then I will decide on the nut bar before Sunday.", "variants": []}, {"who": "npc", "text": "And see the dentist, because sugary drinks leave marks.", "audio": "assets/audio/l09/s3_07.mp3", "words": [{"text": "And", "start": 0.1, "end": 0.287}, {"text": "see", "start": 0.3, "end": 0.45}, {"text": "the", "start": 0.463, "end": 0.562}, {"text": "dentist", "start": 0.575, "end": 1.188}, {"text": "because", "start": 1.288, "end": 1.587}, {"text": "sugary", "start": 1.6, "end": 2.0}, {"text": "drinks", "start": 2.013, "end": 2.337}, {"text": "leave", "start": 2.35, "end": 2.513}, {"text": "marks", "start": 2.525, "end": 3.1}]}, {"who": "you", "text": "I have not seen a dentist in two years, actually.", "variants": []}, {"who": "npc", "text": "And cut the sugary drinks to one a week, starting tomorrow.", "audio": "assets/audio/l09/s3_08.mp3", "words": [{"text": "And", "start": 0.1, "end": 0.275}, {"text": "cut", "start": 0.287, "end": 0.475}, {"text": "the", "start": 0.487, "end": 0.562}, {"text": "sugary", "start": 0.575, "end": 0.975}, {"text": "drinks", "start": 0.988, "end": 1.275}, {"text": "to", "start": 1.288, "end": 1.375}, {"text": "one", "start": 1.387, "end": 1.55}, {"text": "a", "start": 1.562, "end": 1.613}, {"text": "week", "start": 1.625, "end": 1.988}, {"text": "starting", "start": 2.138, "end": 2.513}, {"text": "tomorrow", "start": 2.525, "end": 3.138}]}, {"who": "you", "text": "One a week, and water with meals after that.", "variants": []}]}], "words": [{"word": "alcohol", "pos": "n.", "zh": "酒；酒精", "core": true}, {"word": "cue", "pos": "n.; vt.", "zh": "提示；暗示；信号；给（某人）暗示（或提示）", "core": true}, {"word": "discipline", "pos": "n.; vt.", "zh": "自制力；纪律；学科；自我控制；管教；处罚", "core": true}, {"word": "dizzy", "pos": "adj.", "zh": "头晕目眩的", "core": true}, {"word": "examine", "pos": "vt.", "zh": "（仔细）检查；审查；测验", "core": true}, {"word": "negative", "pos": "adj.", "zh": "消极的；有害的；否定的", "core": true}, {"word": "physical", "pos": "adj.", "zh": "身体的；客观存在的；物理学的", "core": true}, {"word": "rely on", "pos": "", "zh": "依赖；依靠；信赖", "core": true}, {"word": "reward", "pos": "n.; vt.", "zh": "回报；奖励；报酬；奖励；奖赏；给以报酬", "core": true}, {"word": "sugary", "pos": "adj.", "zh": "含糖的；甜的", "core": true}, {"word": "tobacco", "pos": "n.", "zh": "烟草；烟叶", "core": true}, {"word": "worn out", "pos": "", "zh": "筋疲力尽的；疲惫的", "core": true}, {"word": "absorb", "pos": "vt.", "zh": "吸引全部注意力；吸收", "core": false}, {"word": "abuse", "pos": "n.; vt.", "zh": "滥用；虐待；辱骂；滥用；虐待；辱骂", "core": false}], "bgm": "assets/audio/bgm/L09.mp3"};
 (function(){
   "use strict";
-
-  /* ================= data ================= */
-  let totalSeconds = 45 * 60;
-
-  const CAST = {
-  "Noor Haddad": {
-    "color": "#2E4057",
-    "img": "assets/chars/L09_CH01_noor_haddad_neutral.webp",
-    "role": "school nurse and health coach",
-    "bust": ""
-  }
-};
-
-  const SCENES = [
-  {
-    "no": 1,
-    "name": "The Rule on a Card",
-    "short": "school clinic",
-    "bg": "assets/bg/L09_BG01_placeholder.webp",
-    "place": "school clinic, Thursday, 3:40 p.m.",
-    "goal": "get a plan for the morning dizziness before the weekend",
-    "obstacle": "the nurse will not hand out pills; she hands out rules and a card",
-    "close": "She writes two rules on a card, signs it, and taps the date: Monday, eight a.m.",
-    "lines": [
-      {
-        "n": "Sit down. You look worn out, and your face is grey."
-      },
-      {
-        "y": "I feel dizzy every morning, and I skip breakfast most days."
-      },
-      {
-        "n": "How long has this been going on, and how often do you wake?"
-      },
-      {
-        "y": "Three weeks, and I wake up repeatedly around two in the morning."
-      },
-      {
-        "n": "Any flu or fever? I need to examine you properly."
-      },
-      {
-        "y": "No fever, but I feel stressed out before every test."
-      },
-      {
-        "n": "Your pulse is fine. How many sugary drinks do you have daily?"
-      },
-      {
-        "y": "Two bottles, usually late, and a pill when my head hurts."
-      },
-      {
-        "n": "That late sugar is a cue for your brain to stay awake."
-      },
-      {
-        "y": "So sugar keeps me awake, and I rely on it to study?"
-      },
-      {
-        "n": "Exactly. So no screens after ten thirty, and start straight away."
-      },
-      {
-        "y": "What if the light from my phone disturbs my roommate?"
-      },
-      {
-        "n": "Then read paper. Come back Monday at eight, before your first class."
-      },
-      {
-        "y": "Monday at eight, no screens after ten thirty. That is clear."
-      },
-      {
-        "n": "One more thing: the gym plan starts Thursday at five, room twelve, twelve places."
-      },
-      {
-        "y": "Is it free, or do I need a specialist's note?"
-      }
-    ],
-    "npc": "Noor Haddad"
-  },
-  {
-    "no": 2,
-    "name": "Thirteen Names",
-    "short": "gym room twelve",
-    "bg": "assets/bg/L09_BG02_placeholder.webp",
-    "place": "gym room twelve, Thursday, 5:00 p.m.",
-    "goal": "take one of the twelve places on the sleep and movement plan",
-    "obstacle": "the list is closed, because twelve names plus one extra already fill it",
-    "close": "He writes my name under a line of twelve, then crosses out the extra one.",
-    "lines": [
-      {
-        "n": "You are early. Is this your first time in room twelve?"
-      },
-      {
-        "y": "Yes, the nurse sent me, and I brought her card."
-      },
-      {
-        "n": "Good. But the list is full: twelve names, and one extra."
-      },
-      {
-        "y": "She told me twelve places, so I thought I had one."
-      },
-      {
-        "n": "Number twelve stopped coming, so I closed the list."
-      },
-      {
-        "y": "Then put me on the waitlist for next week."
-      },
-      {
-        "n": "Fine, but come twice a week, or you lose the place."
-      },
-      {
-        "y": "Tuesdays and Fridays work, because my classes end early."
-      },
-      {
-        "n": "Good. Our plan will be composed of three parts: move, eat, sleep."
-      },
-      {
-        "y": "Which part will help most with falling asleep?"
-      },
-      {
-        "n": "Movement. Twenty minutes of physical work, then a slow walk."
-      },
-      {
-        "y": "Does the walk enhance my sleep, or just refresh my legs?"
-      },
-      {
-        "n": "Both. A small reward each week keeps the discipline going."
-      },
-      {
-        "y": "A reward sounds better than a pill, honestly."
-      },
-      {
-        "n": "Then pick one small reward for Sunday, and tell me what it is."
-      },
-      {
-        "y": "I'll choose a new water bottle, not a dessert."
-      }
-    ],
-    "npc": "NPC"
-  },
-  {
-    "no": 3,
-    "name": "Sunday Aisle Nine",
-    "short": "supermarket",
-    "bg": "assets/bg/L09_BG03_placeholder.webp",
-    "place": "supermarket, nutrition aisle nine, Saturday, 11:00 a.m.",
-    "goal": "swap the sweet cereal for something cheaper that keeps you full",
-    "obstacle": "the cheap cereal is sugary, and the nut bar costs more per gram",
-    "close": "She pays for the nut bar, and I carry the bag past the escalator without stopping.",
-    "lines": [
-      {
-        "n": "This is the aisle I meant. Read the label before you decide."
-      },
-      {
-        "y": "It says sugary on the front, but how much is inside?"
-      },
-      {
-        "n": "Nine grams a bowl. The nut bar has none, and it costs less."
-      },
-      {
-        "y": "The nut bar is cheaper, but will it keep me full?"
-      },
-      {
-        "n": "Yes, with yogurt. Now look behind you, at the escalator."
-      },
-      {
-        "y": "Why are the cigarette and alcohol shelves near the escalator?"
-      },
-      {
-        "n": "Because the shop wants them seen. That is psychology, not health."
-      },
-      {
-        "y": "So the shop lets sugar dominate the whole aisle on purpose?"
-      },
-      {
-        "n": "Yes. And tobacco is still sold here, which I find negative."
-      },
-      {
-        "y": "I will take the nut bar and delete the sweet drinks."
-      },
-      {
-        "n": "Good. The three-for-two offer ends Sunday, so decide tonight."
-      },
-      {
-        "y": "Then I will decide on the nut bar before Sunday."
-      },
-      {
-        "n": "And see the dentist, because sugary drinks leave marks."
-      },
-      {
-        "y": "I have not seen a dentist in two years, actually."
-      },
-      {
-        "n": "And cut the sugary drinks to one a week, starting tomorrow."
-      },
-      {
-        "y": "One a week, and water with meals after that."
-      }
-    ],
-    "npc": "NPC"
-  }
-];
-
-  const WORDS = [
-  [
-    "tobacco",
-    "n. 烟草；烟叶",
-    "Use this word in your own sentence."
-  ],
-  [
-    "alcohol",
-    "n. 酒；酒精",
-    "Use this word in your own sentence."
-  ],
-  [
-    "physical",
-    "adj. 身体的；客观存在的；物理学的",
-    "Use this word in your own sentence."
-  ],
-  [
-    "cue",
-    "n.; vt. 提示；暗示；信号；给（某人）暗示（或提示）",
-    "Use this word in your own sentence."
-  ],
-  [
-    "reward",
-    "n.; vt. 回报；奖励；报酬；奖励；奖赏；给以报酬",
-    "Use this word in your own sentence."
-  ],
-  [
-    "rely on",
-    "依赖；依靠；信赖",
-    "Use this word in your own sentence."
-  ],
-  [
-    "examine",
-    "vt. （仔细）检查；审查；测验",
-    "Use this word in your own sentence."
-  ],
-  [
-    "negative",
-    "adj. 消极的；有害的；否定的",
-    "Use this word in your own sentence."
-  ],
-  [
-    "discipline",
-    "n.; vt. 自制力；纪律；学科；自我控制；管教；处罚",
-    "Use this word in your own sentence."
-  ],
-  [
-    "dizzy",
-    "adj. 头晕目眩的",
-    "Use this word in your own sentence."
-  ],
-  [
-    "sugary",
-    "adj. 含糖的；甜的",
-    "Use this word in your own sentence."
-  ],
-  [
-    "worn out",
-    "筋疲力尽的；疲惫的",
-    "Use this word in your own sentence."
-  ]
-];
-
-  /* ================= dom ================= */
   const $ = (s) => document.querySelector(s);
-  const stage = $("#stage");
-  const bgImg = $("#bgImg");
-  const tabs = $("#tabs");
-  const meta = $("#sceneMeta");
-  const dialogue = $("#dialogue");
-  const closeLine = $("#closeLine");
-  const digits = $("#digits");
-  const dial = $("#dial");
-  const timerBox = $("#timer");
-  const toastEl = $("#toast");
-  const LESSON_ID = (document.querySelector(".mark")?.textContent || "L01").trim();
-  const PROGRESS_KEY = "me2d_progress_" + LESSON_ID;
-  const TIMER_KEY = "me2d_timer_min";
-  const SUB_KEY = "me2d_sub_on";
+  const el = (id) => document.getElementById(id);
+  const bgm = el("bgm");
+  bgm.src = DATA.bgm;
+  bgm.volume = 0.10;
 
-  let done = new Set();
-  let subOn = true;
-  let subTimer = null;
-  const subEl = $("#subtitle"), subWho = $("#subWho"), subText = $("#subText");
+  let scene = 0, idx = 0, started = false, auto = false, bgmOn = false;
+  let audio = null, audioCtx = null, analyser = null, source = null, dataArr = null;
+  let raf = 0, mouthOpen = 0, pulseUntil = 0, lastWord = -1;
+  let micCtrl = null, micToken = 0, listening = false;
+  let total = 45 * 60, timerId = null, timerRunning = false, spent = 0;
+  let stats = {npc: 0, pass: 0};
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function loadProgress(){
-    try {
-      const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
-      if (raw && Array.isArray(raw.done)) done = new Set(raw.done);
-      return raw && Number.isInteger(raw.scene) ? Math.max(0, Math.min(2, raw.scene)) : 0;
-    } catch(e){ return 0; }
-  }
-  function saveProgress(){
-    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({scene: sceneIndex, done: Array.from(done)})); } catch(e){}
-  }
-  function markDone(id){
-    if (!id) return;
-    done.add(id);
-    const el = document.getElementById(id);
-    if (el) el.classList.add("done");
-    saveProgress();
-    updateMeter();
-  }
-  function updateMeter(){
-    const s = SCENES[sceneIndex];
-    if (!s) return;
-    const ids = s.lines.map((l, i) => l.y ? "y" + sceneIndex + "_" + i : null).filter(Boolean);
-    const inScene = ids.filter(id => done.has(id)).length;
-    $("#turnMeter").innerHTML = "本幕 <b>" + inScene + "</b>/" + ids.length + " · 全课 <b>" + done.size + "</b>/24";
-  }
-  function setSubtitle(text, who){
-    if (!subOn || !text){ subEl.classList.remove("show"); return; }
-    subWho.textContent = who || "NPC";
-    subText.textContent = text;
-    subEl.classList.add("show");
-    clearTimeout(subTimer);
-    subTimer = setTimeout(() => subEl.classList.remove("show"), 9000);
-  }
-  function applySubToggle(){
-    if (!subOn) subEl.classList.remove("show");
-    $("#subToggle").textContent = "字幕 " + (subOn ? "开" : "关");
-  }
-  function loadSub(){
-    try { subOn = localStorage.getItem(SUB_KEY) !== "0"; } catch(e){ subOn = true; }
-  }
+  function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+  function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function toast(t){ const x = el("toast"); x.textContent = t; x.classList.add("show"); clearTimeout(x._t); x._t = setTimeout(()=>x.classList.remove("show"), 2200); }
 
-  let sceneIndex = 0;
-  let currentRec = null;       // {lineEl, recorder, stream, chunks}
-  let currentVoice = null;     // {id, ctrl, btn, box}
-  let speaking = false;
-  let authCtx = null;
+  function curScene(){ return DATA.scenes[scene]; }
+  function curLine(){ return curScene().lines[idx]; }
+  function castFor(s){ return DATA.cast[s.npc] || {}; }
 
-  /* ================= toast ================= */
-  let toastTimer = null;
-  function toast(msg){
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
-  }
-
-  /* ================= timer ================= */
-  let remaining = totalSeconds;
-  let tick = null;
-  let running = false;
-
-  function fmt(s){
-    s = Math.max(0, Math.round(s));
-    const m = Math.floor(s / 60), sec = s % 60;
-    return String(m).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
-  }
-  function paintTimer(){
-    digits.textContent = fmt(remaining);
-    const p = Math.max(0, Math.min(1, remaining / Math.max(1, totalSeconds)));
-    dial.style.setProperty("--p", (p * 100).toFixed(2) + "%");
-    timerBox.classList.toggle("warn", remaining <= 300);
-    timerBox.classList.toggle("over", remaining <= 0);
-  }
-  function startTimer(){
-    if (running) return;
-    if (remaining <= 0) remaining = totalSeconds;
-    running = true;
-    ensureAudio();
-    tick = setInterval(() => {
-      remaining -= 1;
-      paintTimer();
-      if (remaining === 0){
-        stopTimer();
-        beep(3);
-        toast("时间到：收尾，不拖堂。");
-      }
-    }, 1000);
-    paintTimer();
-  }
-  function stopTimer(){
-    running = false;
-    clearInterval(tick);
-    tick = null;
-  }
-  function resetTimer(){
-    stopTimer();
-    remaining = totalSeconds;
-    paintTimer();
-  }
-  function addMinute(){
-    remaining = Math.min(3600, remaining + 60);
-    paintTimer();
-    toast("加 1 分钟，剩余 " + fmt(remaining));
-  }
-  function setDuration(min, silent){
-    min = Math.max(1, Math.min(60, Math.round(min)));
-    totalSeconds = min * 60;
-    remaining = totalSeconds;
-    stopTimer();
-    paintTimer();
-    try { localStorage.setItem(TIMER_KEY, String(min)); } catch(e){}
-    if (!silent) toast("倒计时设为 " + min + " 分钟");
-  }
-  function loadTimer(){
-    let min = 45;
-    try { min = parseFloat(localStorage.getItem(TIMER_KEY) || "45"); } catch(e){}
-    if (!isFinite(min) || min < 1 || min > 60) min = 45;
-    totalSeconds = min * 60;
-    remaining = totalSeconds;
-  }
-  function ensureAudio(){
-    if (!authCtx){
-      try { authCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+  /* ---------- audio ---------- */
+  function ensureCtx(){
+    if (!audioCtx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = .55;
+      dataArr = new Uint8Array(analyser.fftSize);
     }
-    if (authCtx && authCtx.state === "suspended") authCtx.resume();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
   }
-  function beep(times){
-    if (!authCtx) return;
-    for (let i = 0; i < times; i++){
-      const o = authCtx.createOscillator(), g = authCtx.createGain();
-      const t = authCtx.currentTime + i * 0.28;
-      o.type = "sine"; o.frequency.value = 660;
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-      o.connect(g); g.connect(authCtx.destination);
-      o.start(t); o.stop(t + 0.24);
-    }
+  function stopAudio(){
+    cancelAnimationFrame(raf); raf = 0;
+    if (audio){ try { audio.pause(); } catch(e){} audio.onended = null; audio.onerror = null; audio = null; }
+    if (source){ try { source.disconnect(); } catch(e){} source = null; }
+    mouthOpen = 0; setMouth(0); el("actor").classList.remove("talking");
   }
+  function setMouth(v){
+    mouthOpen = Math.max(0, Math.min(1, v));
+    el("actor").style.setProperty("--open", mouthOpen.toFixed(3));
+  }
+  function setTalking(on){ el("actor").classList.toggle("talking", !!on); if(!on) setMouth(0); }
 
-  $("#startBtn").onclick = startTimer;
-  $("#pauseBtn").onclick = () => { stopTimer(); toast("已暂停"); };
-  $("#resetBtn").onclick = () => { resetTimer(); toast("回到 " + fmt(totalSeconds)); };
-  $("#setBtn").onclick = () => {
-    const cur = Math.round(totalSeconds / 60);
-    const v = prompt("设置倒计时（1–60 分钟，当前 " + cur + " 分钟）：", String(cur));
-    if (v === null) return;
-    const n = parseInt(v, 10);
-    if (!isFinite(n) || n < 1 || n > 60){ toast("请输入 1–60 之间的整数分钟"); return; }
-    setDuration(n);
-  };
-  $("#addBtn").onclick = addMinute;
-
-  /* ================= speech ================= */
-  function pickVoice(){
-    if (!("speechSynthesis" in window)) return null;
-    const vs = speechSynthesis.getVoices();
-    return vs.find(v => /en-GB/i.test(v.lang)) ||
-           vs.find(v => /en-US/i.test(v.lang)) ||
-           vs.find(v => /^en/i.test(v.lang)) || null;
-  }
-  function speak(text, btn){
-    if (!("speechSynthesis" in window)){ toast("当前浏览器不支持朗读。"); return; }
+  function speakFallback(text){
+    if (!("speechSynthesis" in window)){ toast("没有配音，也没有浏览器朗读。"); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-GB"; u.rate = 0.88; u.pitch = 1;
-    const v = pickVoice(); if (v) u.voice = v;
-    if (btn){ btn.textContent = "■"; u.onend = () => { btn.textContent = "▶"; }; }
+    u.lang = "en-GB"; u.rate = .92;
+    u.onstart = () => setTalking(true);
+    u.onend = () => { setTalking(false); if (auto) setTimeout(advance, 450); };
     speechSynthesis.speak(u);
   }
-  function stopSpeak(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); speaking = false; }
-  function speakScene(){
-    const s = SCENES[sceneIndex];
-    const npcLines = s.lines.filter(l => l.n).map(l => l.n);
-    if (!("speechSynthesis" in window)){ toast("当前浏览器不支持朗读。"); return; }
-    stopSpeak(); speaking = true;
-    let i = 0;
-    const next = () => {
-      if (!speaking || i >= npcLines.length) { speaking = false; return; }
-      const u = new SpeechSynthesisUtterance(npcLines[i++]);
-      u.lang = "en-GB"; u.rate = 0.88;
-      const v = pickVoice(); if (v) u.voice = v;
-      u.onend = next;
-      speechSynthesis.speak(u);
-    };
-    next();
-    toast("朗读本幕 NPC：" + s.short);
-  }
 
-  /* ================= render ================= */
-  function avatarFor(name, cls){
-    const c = name === "you"
-      ? {color:"#E07A5F", img:"", role:""}
-      : (CAST[name] || {color:"#2E4057", img:"", role:""});
-    const initial = name === "you" ? "ME" : name.split(" ").map(x => x[0]).join("").slice(0,2).toUpperCase();
-    return '<div class="avatar ' + (cls || "") + '" style="background:' + c.color + '">' +
-           '<span>' + initial + '</span>' +
-           '<img src="' + c.img + '" alt="" onerror="this.remove()">' +
-           '</div>';
-  }
-
-  function npcNameForScene(i){
-    const s = SCENES[i];
-    return (s && s.npc) || "NPC";
-  }
-
-  function renderCast(){
-    const layer = $("#castLayer");
-    const name = npcNameForScene(sceneIndex);
-    const c = CAST[name];
-    layer.innerHTML = "";
-    stage.classList.remove("has-cast");
-    if (!c || !c.bust) return;
-    const img = document.createElement("img");
-    img.alt = "";
-    img.src = c.bust;
-    img.onload = () => { img.classList.add("on"); stage.classList.add("has-cast"); };
-    img.onerror = () => { img.remove(); stage.classList.remove("has-cast"); };
-    layer.appendChild(img);
-  }
-
-  function renderTabs(){
-    tabs.innerHTML = SCENES.map((s, i) =>
-      '<button class="tab ' + (i === sceneIndex ? "on" : "") + '" data-i="' + i + '">' +
-      "Scene " + s.no + "<small>" + s.short + "</small></button>"
-    ).join("");
-    tabs.querySelectorAll(".tab").forEach(b => b.onclick = () => switchScene(+b.dataset.i));
-  }
-
-  function renderMeta(){
-    const s = SCENES[sceneIndex];
-    meta.innerHTML =
-      '<div class="meta-item"><b>Place</b>' + s.place + '</div>' +
-      '<div class="meta-item"><b>Goal</b>' + s.goal + '</div>' +
-      '<div class="meta-item" style="border-left-color:#E07A5F"><b>Obstacle</b>' + s.obstacle + '</div>' +
-      '<div class="meta-item" style="border-left-color:#2E4057"><b>Your job</b>先自己说，再看参考；点麦克风逐句录。</div>';
-  }
-
-  function renderDialogue(){
-    const s = SCENES[sceneIndex];
-    const npcName = npcNameForScene(sceneIndex);
-    let html = '';
-    let studentNo = 0;
-    s.lines.forEach((l, i) => {
-      if (l.n){
-        html += '<div class="line npc" data-i="' + i + '">' +
-          avatarFor(npcName) +
-          '<div class="bubble"><div class="who"><b>' + npcName + '</b><span>' + (CAST[npcName]?.role || "") + '</span>' +
-          '<button class="mini speak" data-i="' + i + '" title="朗读这句">▶</button></div>' +
-          '<div class="en" lang="en">' + l.n + '</div></div></div>';
-      } else {
-        studentNo++;
-        const id = "y" + sceneIndex + "_" + i;
-        const isDone = done.has(id);
-        html += '<div class="line student' + (isDone ? " done" : "") + '" data-i="' + i + '" id="' + id + '">' +
-          avatarFor("you","") +
-          '<div class="bubble"><div class="who"><b>YOU</b><span>你的回答 · 第 ' + studentNo + ' 句</span></div>' +
-          '<div class="answer-area">' +
-            '<div class="answer-actions">' +
-              '<button class="reveal" data-target="' + id + '">看参考答句</button>' +
-              (l.v ? '<button class="vbtn" data-target="' + id + '">变体</button>' : '') +
-              '<span class="rec-hint">先自己说</span>' +
-            '</div>' +
-            '<div class="answer-text' + (isDone ? " show" : "") + '"><div class="t" lang="en">' + l.y + '</div>' +
-              (l.v ? '<div class="variant"><b>Another way</b><span lang="en">' + l.v + '</span></div>' : '') +
-            '</div>' +
-            '<div class="rec-row">' +
-              '<button class="voice" data-line="' + id + '">🎤 语音</button>' +
-              '<button class="mic" data-line="' + id + '" title="录这一句">🎙</button>' +
-              '<span class="rec-hint">点“语音”逐句说；点麦克风只录音</span>' +
-            '</div>' +
-            '<div class="voice-box" data-box="' + id + '"></div>' +
-          '</div></div></div>';
-      }
-    });
-    dialogue.innerHTML = html;
-    closeLine.textContent = s.close;
-    const firstNpc = s.lines.find(l => l.n);
-    if (firstNpc) setSubtitle(firstNpc.n, npcName);
-
-    dialogue.querySelectorAll(".speak").forEach(b => {
-      b.onclick = () => speak(SCENES[sceneIndex].lines[+b.dataset.i].n, b);
-    });
-    dialogue.querySelectorAll(".reveal").forEach(b => {
-      b.onclick = () => {
-        const el = document.getElementById(b.dataset.target);
-        const t = el.querySelector(".answer-text");
-        const on = t.classList.toggle("show");
-        b.textContent = on ? "收起答句" : "看参考答句";
-        if (on) markDone(b.dataset.target);
-      };
-    });
-    dialogue.querySelectorAll(".vbtn").forEach(b => {
-      b.onclick = () => {
-        const el = document.getElementById(b.dataset.target);
-        const v = el.querySelector(".variant");
-        const on = v.classList.toggle("show");
-        b.style.opacity = on ? ".55" : "1";
-      };
-    });
-    dialogue.querySelectorAll(".mic").forEach(b => {
-      b.onclick = () => toggleRecord(b.dataset.line, b);
-    });
-    dialogue.querySelectorAll(".voice").forEach(b => {
-      b.onclick = () => toggleVoice(b.dataset.line, b);
-    });
-    dialogue.querySelectorAll(".line").forEach(n => {
-      n.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
-        const t = n.querySelector(".en");
-        if (!t) return;
-        setSubtitle(t.textContent.trim(), n.classList.contains("student") ? "YOU" : npcName);
-      });
-    });
-    updateMeter();
-  }
-
-  function paintBg(){
-    const s = SCENES[sceneIndex];
-    stage.className = "stage s" + (sceneIndex + 1);
-    bgImg.style.display = "none";
-    bgImg.onload = () => { bgImg.style.display = "block"; };
-    bgImg.onerror = () => { bgImg.style.display = "none"; };
-    bgImg.src = s.bg;
-    if (bgImg.complete && bgImg.naturalWidth) bgImg.style.display = "block";
-  }
-
-  function switchScene(i, silent){
-    if (i < 0 || i >= SCENES.length) return;
-    stopSpeak();
-    stopRecording();
-    stopVoice();
-    sceneIndex = i;
-    renderTabs();
-    renderMeta();
-    renderDialogue();
-    renderCast();
-    paintBg();
-    setPhase(i);
-    saveProgress();
-    window.scrollTo({top: 0, behavior: "smooth"});
-    if (!silent) toast("Scene " + SCENES[i].no + " · " + SCENES[i].short);
-  }
-
-  function setPhase(i){
-    document.querySelectorAll(".pdot").forEach((b, k) => b.classList.toggle("on", k === Math.min(4, i)));
-  }
-  document.querySelectorAll(".pdot").forEach(b => {
-    b.onclick = () => {
-      const p = +b.dataset.phase;
-      if (p <= 2) switchScene(p);
-      else { setPhase(p); toast(p === 3 ? "Scene 3 在学习中心" : "产出：9:05 迟到 60 秒"); }
-    };
-  });
-
-  /* ================= words ================= */
-  function renderWords(){
-    $("#words").innerHTML = WORDS.map(([w, pos, ex]) =>
-      '<div class="wcard" tabindex="0"><div class="inner">' +
-      '<div class="face front"><b>' + w + '</b><span>点一下看释义</span></div>' +
-      '<div class="face back"><b>' + w + '</b><span>' + pos + '<br>' + ex + '</span></div>' +
-      '</div></div>'
-    ).join("");
-    $("#words").querySelectorAll(".wcard").forEach(c => {
-      const flip = () => c.classList.toggle("flip");
-      c.onclick = flip;
-      c.onkeydown = (e) => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); flip(); } };
-    });
-  }
-
-  /* ================= tasks ================= */
-  document.querySelectorAll("#tasks input").forEach(cb => {
-    cb.onchange = () => cb.closest(".task").classList.toggle("done", cb.checked);
-  });
-
-  /* ================= show all ================= */
-  $("#showAllBtn").onclick = () => {
-    document.querySelectorAll(".answer-text").forEach(t => t.classList.add("show"));
-    document.querySelectorAll(".reveal").forEach(b => b.textContent = "收起答句");
-    toast("已显示全部参考答句");
-  };
-  $("#hideAllBtn").onclick = () => {
-    document.querySelectorAll(".answer-text").forEach(t => t.classList.remove("show"));
-    document.querySelectorAll(".variant").forEach(v => v.classList.remove("show"));
-    document.querySelectorAll(".reveal").forEach(b => b.textContent = "看参考答句");
-  };
-  $("#speakSceneBtn").onclick = speakScene;
-  $("#subToggle").onclick = () => {
-    subOn = !subOn;
-    try { localStorage.setItem(SUB_KEY, subOn ? "1" : "0"); } catch(e){}
-    applySubToggle();
-    if (subOn){
-      const s = SCENES[sceneIndex];
-      const l = s.lines.find(x => x.n);
-      if (l) setSubtitle(l.n, npcNameForScene(sceneIndex));
-    }
-    toast(subOn ? "字幕已开（半透明，不挡脸）" : "字幕已关");
-  };
-
-  $("#prevScene").onclick = () => switchScene(sceneIndex - 1);
-  $("#nextScene").onclick = () => switchScene(sceneIndex + 1);
-
-  function revealNext(){
-    const nodes = [...dialogue.querySelectorAll(".line.student")];
-    const first = nodes.find(n => !done.has(n.id));
-    if (first){
-      if (!first.querySelector(".answer-text.show")) first.querySelector(".reveal").click();
-      first.scrollIntoView({behavior:"smooth", block:"center"});
-    } else if (sceneIndex < SCENES.length - 1){
-      switchScene(sceneIndex + 1);
-    } else {
-      toast("本课 24 轮已完成；用 60 秒复述三幕，再收尾。");
-    }
-  }
-  $("#nextLineBtn").onclick = revealNext;
-
-
-  /* ================= immersion ================= */
-  let imLines = [], imIndex = 0, imAuto = false, imAutoTimer = null, imBgmOn = false;
-  const imBgm = $("#imBgm");
-  imBgm.src = "assets/audio/bgm/" + LESSON_ID + ".mp3";
-
-  function imBuild(){
-    imLines = [];
-    const s = SCENES[sceneIndex];
-    s.lines.forEach((l) => {
-      if (l.n) imLines.push({who:"npc", text:l.n});
-      if (l.y) imLines.push({who:"you", text:l.y});
-    });
-  }
-
-  function imRender(){
-    if (!imLines.length) imBuild();
-    const s = SCENES[sceneIndex];
-    const line = imLines[Math.min(imIndex, imLines.length - 1)];
-    const npc = npcNameForScene(sceneIndex);
-    const c = CAST[npc];
-
-    $("#imScene").textContent = "Scene " + s.no + " · " + s.short;
-    $("#imBg").src = s.bg;
-    $("#imBg").style.display = "block";
-
-    const cast = $("#imCast");
-    cast.innerHTML = "";
-    if (c && c.bust){
-      const img = document.createElement("img");
-      img.alt = npc;
-      img.src = c.bust;
-      img.onerror = () => { img.remove(); };
-      cast.appendChild(img);
-    } else {
-      const mono = document.createElement("div");
-      mono.className = "im-mono";
-      mono.textContent = (npc || "N").slice(0, 2).toUpperCase();
-      cast.appendChild(mono);
-    }
-
-    $("#imSpeaker").textContent = line.who === "you" ? "YOU" : npc.toUpperCase();
-    $("#imText").textContent = line.text;
-    $("#imText").className = "im-text" + (line.who === "you" ? " you" : "");
-    $("#imProgress").textContent = (imIndex + 1) + " / " + imLines.length;
-    $("#imPrev").disabled = imIndex === 0 && sceneIndex === 0;
-    $("#imNext").textContent = (imIndex >= imLines.length - 1 && sceneIndex >= SCENES.length - 1) ? "完成" : "继续 →";
-  }
-
-  function imNext(){
-    if (imIndex < imLines.length - 1){
-      imIndex++;
-    } else if (sceneIndex < SCENES.length - 1){
-      switchScene(sceneIndex + 1, true);
-      imBuild();
-      imIndex = 0;
-    } else {
-      imStopAuto();
-      toast("三幕完成。可以退出，用 60 秒复述一遍。");
-      return;
-    }
-    imRender();
-  }
-
-  function imPrev(){
-    if (imIndex > 0){
-      imIndex--;
-    } else if (sceneIndex > 0){
-      switchScene(sceneIndex - 1, true);
-      imBuild();
-      imIndex = imLines.length - 1;
-    }
-    imRender();
-  }
-
-  function imStopAuto(){
-    imAuto = false;
-    clearInterval(imAutoTimer);
-    imAutoTimer = null;
-    $("#imAuto").classList.remove("on");
-    $("#imAuto").textContent = "▶ 自动";
-  }
-
-  function imToggleAuto(){
-    if (imAuto) { imStopAuto(); return; }
-    imAuto = true;
-    $("#imAuto").classList.add("on");
-    $("#imAuto").textContent = "❚❚ 自动";
-    imAutoTimer = setInterval(imNext, 3400);
-  }
-
-  function imToggleMusic(){
-    if (imBgmOn){
-      imBgm.pause();
-      imBgmOn = false;
-      $("#imMusic").classList.remove("on");
-      $("#imMusic").textContent = "♪ 音乐";
-      return;
-    }
-    imBgm.volume = 0.32;
-    imBgm.play().then(() => {
-      imBgmOn = true;
-      $("#imMusic").classList.add("on");
-      $("#imMusic").textContent = "♪ 音乐开";
-    }).catch(() => {
-      $("#imMusic").textContent = "♪ 无 BGM";
-      toast("把 " + LESSON_ID + ".mp3 放进 assets/audio/bgm/ 就有背景音乐。");
-    });
-  }
-
-  function enterImmersion(){
-    imBuild();
-    imIndex = 0;
-    document.body.classList.add("immersion-open");
-    $("#immersive").setAttribute("aria-hidden", "false");
-    imRender();
-    if (imBgm.paused) imToggleMusic();
-  }
-
-  function exitImmersion(){
-    imStopAuto();
-    document.body.classList.remove("immersion-open");
-    $("#immersive").setAttribute("aria-hidden", "true");
-    imBgm.pause();
-    imBgmOn = false;
-    $("#imMusic").classList.remove("on");
-    $("#imMusic").textContent = "♪ 音乐";
-  }
-
-  $("#immersionBtn").onclick = enterImmersion;
-  $("#imExit").onclick = exitImmersion;
-  $("#imNext").onclick = imNext;
-  $("#imPrev").onclick = imPrev;
-  $("#imAuto").onclick = imToggleAuto;
-  $("#imMusic").onclick = imToggleMusic;
-
-  /* ================= voice check ================= */
-  function esc(s){
-    return String(s || "").replace(/[&<>"']/g, function(c){
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-    });
-  }
-
-  function stopVoice(){
-    if (!currentVoice) return;
-    const v = currentVoice;
-    currentVoice = null;
-    v.btn.classList.remove("listening");
-    v.btn.textContent = "🎤 语音";
-    try { v.ctrl.stop(); } catch(e) {}
-  }
-
-  function toggleVoice(id, btn){
-    if (currentVoice && currentVoice.id === id) { stopVoice(); return; }
-    if (currentVoice) stopVoice();
-    startVoice(id, btn);
-  }
-
-  function startVoice(id, btn){
-    const line = document.getElementById(id);
+  function playLine(){
+    const line = curLine();
     if (!line) return;
-    if (!window.VoiceCheck || !VoiceCheck.supported()){
-      toast("这个浏览器不支持语音识别，请用 Chrome / Edge");
+    stopAudio();
+    if (line.who !== "npc") return;
+    stats.npc++;
+    if (!line.audio){ speakFallback(line.text); return; }
+    ensureCtx();
+    audio = new Audio(line.audio);
+    audio.preload = "auto";
+    audio.volume = .98;
+    if (audioCtx){
+      try {
+        source = audioCtx.createMediaElementSource(audio);
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      } catch(e){ source = null; }
+    }
+    audio.onplay = () => { setTalking(true); lastWord = -1; tick(); };
+    audio.onended = () => {
+      setTalking(false);
+      setMouth(0);
+      if (auto){
+        const nx = curScene().lines[idx+1];
+        if (nx && nx.who === "npc") setTimeout(() => { if (auto && !audio) advance(); }, 520);
+      }
+    };
+    audio.onerror = () => { speakFallback(line.text); };
+    audio.play().catch(() => speakFallback(line.text));
+  }
+
+  function tick(){
+    cancelAnimationFrame(raf);
+    const loop = () => {
+      if (!audio){ return; }
+      if (!audio.paused && analyser){
+        analyser.getByteTimeDomainData(dataArr);
+        let sum = 0;
+        for (let i=0;i<dataArr.length;i++){ const x=(dataArr[i]-128)/128; sum += x*x; }
+        const rms = Math.sqrt(sum / dataArr.length);
+        const amp = Math.max(0, Math.min(1, rms * 10.5));
+        const pulse = performance.now() < pulseUntil ? .74 : 0;
+        setMouth(Math.max(amp, pulse));
+      }
+      highlight(audio ? audio.currentTime : 0);
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  /* ---------- subtitle words ---------- */
+  let wordEls = [], wordTimes = [];
+  function norm(w){ return String(w||"").toLowerCase().replace(/[^a-z0-9']/g,""); }
+  function renderWords(text, timing){
+    const parts = String(text||"").split(/(\s+)/);
+    const toks = parts.filter(p => p && !/^\s+$/.test(p));
+    wordEls = []; wordTimes = [];
+    let ti = 0, html = "";
+    const usable = timing && timing.length;
+    for (let i=0;i<parts.length;i++){
+      const p = parts[i];
+      if (!p) continue;
+      if (/^\s+$/.test(p)){ html += p; continue; }
+      let t = null;
+      if (usable){
+        if (ti < timing.length) t = timing[ti];
+        ti++;
+      }
+      const cls = "w";
+      html += '<span class="' + cls + '" data-i="' + wordEls.length + '"' + (t ? ' data-start="' + t.start + '"' : '') + '>' + esc(p) + '</span>';
+      wordEls.push({el:null, start: t ? Number(t.start) : null, end: t ? Number(t.end) : null});
+    }
+    el("line").innerHTML = html;
+    wordEls.forEach((w,i) => { w.el = el("line").querySelector('[data-i="'+i+'"]'); });
+    if (!usable){
+      const dur = 3.2;
+      wordEls.forEach((w,i) => { w.start = i * dur / Math.max(1,wordEls.length); w.end = (i+1) * dur / Math.max(1,wordEls.length); });
+    }
+    lastWord = -1;
+  }
+  function highlight(t){
+    if (!wordEls.length) return;
+    let k = -1;
+    for (let i=0;i<wordEls.length;i++){ if (wordEls[i].start != null && wordEls[i].start <= t + .02) k = i; else break; }
+    if (k === lastWord) return;
+    lastWord = k;
+    wordEls.forEach((w,i) => {
+      if (!w.el) return;
+      w.el.classList.toggle("said", i < k);
+      w.el.classList.toggle("active", i === k);
+    });
+    if (k >= 0) pulseUntil = performance.now() + 130;
+  }
+
+  /* ---------- render ---------- */
+  function renderSceneChrome(){
+    const s = curScene(), c = castFor(s);
+    el("scenePill").textContent = "Scene " + s.no + " / 3 · " + s.short;
+    el("locKicker").textContent = "SCENE " + s.no + " · " + (s.no===1?"8:40 A.M.":s.no===2?"9:20 A.M.":"4:10 P.M.");
+    el("locName").textContent = s.place || s.short;
+    el("locGoal").textContent = (s.goal || "") + (s.obstacle ? " · " + s.obstacle : "");
+    const bg = el("bg");
+    if (bg.getAttribute("src") !== c.bg){
+      bg.classList.add("fade");
+      setTimeout(()=>{ bg.src = c.bg; bg.onload = ()=>bg.classList.remove("fade"); }, 120);
+    }
+    const actor = el("actor");
+    actor.style.setProperty("--mx", c.mx + "%");
+    actor.style.setProperty("--my", c.my + "%");
+    actor.style.setProperty("--mw", c.mw + "%");
+    actor.style.setProperty("--mh", c.mh + "%");
+    const img = el("actorImg");
+    if (img.getAttribute("src") !== c.img){
+      actor.classList.add("out");
+      setTimeout(()=>{ img.src = c.img; img.alt = s.npc; actor.classList.remove("out"); }, 150);
+    }
+  }
+
+  function renderLine(autoplay){
+    const s = curScene(), line = curLine(), c = castFor(s);
+    stopMic();
+    renderSceneChrome();
+    el("speaker").textContent = line.who === "you" ? "YOU" : s.npc.toUpperCase();
+    el("speaker").className = "speaker" + (line.who === "you" ? " you" : "");
+    el("speakerRole").textContent = line.who === "you" ? "你的回答" : (c.cn || c.role || "");
+    el("line").className = "line" + (line.who === "you" ? " you" : "");
+    renderWords(line.text, line.who === "npc" ? line.words : null);
+    el("lineProgress").textContent = (idx+1) + " / " + s.lines.length;
+    const done = (scene*16 + idx + 1) / 48 * 100;
+    el("progressBar").style.width = done + "%";
+    el("feedback").textContent = "";
+    el("feedback").className = "feedback";
+    el("live").textContent = "";
+    el("micBtn").style.display = line.who === "you" ? "grid" : "none";
+    el("micBtn").classList.remove("listening");
+    el("micBtn").disabled = false;
+    el("replayBtn").style.display = line.who === "npc" ? "" : "none";
+    el("prevBtn").disabled = (scene === 0 && idx === 0);
+    el("nextBtn").textContent = line.who === "you" ? "跳过 →" : (scene === 2 && idx === s.lines.length-1 ? "完成" : "继续 →");
+    el("hint").textContent = line.who === "you" ? "点麦克风，用英语回答；通过后会自动进入下一句。" : "听 NPC 说完，词会跟着高亮；点继续进入下一句。";
+    el("nextBtn").classList.toggle("main", true);
+    updateDrawer();
+    if (autoplay !== false){
+      if (line.who === "npc") playLine();
+      else { stopAudio(); }
+    }
+  }
+
+  function advance(){
+    if (!started) return;
+    stopAudio();
+    const s = curScene();
+    if (idx < s.lines.length - 1){ idx++; renderLine(true); return; }
+    if (scene < DATA.scenes.length - 1){
+      scene++; idx = 0;
+      flashScene();
+      renderLine(true);
       return;
     }
-    const answer = line.querySelector(".answer-text .t");
-    const variant = line.querySelector(".variant span");
-    const box = line.querySelector(".voice-box");
-    const expected = answer ? answer.textContent.trim() : "";
-    const variants = variant ? [variant.textContent.trim()] : [];
-    box.classList.add("show");
-    box.innerHTML = '<div class="vstatus">正在听… 说完停 1 秒自动判定</div><div class="vtrans"></div>';
-    btn.classList.add("listening");
-    btn.textContent = "■ 停止";
+    finish();
+  }
+  function back(){
+    if (!started) return;
+    stopAudio();
+    if (idx > 0){ idx--; renderLine(true); return; }
+    if (scene > 0){ scene--; idx = DATA.scenes[scene].lines.length - 1; renderLine(true); }
+  }
+  function jumpTo(si, li){
+    stopAudio(); scene = si; idx = li; closeDrawer(); renderLine(true);
+  }
 
-    function reset(){
-      btn.classList.remove("listening");
-      btn.textContent = "🎤 语音";
-      if (currentVoice && currentVoice.id === id) currentVoice = null;
+  function flashScene(){
+    const s = curScene();
+    el("flashKicker").textContent = "SCENE " + s.no;
+    el("flashTitle").textContent = s.short + " · " + (s.place || "");
+    el("sceneFlash").classList.add("show");
+    setTimeout(()=>el("sceneFlash").classList.remove("show"), 1050);
+  }
+
+  /* ---------- voice answer ---------- */
+  function stopMic(){
+    micToken++;
+    if (micCtrl){ try { micCtrl.stop(); } catch(e){} micCtrl = null; }
+    listening = false;
+    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; }
+  }
+  function applyVoiceResult(r, line){
+    const pct = Math.round((r.score || 0) * 100);
+    const tr = r.transcript || "";
+    const safe = esc(tr).replace(/"/g, "&quot;");
+    el("live").innerHTML = "识别：<b>" + (tr ? esc(tr) : "（没听到）") + "</b>" +
+      ' <input class="fix-input" id="fixInput" value="' + safe + '" aria-label="修正识别文本">' +
+      ' <button class="fix-asr" id="fixAsr" type="button">重新判分</button>';
+    const fix = el("fixAsr");
+    if (fix) fix.onclick = () => {
+      const t = el("fixInput").value;
+      const rr = VoiceCheck.score(t, line.text, line.variants || []);
+      rr.transcript = t.trim();
+      applyVoiceResult(rr, line);
+    };
+    if (r.pass){
+      stats.pass++;
+      el("feedback").className = "feedback ok";
+      el("feedback").textContent = "✓ 通过 · " + pct + " 分。下一句。";
+      setTimeout(() => { if (started) advance(); }, 720);
+    } else {
+      el("feedback").className = "feedback bad";
+      const miss = (r.missing || []).slice(0,5).join(" / ");
+      el("feedback").textContent = "再试一次 · " + pct + " 分" + (miss ? " · 缺：" + miss : "") + "。先说完整句，再点麦克风。";
     }
-
-    const ctrl = VoiceCheck.listen({
-      expected: expected,
-      variants: variants,
-      onUpdate: function(u){
-        const t = box.querySelector(".vtrans");
-        if (t) t.textContent = u.transcript || "…";
+  }
+  function startMic(){
+    if (listening){ stopMic(); return; }
+    const line = curLine();
+    if (!line || line.who !== "you") return;
+    if (!window.VoiceCheck || !VoiceCheck.supported()){
+      el("feedback").className = "feedback bad";
+      el("feedback").textContent = "这个浏览器不支持语音识别。用 Chrome / Edge 打开，或点“跳过”。";
+      return;
+    }
+    ensureCtx();
+    const token = ++micToken;
+    listening = true;
+    const b = el("micBtn"); b.classList.add("listening"); b.disabled = false;
+    el("feedback").className = "feedback";
+    el("feedback").textContent = "在听……说完停 1 秒会自动判分。";
+    el("live").textContent = "";
+    micCtrl = VoiceCheck.listen({
+      expected: line.text, variants: line.variants || [],
+      onUpdate: (r) => {
+        if (token !== micToken) return;
+        el("live").innerHTML = r.transcript ? "识别：<b>" + esc(r.transcript) + "</b>" : "识别：<b>…</b>";
       },
-      onError: function(err){
-        reset();
-        const msg = err === "not-allowed" ? "麦克风没被允许：点地址栏的锁，允许麦克风后再试。" :
-                    err === "unsupported" ? "这个浏览器不支持语音识别，请用 Chrome / Edge。" :
-                    "没听清（" + err + "），再点一次语音。";
-        box.innerHTML = '<div class="vstatus err">' + msg + "</div>";
+      onResult: (r) => {
+        if (token !== micToken) return;
+        listening = false; micCtrl = null;
+        b.classList.remove("listening"); b.disabled = false;
+        applyVoiceResult(r, line);
       },
-      onResult: function(res){
-        reset();
-        if (res.pass) markDone(id);
-        renderVoiceResult(box, res, id, btn);
+      onError: (e) => {
+        if (token !== micToken) return;
+        listening = false; micCtrl = null;
+        b.classList.remove("listening");
+        el("feedback").className = "feedback bad";
+        el("feedback").textContent = e === "not-allowed" ? "麦克风被拒绝。允许权限后重试，或点“跳过”。" : "没听清（" + e + "）。再点一次麦克风。";
       }
     });
-    if (!ctrl){ reset(); return; }
-    currentVoice = {id: id, ctrl: ctrl, btn: btn, box: box};
+    if (!micCtrl){ listening = false; b.classList.remove("listening"); }
   }
 
-  function renderVoiceResult(box, res, id, btn){
-    const pct = Math.round(res.score * 100);
-    const miss = (res.missing || []).slice(0, 6);
-    box.classList.add("show");
-    box.innerHTML =
-      '<div class="vtop"><span class="vscore ' + (res.pass ? "ok" : "no") + '">' +
-        (res.pass ? "✓ 通过" : "再试一次") + " · " + pct +
-      '</span><span class="vstatus">' + (res.pass ? "关键词和数字都对上了" : "识别到 " + pct + " 分") + '</span></div>' +
-      '<div class="vheard">' + (esc(res.transcript) || "（没有听到英文）") + '</div>' +
-      '<div class="vmiss">' + (res.pass ? "可以点“看参考答句”对照。" : "还差：" + (miss.length ? esc(miss.join(" / ")) : "关键信息")) + '</div>' +
-      '<div class="vactions"><button class="vretry">再说一次</button><button class="vshow">看参考答句</button><button class="vedit">修正识别文本</button></div>';
+  /* ---------- timer ---------- */
+  function paintTimer(){
+    const t = el("timerBtn"); t.textContent = fmt(total);
+    t.classList.toggle("low", total <= 300);
+    const d = el("drawerTimer"); if (d) d.textContent = fmt(total);
+  }
+  function startTimer(){
+    if (timerRunning) return;
+    timerRunning = true;
+    timerId = setInterval(()=>{
+      if (!timerRunning) return;
+      total--; spent++;
+      paintTimer();
+      if (total <= 0){ timerRunning = false; clearInterval(timerId); timerId = null; toast("45 分钟到。可以继续，也可以收尾。"); }
+    }, 1000);
+  }
+  function toggleTimer(){ timerRunning = !timerRunning; if (timerRunning) startTimer(); paintTimer(); }
+  function resetTimer(min){ total = (min || 45) * 60; spent = 0; paintTimer(); }
 
-    box.querySelector(".vretry").onclick = function(){ startVoice(id, btn); };
-    box.querySelector(".vshow").onclick = function(){
-      const r = document.getElementById(id);
-      const reveal = r ? r.querySelector(".reveal") : null;
-      if (reveal) reveal.click();
-    };
-    box.querySelector(".vedit").onclick = function(){
-      const t = prompt("把识别文本改成你实际说的英文：", res.transcript || "");
-      if (t === null) return;
-      const line = document.getElementById(id);
-      const variant = line ? line.querySelector(".variant span") : null;
-      const expected = line ? (line.querySelector(".answer-text .t") || {}).textContent || "" : "";
-      const r = VoiceCheck.score(t, expected, variant ? [variant.textContent.trim()] : []);
-      renderVoiceResult(box, r, id, btn);
-    };
+  /* ---------- drawer ---------- */
+  function updateDrawer(){
+    const s = curScene();
+    el("scriptTitle").textContent = "Scene " + s.no + " · " + s.short;
+    el("scriptList").innerHTML = s.lines.map((l,i) =>
+      '<div class="script-item ' + (l.who==="you"?"you":"") + '" data-i="' + i + '"><div class="who">' + (l.who==="you"?"YOU":s.npc.toUpperCase()) + '</div><div class="txt">' + esc(l.text) + '</div></div>'
+    ).join("");
+    el("scriptList").querySelectorAll(".script-item").forEach(n => n.onclick = () => jumpTo(scene, Number(n.dataset.i)));
+    el("wordGrid").innerHTML = DATA.words.map(w =>
+      '<div class="word-card"><b>' + esc(w.word) + (w.core?' ·':'') + '</b><small>' + esc(w.pos || "") + ' ' + esc(w.zh || "") + '</small></div>'
+    ).join("");
+    const tasks = [
+      ["问清注册大厅的位置", scene>0 || idx>=2],
+      ["完成注册，知道照片在哪拍", scene>0 || idx>=10],
+      ["和 Nadia 交换 3 条信息", scene>1],
+      ["没有 partner 也能订到时段", scene>2],
+      ["60 秒产出：9:05 迟到怎么办", false]
+    ];
+    el("taskList").innerHTML = tasks.map(([t,ok],i) =>
+      '<label class="task"><input type="checkbox" data-i="'+i+'" ' + (ok?"checked":"") + '><span>'+esc(t)+'</span></label>'
+    ).join("");
+    el("taskList").querySelectorAll("input").forEach(cb => cb.onchange = () => cb.closest(".task").classList.toggle("done", cb.checked));
+    paintTimer();
+  }
+  function openDrawer(tab){
+    document.body.classList.add("drawer-open");
+    if (tab) setTab(tab);
+  }
+  function closeDrawer(){ document.body.classList.remove("drawer-open"); }
+  function setTab(tab){
+    document.querySelectorAll(".dtab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+    document.querySelectorAll(".dsec").forEach(x => x.classList.toggle("on", x.id === "sec-" + tab));
   }
 
-  /* ================= recording ================= */
-  function stopRecording(){
-    if (!currentRec) return;
-    const {recorder, stream, btn} = currentRec;
-    try { recorder.stop(); } catch(e){}
-    stream.getTracks().forEach(t => t.stop());
-    btn.classList.remove("rec");
-    btn.textContent = "🎙";
-    currentRec = null;
-  }
-  async function toggleRecord(id, btn){
-    if (currentRec && currentRec.id === id){ stopRecording(); return; }
-    if (currentRec) stopRecording();
-
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      toast("此浏览器不支持录音，请用 Chrome/Edge，并通过 localhost 打开。");
-      return;
-    }
-    let stream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({audio:true});
-    } catch(e){
-      toast("麦克风未授权或不可用：请允许麦克风，并用 http://localhost 打开。");
-      return;
-    }
-    let mime = "";
-    if (window.MediaRecorder){
-      mime = ["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(m => MediaRecorder.isTypeSupported(m)) || "";
-    }
-    if (!window.MediaRecorder){ stream.getTracks().forEach(t=>t.stop()); toast("此浏览器不支持 MediaRecorder。"); return; }
-
-    const chunks = [];
-    const rec = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
-    currentRec = {id, recorder:rec, stream, btn, chunks};
-    btn.classList.add("rec"); btn.textContent = "■";
-
-    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-    rec.onstop = () => {
-      const blob = new Blob(chunks, {type: mime || "audio/webm"});
-      const url = URL.createObjectURL(blob);
-      const line = document.getElementById(id);
-      const row = line.querySelector(".rec-row");
-      row.querySelectorAll("audio").forEach(a => a.remove());
-      const a = document.createElement("audio");
-      a.controls = true; a.src = url;
-      row.appendChild(a);
-      btn.classList.remove("rec"); btn.textContent = "🎙";
-      currentRec = null;
-      toast("已录好，点播放回听。");
-    };
-    rec.start();
-    toast("录音中……再点一次停止");
+  /* ---------- bgm ---------- */
+  function toggleMusic(){
+    if (bgmOn){ bgm.pause(); bgmOn = false; el("musicBtn").classList.remove("on"); el("musicBtn").textContent = "♪ 音乐"; return; }
+    bgm.volume = .10;
+    bgm.play().then(()=>{ bgmOn = true; el("musicBtn").classList.add("on"); el("musicBtn").textContent = "♪ 音乐开"; }).catch(()=>{ toast("浏览器拦住了音乐，点一下页面再试。"); });
   }
 
-  /* ================= keyboard ================= */
+  /* ---------- end ---------- */
+  function finish(){
+    stopAudio(); stopMic();
+    el("statNpc").textContent = stats.npc;
+    el("statPass").textContent = stats.pass;
+    el("statTime").textContent = fmt(spent);
+    el("end").classList.add("show");
+    el("nextBtn").disabled = true;
+  }
+  function restart(){
+    stopAudio(); stopMic(); scene = 0; idx = 0; stats = {npc:0, pass:0}; spent = 0; total = 45*60;
+    el("end").classList.remove("show"); el("nextBtn").disabled = false; renderLine(true);
+  }
+
+  /* ---------- start ---------- */
+  function start(){
+    if (started) return;
+    started = true;
+    document.body.classList.add("started");
+    ensureCtx(); resetTimer(45); startTimer();
+    el("bgm").play().then(()=>{ bgmOn = true; el("musicBtn").classList.add("on"); el("musicBtn").textContent = "♪ 音乐开"; }).catch(()=>{});
+    renderLine(true);
+  }
+
+  /* ---------- events ---------- */
+  el("startBtn").onclick = start;
+  el("nextBtn").onclick = () => { if (curLine().who === "you") advance(); else advance(); };
+  el("prevBtn").onclick = back;
+  el("replayBtn").onclick = playLine;
+  el("micBtn").onclick = startMic;
+  el("drawerBtn").onclick = () => openDrawer("script");
+  el("drawerClose").onclick = closeDrawer;
+  el("scrim").onclick = closeDrawer;
+  document.querySelectorAll(".dtab").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  el("musicBtn").onclick = toggleMusic;
+  el("autoBtn").onclick = () => {
+    auto = !auto;
+    el("autoBtn").classList.toggle("on", auto);
+    el("autoBtn").textContent = auto ? "❚❚ 自动" : "▶ 自动";
+    if (auto && audio && audio.paused) playLine();
+    if (!auto) toast("自动已关：你的回合不会自动跳过。");
+  };
+  el("timerBtn").onclick = toggleTimer;
+  el("tPause").onclick = toggleTimer;
+  el("t45").onclick = () => resetTimer(45);
+  el("t30").onclick = () => resetTimer(30);
+  el("tCustom").onclick = () => { const n = Math.max(1, Math.min(60, Math.round(Number(el("tCustomMin").value) || 20))); el("tCustomMin").value = n; resetTimer(n); if (!timerRunning) startTimer(); toast("倒计时已设为 " + n + " 分钟。"); };
+  el("tReset").onclick = () => resetTimer(45);
+  el("againBtn").onclick = restart;
+  el("closeEnd").onclick = () => el("end").classList.remove("show");
   document.addEventListener("keydown", (e) => {
-    if (document.body.classList.contains("immersion-open")){
-      if (e.key === "Escape"){ exitImmersion(); return; }
-      if (e.key === "ArrowRight" || e.code === "Space"){ e.preventDefault(); imNext(); return; }
-      if (e.key === "ArrowLeft"){ e.preventDefault(); imPrev(); return; }
+    if (!started) { if (e.key === "Enter") start(); return; }
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "Escape"){ closeDrawer(); el("end").classList.remove("show"); return; }
+    if (e.key === "ArrowRight"){ e.preventDefault(); advance(); }
+    if (e.key === "ArrowLeft"){ e.preventDefault(); back(); }
+    if (e.key.toLowerCase() === "m"){ e.preventDefault(); startMic(); }
+    if (e.key === " "){
+      if (curLine().who === "you"){ e.preventDefault(); startMic(); }
+      else if (audio){ e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+      else { e.preventDefault(); playLine(); }
     }
-    const tag = (e.target.tagName || "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
-    if (e.code === "Space"){ e.preventDefault(); running ? stopTimer() : startTimer(); }
-    else if (e.key === "ArrowRight"){
-      e.preventDefault();
-      revealNext();
-    }
-    else if (e.key.toLowerCase() === "s"){ $("#showAllBtn").click(); }
-    else if (e.key === "Escape"){ $("#hideAllBtn").click(); stopSpeak(); stopRecording(); }
   });
+  window.addEventListener("beforeunload", () => { stopAudio(); stopMic(); });
 
-  /* ================= init ================= */
-  const startScene = loadProgress();
-  loadSub();
-  loadTimer();
-  renderTabs();
-  renderMeta();
-  renderDialogue();
-  renderCast();
-  paintBg();
-  renderWords();
-  const coreBadge = [...document.querySelectorAll(".badges .badge")].find(x => x.textContent.includes("核心词"));
-  if (coreBadge) coreBadge.innerHTML = "<b>" + WORDS.length + "</b> 核心词";
-  const wordTitle = $("#wordTitle");
-  if (wordTitle) wordTitle.textContent = WORDS.length + " 个核心词 · 点卡翻面";
+  // initial drawer content without starting audio
+  updateDrawer();
   paintTimer();
-  applySubToggle();
-  if (startScene > 0) switchScene(startScene, true);
-  if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 })();
 </script>
 </body>
