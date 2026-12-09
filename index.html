@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISSION ENGLISH · 12 节 2D 情景课</title>
+<style>
+  :root{
+    --ink:#24352E; --sub:#5C6C66; --brick:#B45C3E; --brick-d:#8E4128;
+    --sage:#5E7B6B; --sage-l:#DDE7DF; --sand:#F6EFDF; --paper:#FFFDF7;
+    --line:#E7DECD; --gold:#C9A25A;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Palatino Linotype","Book Antiqua",Georgia,"Songti SC","Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:
+    radial-gradient(1100px 380px at 82% -4%, rgba(180,92,62,.14), transparent 60%),
+    radial-gradient(900px 420px at 8% 0%, rgba(94,123,107,.12), transparent 62%),
+    linear-gradient(180deg,#FBF6EA 0%,#F4EEE0 100%);
+    min-height:100vh;padding:28px 16px 56px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#24352E 0%,#31463C 62%,#3D5749 100%);
+    color:#F7F1E3;border-radius:22px;padding:48px 52px;box-shadow:0 22px 50px rgba(36,53,46,.22)}
+  .hero:after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(201,162,90,.42),rgba(201,162,90,0) 70%)}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#D8C7A6;font-weight:800}
+  h1{font-family:var(--serif);font-size:44px;line-height:1.08;margin:12px 0 6px;letter-spacing:.01em}
+  h1 em{color:#E9B98A;font-style:normal}
+  .lead{max-width:720px;color:#D9E3DC;font-size:14.5px;line-height:1.85;margin-top:10px}
+  .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .hero-meta span{font-size:12px;padding:6px 12px;border-left:2px solid rgba(233,185,138,.6);color:#EFE7D6;background:rgba(255,255,255,.05)}
+  .how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 8px}
+  .step{background:rgba(255,253,247,.82);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .step b{display:block;font-size:12px;color:var(--brick);letter-spacing:.08em;margin-bottom:5px}
+  .step p{font-size:12.5px;line-height:1.7;color:var(--sub)}
+  .section{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:28px 2px 14px}
+  .section h2{font-family:var(--serif);font-size:24px}
+  .section p{font-size:12px;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:18px 18px 16px;text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(36,53,46,.05);
+    transition:transform .16s, box-shadow .16s, border-color .16s;position:relative}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(36,53,46,.12);border-color:#D8C7A6}
+  .card-top{display:flex;justify-content:space-between;align-items:center}
+  .num{font-family:var(--serif);font-size:22px;color:var(--brick);font-weight:700}
+  .lv{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--sage);border:1px solid #C8D6CB;
+    background:var(--sage-l);padding:3px 7px;border-radius:5px}
+  .card h3{font-family:var(--serif);font-size:21px;line-height:1.2;margin:8px 0 4px}
+  .src{font-size:11px;color:var(--sub);letter-spacing:.04em}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 10px}
+  .meta span{font-size:10.5px;color:#47564F;background:#F1E9DA;padding:3px 8px;border-radius:999px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tags i{font-style:normal;font-size:10.5px;color:#7A4B34;background:#F7E4D8;padding:3px 7px;border-radius:4px}
+  .go{margin-top:auto;font-size:12px;font-weight:800;color:var(--brick);letter-spacing:.03em}
+  .foot{margin-top:30px;font-size:11.5px;color:#7A877F;line-height:1.8;text-align:center}
+  .foot a{color:var(--sage)}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:repeat(2,1fr)}.hero{padding:36px 30px}h1{font-size:34px}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr}h1{font-size:28px}.hero{padding:28px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">MISSION ENGLISH · 2D 情景课</div>
+    <h1>把课本变成<br><em>可以开口的十二个现场</em></h1>
+    <p class="lead">12 节 45 分钟情景课，覆盖重置版 M01–M12。每节 3 个场景、24 个学生轮、10–14 个核心词；NPC 逐句开口，你也可以逐句开口——说完立即给出通过/待改、缺了哪个关键词、哪句可以更好。</p>
+    <div class="hero-meta"><span>12 节课</span><span>36 个场景</span><span>288 个学生轮</span><span>142 个核心词</span><span>语音识别 + 分句评分</span><span>预习 / 情景双模式</span></div>
+  </header>
+
+  <section class="how">
+    <div class="step"><b>01 · 先自己说</b><p>看 NPC 的句子，先别点参考；用一句话回答，点“语音”说完自动停。</p></div>
+    <div class="step"><b>02 · 看差在哪</b><p>结果卡会给出通过分、命中关键词、遗漏词和一句更自然的说法。</p></div>
+    <div class="step"><b>03 · 再说一次</b><p>按参考答句或变体重说，直到关键词和数字都对上，再点“下一句”。</p></div>
+    <div class="step"><b>04 · 看回放</b><p>最后用“收起答句”自测，再用 60 秒产出把三幕信息串成一段。</p></div>
+  </section>
+
+  <div class="section"><h2>从 L01 开始</h2><p>建议按顺序；每节 45 分钟，也可以只做一幕</p></div>
+  <div class="grid">
+      <a class="card" href="lesson01.html">
+        <div class="card-top"><span class="num">L01</span><span class="lv">A2</span></div>
+        <h3>First Light on a Strange Campus</h3>
+        <p class="src">必修第一册 · Welcome Unit</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>introduce yourself</i><i>ask for directions</i><i>confirm a schedule</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson02.html">
+        <div class="card-top"><span class="num">L02</span><span class="lv">A2</span></div>
+        <h3>Two Clubs, One Thursday</h3>
+        <p class="src">必修第一册 · Unit 1 Teenage Life</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>ask about frequency</i><i>choose between two options</i><i>negotiate a schedule</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson03.html">
+        <div class="card-top"><span class="num">L03</span><span class="lv">A2</span></div>
+        <h3>The Body Keeps Score</h3>
+        <p class="src">必修第一册 · Unit 3 Sports and Fitness</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>describe a training habit</i><i>explain a past injury</i><i>promise a training plan</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson04.html">
+        <div class="card-top"><span class="num">L04</span><span class="lv">A2</span></div>
+        <h3>Rehearsal Room Roulette</h3>
+        <p class="src">必修第二册 · Unit 5 Music</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>state a preference</i><i>ask about joining</i><i>change the running order</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson05.html">
+        <div class="card-top"><span class="num">L05</span><span class="lv">A2</span></div>
+        <h3>Borrowed Tongues</h3>
+        <p class="src">必修第一册 · Unit 5 Languages Around the World</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>ask for specific information</i><i>compare two options</i><i>check and clarify details</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson06.html">
+        <div class="card-top"><span class="num">L06</span><span class="lv">A2+</span></div>
+        <h3>The Silence Between Gestures</h3>
+        <p class="src">人教版 选择性必修第一册 Unit 4 Body Language</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>describe a person from movement clues</i><i>guess a mood from posture</i><i>explain how a gesture differs across cultures</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson07.html">
+        <div class="card-top"><span class="num">L07</span><span class="lv">A2+</span></div>
+        <h3>The Price of Everything</h3>
+        <p class="src">必修三 · Unit 5 The Value of Money</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>set a price</i><i>ask about fees</i><i>negotiate a budget</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson08.html">
+        <div class="card-top"><span class="num">L08</span><span class="lv">A2+</span></div>
+        <h3>Salt, Smoke and Stories</h3>
+        <p class="src">人教版 选择性必修第二册 Unit 3 Food and Culture</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>ask for a recipe change</i><i>describe heat and taste</i><i>compare two food labels</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson09.html">
+        <div class="card-top"><span class="num">L09</span><span class="lv">A2+</span></div>
+        <h3>Sleep Is a Skill</h3>
+        <p class="src">选择性必修第三册 · Unit 2 Healthy Lifestyle</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>describe symptoms</i><i>ask for and give advice</i><i>compare two plans</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson10.html">
+        <div class="card-top"><span class="num">L10</span><span class="lv">A2+</span></div>
+        <h3>The First Sixty Seconds</h3>
+        <p class="src">选择性必修第二册 · Unit 5 First Aid</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>describe first-aid steps</i><i>call for help</i><i>check how to use something</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson11.html">
+        <div class="card-top"><span class="num">L11</span><span class="lv">A2+</span></div>
+        <h3>Signal Lost</h3>
+        <p class="src">必修第二册 · Unit 3 The Internet</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>report a fault</i><i>repeat the steps back</i><i>compare and choose a plan</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+
+      <a class="card" href="lesson12.html">
+        <div class="card-top"><span class="num">L12</span><span class="lv">A2+</span></div>
+        <h3>Ask the Exhibit</h3>
+        <p class="src">选择性必修第二册 · Unit 1 Science and Scientists</p>
+        <div class="meta"><span>3 场景</span><span>24 轮</span><span>10–14 核心词</span><span>45 分钟</span></div>
+        <div class="tags"><i>explain a process</i><i>correct a safety rule</i><i>defend a claim</i></div>
+        <span class="go">开始这节课 →</span>
+      </a>
+  </div>
+
+  <p class="foot">语音识别使用浏览器 Web Speech API，建议 Chrome / Edge；首次需允许麦克风。<br>
+  内容与词表来自 <a href="../英语重置版_全七册/README.md">英语重置版 · 全七册</a>，人物与故事均为原创。</p>
+</div>
+</body>
+</html>
