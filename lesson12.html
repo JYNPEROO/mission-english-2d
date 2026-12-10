@@ -69,12 +69,6 @@ body.started .start{display:none}
 .actor img{display:block;height:100%;width:auto;max-width:none;animation:actorIn .45s ease both}
 .actor.out{opacity:0;transform:translateY(10px)}
 @keyframes actorIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.mouth{position:absolute;left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh);transform:translate(-50%,-50%) scaleY(calc(.10 + var(--open,0) * .90));transform-origin:center;background:#3A1414;border-radius:50% 50% 46% 46%;opacity:0;overflow:hidden;box-shadow:0 0 0 1px rgba(70,20,20,.35);transition:opacity .12s}
-.actor.talking .mouth{opacity:.96}
-.mouth:before{content:"";position:absolute;left:2%;right:2%;top:0;height:36%;background:#F8E9DC}
-.mouth:after{content:"";position:absolute;left:24%;right:24%;bottom:0;height:38%;background:#B95A58;border-radius:50% 50% 0 0}
-.mouth-shadow{position:absolute;left:var(--mx);top:var(--my);width:calc(var(--mw) * 1.15);height:calc(var(--mh) * .75);transform:translate(-50%,-50%);background:rgba(40,10,10,.18);border-radius:50%;filter:blur(2px);opacity:0}
-.actor.talking .mouth-shadow{opacity:1}
 
 /* subtitle + controls */
 .dock{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1040px,94vw);z-index:15;background:linear-gradient(180deg,rgba(9,17,13,.66),rgba(9,17,13,.86));border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.4);backdrop-filter:blur(14px);padding:12px 16px 10px}
@@ -225,8 +219,6 @@ body.drawer-open .drawer{transform:none}
 
     <div class="actor" id="actor" style="--mx:50.0%;--my:42.0%;--mw:5.2%;--mh:2.4%">
       <img id="actorImg" src="assets/chars/ruth.webp" alt="Ruth Okonjo" onerror="this.style.visibility='hidden'">
-      <div class="mouth-shadow" aria-hidden="true"></div>
-      <div class="mouth" aria-hidden="true"></div>
     </div>
 
     <section class="dock" aria-label="当前台词与回答">
