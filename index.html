@@ -540,10 +540,116 @@
     background:radial-gradient(circle,rgba(207,166,94,.16),transparent 70%);
   }
   .card > *,.tool-card > *{position:relative;z-index:1}
+  /* ══ 2026-12 white starfield edition ══ */
+  :root{
+    --paper:#FFFFFF; --paper2:#FAF8F2; --line:#E4DED2;
+    --star-ink:36,53,46; --star-sage:107,138,119; --star-clay:194,96,60;
+  }
+  html{background:#FBFAF7}
+  body{
+    background:
+      radial-gradient(1200px 620px at 90% -8%,rgba(194,96,60,.07),transparent 62%),
+      radial-gradient(900px 720px at -8% 22%,rgba(107,138,119,.09),transparent 64%),
+      radial-gradient(980px 760px at 96% 76%,rgba(207,166,94,.06),transparent 66%),
+      linear-gradient(180deg,#FCFBF8 0%,#F9F8F3 46%,#F4F3ED 100%);
+  }
+  body:before{
+    z-index:1; opacity:.30;
+    background-image:radial-gradient(rgba(76,56,35,.13) 1px,transparent 1px);
+    background-size:24px 24px;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 72%);
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 72%);
+  }
+  #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:2}
+
+  .hero{
+    background:
+      radial-gradient(760px 330px at 82% 14%,rgba(207,166,94,.20),transparent 70%),
+      radial-gradient(520px 300px at 8% 94%,rgba(194,96,60,.16),transparent 72%),
+      linear-gradient(132deg,#0D1A1F 0%,#172A27 46%,#294237 72%,#4A3A2F 100%);
+  }
+  .meteor-field{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .meteor{position:absolute;display:block;left:var(--sx,0%);top:var(--sy,0%);width:var(--len,120px);height:2px;
+    border-radius:99px;background:linear-gradient(90deg,rgba(255,245,225,0),rgba(255,245,225,.24) 28%,rgba(255,248,229,.98));
+    filter:drop-shadow(0 0 5px rgba(255,231,181,.9));transform:rotate(24deg);opacity:0;
+    animation:meteorFly var(--dur,2.2s) linear var(--delay,0s) infinite;will-change:transform,opacity}
+  .meteor:after{content:"";position:absolute;right:-1px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;
+    background:#FFF8E7;box-shadow:0 0 9px 3px rgba(255,235,190,.8)}
+  @keyframes meteorFly{
+    0%{transform:translate3d(0,0,0) rotate(24deg);opacity:0}
+    5%{opacity:var(--op,.8)}
+    72%{opacity:var(--op,.8)}
+    100%{transform:translate3d(var(--dx,64vw),var(--dy,32vh),0) rotate(24deg);opacity:0}
+  }
+  @media(prefers-reduced-motion:reduce){.meteor-field{display:none}}
+
+  .dock{background:rgba(255,255,255,.82);border-color:rgba(228,222,210,.92)}
+  .dock.is-stuck{background:rgba(255,255,255,.95)}
+  .dock-link:hover,.dock-menu.open .dock-link{background:#F1F4EF}
+  .dock-drop{background:rgba(255,255,255,.985)}
+  .dock-drop a:hover{background:#F3F5F0}
+
+  .step{background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(249,247,240,.78));border-color:#E5DED0}
+  .grid{
+    background:
+      radial-gradient(820px 560px at 100% 0,rgba(194,96,60,.08),transparent 62%),
+      radial-gradient(680px 560px at 0 100%,rgba(107,138,119,.10),transparent 66%),
+      linear-gradient(158deg,rgba(255,255,255,.54),rgba(244,240,231,.50));
+    border-color:rgba(211,186,151,.50);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.80),0 20px 44px rgba(60,43,26,.05);
+  }
+  .section{
+    background:linear-gradient(90deg,rgba(107,138,119,.08),rgba(255,255,255,.38) 54%,rgba(194,96,60,.07));
+    box-shadow:inset 0 0 0 1px rgba(205,181,146,.28);
+  }
+  .section h2:after,.rail-head h2:before,.tools-head h2:before,.narr-sticky h2:before{
+    content:"✦";display:inline-block;font-size:12px;color:var(--gold);margin-right:8px;vertical-align:3px;
+    text-shadow:0 0 10px rgba(201,162,90,.45)}
+  .section h2:after{margin-right:0;margin-left:8px}
+
+  .tools{
+    background:
+      radial-gradient(720px 460px at 3% 0,rgba(107,138,119,.10),transparent 62%),
+      radial-gradient(760px 500px at 100% 100%,rgba(194,96,60,.06),transparent 64%),
+      linear-gradient(145deg,rgba(255,255,255,.78),rgba(253,251,246,.72) 46%,rgba(248,246,239,.78) 100%);
+    border-color:#E6E0D3;
+    box-shadow:0 26px 56px rgba(60,50,35,.08),inset 0 1px 0 rgba(255,255,255,.95);
+  }
+  .tools:before{
+    opacity:.42;
+    background-image:radial-gradient(circle at 1px 1px,rgba(36,53,46,.12) 1px,transparent 1px);
+  }
+  .tools:after{color:rgba(36,53,46,.045)}
+  .tool-card{
+    background:linear-gradient(160deg,rgba(255,255,255,.93),rgba(250,248,242,.88));
+    border-color:#E6DFD2;
+    box-shadow:0 8px 20px rgba(60,50,35,.05),inset 0 1px 0 #fff;
+  }
+  .tool-card:hover{border-color:#CFC4B2;box-shadow:0 18px 34px rgba(60,50,35,.10),inset 0 1px 0 #fff}
+
+  .card{
+    background:linear-gradient(160deg,#FFFFFF 0%,#FDFBF6 68%,#F7F4EB 100%);
+    border-color:#E4DED2;
+    box-shadow:0 10px 24px rgba(60,50,35,.06),inset 0 1px 0 #fff;
+  }
+  .card:hover{border-color:#CFC0A9;box-shadow:0 20px 38px rgba(55,40,26,.11),inset 0 1px 0 #fff}
+
+  .rail-viewport{
+    background:linear-gradient(135deg,#F3F1E9 0%,#EDEAE0 58%,#E7E3D8 100%);
+    border-color:#DED8CA;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 34px rgba(60,45,30,.05);
+  }
+  .rail-card{background:linear-gradient(160deg,#FFFFFF 0%,#FAF8F1 100%);border-color:#E3DCCE}
+  .narr-sticky{background:rgba(255,255,255,.70);border-color:#E4DED2;box-shadow:0 10px 26px rgba(60,50,35,.06)}
+  .narr-step{background:rgba(255,255,255,.42);border-color:rgba(228,222,210,.8)}
+  .narr-step.active{background:#FFFFFF;border-color:#D8C7A6;box-shadow:0 14px 32px rgba(60,50,35,.07)}
+  .foot{color:#7B776D}
 </style>
 <link rel="stylesheet" href="en-hance.css?v=6">
 </head>
 <body>
+<canvas id="starfield" aria-hidden="true"></canvas>
 <div class="wrap">
 
   <div id="scrollbar"></div>
@@ -563,6 +669,7 @@
   </nav>
   <header class="hero" id="top">
     <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="meteor-field" id="meteorField" aria-hidden="true"></div>
     <div id="spot" aria-hidden="true"></div>
     <div class="kicker">MISSION ENGLISH · 2D 情景课</div>
     <h1>把课本变成<br><em>可以开口的十二个现场</em></h1>
@@ -773,6 +880,142 @@
   if (!window.gsap) return;
   gsap.registerPlugin(window.ScrollTrigger || {});
 
+  /* ── 0. paper starfield (ink stars on the white long page) ── */
+  function initStarfield(still){
+    var canvas=document.getElementById('starfield');
+    if(!canvas) return;
+    var ctx=canvas.getContext('2d');
+    if(!ctx) return;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=0,h=0,stars=[],charts=[],last=0,t=0,vis=true,mx=0,my=0,rafId=0;
+    function build(){
+      var n=Math.round(Math.max(120,Math.min(260,w/6)));
+      stars=[];
+      for(var i=0;i<n;i++){
+        var bright=Math.random()<.38;
+        stars.push({
+          x:Math.random()*w, y:Math.random()*h,
+          r:bright?1.6+Math.random()*1.2:.65+Math.random()*.6,
+          o:.16+Math.random()*.26,
+          c:Math.random()<.20?(Math.random()<.5?'194,96,60':'107,138,119'):'36,53,46',
+          p:Math.random()*Math.PI*2,
+          s:.25+Math.random()*.55,
+          glow:bright&&Math.random()<.22
+        });
+      }
+      charts=[];
+      var groups=w>900?6:4;
+      for(var g=0;g<groups;g++){
+        var pts=[],cx=w*(.14+Math.random()*.72),cy=h*(.12+Math.random()*.76);
+        var count=6+Math.floor(Math.random()*3);
+        for(var j=0;j<count;j++){
+          pts.push({x:cx+(Math.random()-.5)*Math.min(320,w*.32),
+                    y:cy+(Math.random()-.5)*Math.min(220,h*.30)});
+        }
+        charts.push({pts:pts,o:.20+Math.random()*.08});
+      }
+    }
+    function draw(now){
+      if(!last) last=now;
+      var dt=Math.min(40,Math.max(0,now-last))/1000;
+      last=now; t+=dt;
+      ctx.clearRect(0,0,w,h);
+      var sy=(window.scrollY||0)*.018;
+      for(var i=0;i<stars.length;i++){
+        var s=stars[i];
+        var y=s.y-sy+my*3; y=((y%h)+h)%h;
+        var x=s.x+Math.sin(t*s.s+s.p)*2.4+mx*4;
+        var alpha=s.o*(.75+.25*Math.sin(t*s.s*1.4+s.p));
+        if(s.glow){
+          ctx.beginPath(); ctx.arc(x,y,s.r*2.4,0,6.2832);
+          ctx.fillStyle='rgba(207,166,94,.10)'; ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(x,y,s.r,0,6.2832);
+        ctx.fillStyle='rgba('+s.c+','+alpha.toFixed(3)+')'; ctx.fill();
+        if(s.r>2.15){
+          ctx.beginPath();
+          ctx.moveTo(x-s.r*3.2,y); ctx.lineTo(x+s.r*3.2,y);
+          ctx.moveTo(x,y-s.r*3.2); ctx.lineTo(x,y+s.r*3.2);
+          ctx.strokeStyle='rgba('+s.c+',.12)'; ctx.lineWidth=.5; ctx.stroke();
+        }
+      }
+      var max=document.documentElement.scrollHeight-h;
+      var p=still?1:(max>0?Math.min(1,Math.max(0,(window.scrollY||0)/max)):1);
+      var total=0;
+      for(var c=0;c<charts.length;c++) total+=charts[c].pts.length-1;
+      var show=Math.ceil(p*total), seg=0;
+      ctx.lineWidth=.8;
+      for(var c2=0;c2<charts.length;c2++){
+        var pts=charts[c2].pts;
+        /* base constellation: faint but always visible */
+        ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+        for(var j0=1;j0<pts.length;j0++) ctx.lineTo(pts[j0].x,pts[j0].y);
+        ctx.strokeStyle='rgba(36,53,46,'+(charts[c2].o*.55).toFixed(3)+')'; ctx.stroke();
+        /* scroll-drawn overlay: brightens as the reader descends */
+        var start=seg;
+        ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+        for(var j=1;j<pts.length;j++){
+          if(seg<show) ctx.lineTo(pts[j].x,pts[j].y);
+          seg++;
+        }
+        if(show>start){ctx.strokeStyle='rgba(36,53,46,'+charts[c2].o+')';ctx.stroke();}
+        for(var k=0;k<pts.length;k++){
+          ctx.beginPath(); ctx.arc(pts[k].x,pts[k].y,2.2,0,6.2832);
+          ctx.fillStyle='rgba(36,53,46,.38)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(pts[k].x,pts[k].y,4.2,0,6.2832);
+          ctx.strokeStyle='rgba(201,162,90,.18)'; ctx.lineWidth=.6; ctx.stroke();
+        }
+      }
+    }
+    function frame(now){
+      rafId=0;
+      if(!still&&!vis) return;
+      draw(now);
+      if(!still&&vis) rafId=requestAnimationFrame(frame);
+    }
+    function resize(){
+      w=window.innerWidth; h=window.innerHeight;
+      canvas.width=Math.max(1,Math.floor(w*dpr));
+      canvas.height=Math.max(1,Math.floor(h*dpr));
+      canvas.style.width=w+'px'; canvas.style.height=h+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      build();
+      if(still){last=0;t=0;draw(performance.now());}
+    }
+    window.addEventListener('pointermove',function(e){
+      mx=(e.clientX/w-.5)*2; my=(e.clientY/h-.5)*2;
+    },{passive:true});
+    document.addEventListener('visibilitychange',function(){
+      vis=!document.hidden;
+      if(!still&&vis&&!rafId){last=0;rafId=requestAnimationFrame(frame);}
+    });
+    resize();
+    window.addEventListener('resize',resize,{passive:true});
+    if(!still) rafId=requestAnimationFrame(frame);
+  }
+
+  /* ── 0b. dense meteor shower in the hero ── */
+  function initMeteors(){
+    var field=document.getElementById('meteorField');
+    if(!field) return;
+    var count=window.innerWidth<700?14:19;
+    field.innerHTML='';
+    for(var i=0;i<count;i++){
+      var m=document.createElement('i');
+      var dur=1.5+Math.random()*2.2;
+      m.className='meteor';
+      m.style.setProperty('--len',(70+Math.random()*170).toFixed(0)+'px');
+      m.style.setProperty('--sx',(-26+Math.random()*78).toFixed(1)+'%');
+      m.style.setProperty('--sy',(-30+Math.random()*95).toFixed(1)+'%');
+      m.style.setProperty('--dx',(48+Math.random()*48).toFixed(1)+'vw');
+      m.style.setProperty('--dy',(24+Math.random()*34).toFixed(1)+'vh');
+      m.style.setProperty('--dur',dur.toFixed(2)+'s');
+      m.style.setProperty('--delay',(-Math.random()*dur*1.8).toFixed(2)+'s');
+      m.style.setProperty('--op',(.45+Math.random()*.5).toFixed(2));
+      field.appendChild(m);
+    }
+  }
+
   /* ── 1. 3D particle field ── */
   function initParticles(){
     var canvas = document.getElementById('gl');
@@ -905,8 +1148,8 @@
   }
 
   function boot(){
-    if(!reduced){ initParticles(); initSpot(); initSignal(); }
-    else { document.querySelectorAll('.mq-track').forEach(function(t){t.style.transform='none';}); }
+    if(!reduced){ initStarfield(false); initMeteors(); initParticles(); initSpot(); initSignal(); }
+    else { initStarfield(true); document.querySelectorAll('.mq-track').forEach(function(t){t.style.transform='none';}); }
     if(!reduced) initEntrance();
     document.documentElement.dataset.ready='1';
   }
