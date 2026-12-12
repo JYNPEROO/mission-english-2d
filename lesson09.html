@@ -267,7 +267,7 @@ body.drawer-open .drawer{transform:none}
         <button class="ctrl" id="prevBtn" type="button">← 上一句</button>
         <button class="ctrl" id="replayBtn" type="button">↻ 重播</button>
         <button class="ctrl" id="blindBtn" type="button" aria-pressed="false" title="隐藏字幕，只靠听">盲听</button>
-        <button class="ctrl" id="voiceBtn" type="button" title="自动连读你的句子时使用哪种声音">用我的声音</button>
+        <button class="ctrl" id="voiceBtn" type="button" title="自动连读你的句子时使用哪种声音">我的音色</button>
         <button class="mic" id="micBtn" type="button" aria-label="按住说话" style="display:none">🎙</button>
         <span class="hint" id="hint">听 NPC 说完，点继续。</span>
         <button class="ctrl main" id="nextBtn" type="button">继续 →</button>
@@ -576,7 +576,7 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
     el("replayBtn").style.display = line.who === "npc" ? "" : "none";
     el("prevBtn").disabled = (scene === 0 && idx === 0);
     el("nextBtn").textContent = line.who === "you" ? "跳过 →" : (scene === 2 && idx === s.lines.length-1 ? "完成" : "继续 →");
-    el("hint").textContent = line.who === "you" ? "点麦克风，用英语回答；也可以在下面输入框回车提交。" : "点麦克风跟读 NPC 这句，或听 NPC 说完点继续。";
+    el("hint").textContent = line.who === "you" ? "点麦克风，用英语回答；也可以在下面输入框回车提交。" : "点麦克风跟读 NPC 这句（不强制，自觉），或听 NPC 说完点继续。";
     el("nextBtn").classList.toggle("main", true);
     updateDrawer();
     if (autoplay !== false){
@@ -620,7 +620,8 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
   /* ---------- user voice / recorder ---------- */
   function updateVoiceBtn(){
     const b = el("voiceBtn"); if (!b) return;
-    b.textContent = useUserVoice ? "用我的声音" : "标准音色";
+    const hasRec = Object.keys(userRec || {}).length > 0;
+    b.textContent = useUserVoice ? (hasRec ? "我的录音" : "我的音色") : "标准音色";
     b.classList.toggle("on", useUserVoice);
     b.title = useUserVoice ? "自动连读你自己的句子时，优先使用你的录音；没有录音用你的独立音色" : "自动连读你自己的句子时，使用默认的标准音色";
   }
