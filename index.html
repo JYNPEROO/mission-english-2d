@@ -58,6 +58,7 @@
   @media(max-width:560px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr}h1{font-size:28px}.hero{padding:28px 22px}}
 
   /* ══ GSAP HERO: 3D particles + pointer spotlight ══ */
+  #top,#how,#flow,#story,#para{scroll-margin-top:92px}
   .hero{isolation:isolate}
   .hero:after{pointer-events:none;z-index:0}
   #gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.92;pointer-events:none;
@@ -81,8 +82,8 @@
   .signal:after{content:"HOVER TO PAUSE";position:absolute;right:18px;top:8px;z-index:2;
     font-size:9px;letter-spacing:.2em;color:rgba(246,239,223,.3)}
   .mq{position:relative;overflow:hidden;padding:11px 0;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .mq + .mq{border-top:1px solid rgba(246,239,223,.06)}
   .mq-track{display:inline-flex;white-space:nowrap;will-change:transform}
   .mq-track span{display:inline-block;padding-right:2.2em;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
