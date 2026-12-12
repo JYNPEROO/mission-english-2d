@@ -173,11 +173,13 @@
     var zh = data && data.zh ? data.zh : "词义加载中…";
     bubble.querySelector(".eh-word").textContent = word;
     bubble.querySelector(".eh-ipa").textContent = ipa;
-    bubble.querySelector(".eh-pos").textContent = pos;
+    var posEl = bubble.querySelector(".eh-pos");
+    posEl.textContent = pos;
+    posEl.style.display = pos && pos !== "—" ? "" : "none";
     bubble.querySelector(".eh-zh").textContent = zh;
     bubble.querySelector(".eh-note").textContent = data && data.zh
-      ? "点击词外 / 滚动关闭 · 再点该词收起"
-      : "本地词库暂无，正在联网补译…";
+      ? "本地词库 · 点击词外 / 滚动关闭 · 再点收起"
+      : "本地词库暂无，联网直译中（单词级，可能不准）…";
     bubble.classList.add("on");
     bubble.setAttribute("aria-hidden", "false");
     positionBubble(x, y);
@@ -203,8 +205,10 @@
       if (entry) entry.data = Object.assign({}, wordCache[key]);
       bubble.querySelector(".eh-zh").textContent = wordCache[key].zh;
       bubble.querySelector(".eh-ipa").textContent = (entry && entry.data && entry.data.ipa) || "—";
-      bubble.querySelector(".eh-pos").textContent = (entry && entry.data && entry.data.pos) || "—";
-      bubble.querySelector(".eh-note").textContent = "联网补译 · 已缓存";
+      var pEl = bubble.querySelector(".eh-pos");
+      pEl.textContent = (entry && entry.data && entry.data.pos) || "";
+      pEl.style.display = pEl.textContent ? "" : "none";
+      bubble.querySelector(".eh-note").textContent = "联网直译 · 已缓存（单词级，可能不准）";
       return;
     }
     if (!global.fetch) return;
@@ -217,7 +221,7 @@
       wordCache[key] = { word: word, pos: "", zh: zh, ipa: "" };
       saveCache();
       bubble.querySelector(".eh-zh").textContent = zh;
-      bubble.querySelector(".eh-note").textContent = "联网补译 · 已缓存";
+      bubble.querySelector(".eh-note").textContent = "联网直译 · 已缓存（单词级，可能不准）";
       if (live) live.textContent = word + "，" + zh;
       positionBubble(x, y);
     }).catch(function () {
