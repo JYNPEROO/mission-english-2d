@@ -842,6 +842,7 @@ const DATA = {"id": "M06", "lesson": "L06", "title": "The Silence Between Gestur
   el("drawerClose").onclick = closeDrawer;
   el("scrim").onclick = closeDrawer;
   document.querySelectorAll(".dtab").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  el("musicPanel").addEventListener("click", (e) => e.stopPropagation());
   el("musicBtn").onclick = (e) => { e.stopPropagation(); toggleMusicPanel(); };
   el("musicClose").onclick = () => toggleMusicPanel(false);
   el("mpPlay").onclick = toggleMusicPlay;

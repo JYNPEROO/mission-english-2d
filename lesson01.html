@@ -842,6 +842,7 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
   el("drawerClose").onclick = closeDrawer;
   el("scrim").onclick = closeDrawer;
   document.querySelectorAll(".dtab").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  el("musicPanel").addEventListener("click", (e) => e.stopPropagation());
   el("musicBtn").onclick = (e) => { e.stopPropagation(); toggleMusicPanel(); };
   el("musicClose").onclick = () => toggleMusicPanel(false);
   el("mpPlay").onclick = toggleMusicPlay;
