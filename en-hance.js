@@ -5,8 +5,8 @@
 (function (global) {
   "use strict";
 
-  var DICT_URL = global.ME2D_DICT || "data/dict.json?v=3";
-  var CACHE_KEY = "me2d.wordcache.v1";
+  var DICT_URL = global.ME2D_DICT || "data/dict.json?v=4";
+  var CACHE_KEY = "me2d.wordcache.v2";
   var dict = null, dictLoading = null;
   var bubble = null, live = null, current = null;
   var pressTimer = null, touchStart = null, suppressUntil = 0;
@@ -202,11 +202,12 @@
   function fillOnline(word, entry, x, y) {
     var key = lower(word);
     if (wordCache[key] && wordCache[key].zh) {
-      if (entry) entry.data = Object.assign({}, wordCache[key]);
-      bubble.querySelector(".eh-zh").textContent = wordCache[key].zh;
-      bubble.querySelector(".eh-ipa").textContent = (entry && entry.data && entry.data.ipa) || "—";
+      var base = (entry && entry.data) || {};
+      var cached = wordCache[key];
+      bubble.querySelector(".eh-zh").textContent = cached.zh;
+      bubble.querySelector(".eh-ipa").textContent = base.ipa || cached.ipa || "—";
       var pEl = bubble.querySelector(".eh-pos");
-      pEl.textContent = (entry && entry.data && entry.data.pos) || "";
+      pEl.textContent = base.pos || cached.pos || "";
       pEl.style.display = pEl.textContent ? "" : "none";
       bubble.querySelector(".eh-note").textContent = "联网直译 · 已缓存（单词级，可能不准）";
       return;
