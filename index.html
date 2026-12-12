@@ -58,7 +58,7 @@
   @media(max-width:560px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr}h1{font-size:28px}.hero{padding:28px 22px}}
 
   /* ══ GSAP HERO: 3D particles + pointer spotlight ══ */
-  #top,#how,#flow,#story,#para{scroll-margin-top:92px}
+  #top,#how,#flow,#story,#para,#tools{scroll-margin-top:92px}
   .hero{isolation:isolate}
   .hero:after{pointer-events:none;z-index:0}
   #gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.92;pointer-events:none;
@@ -217,7 +217,42 @@
   .para-dot.c{width:14px;height:14px;left:62%;top:18%;background:#B45C3E;opacity:.35}
   @media(max-width:600px){.para{height:230px}}
 
+  /* ══ Learning tools / white deck ══ */
+  .tools{position:relative;margin:34px 0 12px;padding:32px 34px 28px;border-radius:22px;overflow:hidden;
+    background:linear-gradient(180deg,#FFFDF7 0%,#FBF5E9 58%,#F5EBD9 100%);
+    border:1px solid #E6D7BE;box-shadow:0 18px 40px rgba(60,43,26,.07)}
+  .tools:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background-image:radial-gradient(circle at 1px 1px,rgba(120,96,64,.16) 1px,transparent 1px);
+    background-size:18px 18px;mask-image:linear-gradient(180deg,#000,transparent 72%)}
+  .tools:after{content:"TOOLS";position:absolute;right:-14px;bottom:-34px;font-family:var(--serif);
+    font-size:150px;line-height:1;letter-spacing:-.05em;color:rgba(60,43,26,.045);pointer-events:none}
+  .tools-head{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:20px}
+  .tools-head .tk{font-size:10.5px;letter-spacing:.26em;color:#9B6A45;font-weight:700}
+  .tools-head h2{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.15;margin:7px 0 6px}
+  .tools-head p{margin:0;max-width:520px;font-size:13.5px;line-height:1.75;color:#6D5C47}
+  .tools-head a{flex:0 0 auto;font-size:12.5px;color:#8B4B32;border-bottom:1px solid rgba(139,75,50,.4);padding-bottom:2px}
+  .tool-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tool-card{position:relative;display:flex;flex-direction:column;min-height:178px;padding:16px 15px 14px;
+    border-radius:14px;background:rgba(255,253,247,.86);border:1px solid #E8DAC3;text-decoration:none;color:inherit;
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .tool-card:hover{transform:translateY(-3px);border-color:#C9AE86;box-shadow:0 14px 26px rgba(60,43,26,.09)}
+  .tool-card .tn{font-size:10px;letter-spacing:.18em;color:#A47550;font-weight:700}
+  .tool-card h3{font-family:var(--serif);font-size:17px;line-height:1.35;margin:8px 0 7px}
+  .tool-card p{font-size:12.5px;line-height:1.7;color:#6D5C47;margin:0}
+  .tool-card .sample{margin-top:auto;padding-top:12px;font-size:12px;color:#8B4B32}
+  .tool-card .sample b{font-family:var(--serif);font-size:16px;font-weight:600}
+  .tool-card .sample i{font-style:normal;color:#9A8168}
+  .tool-card .mini{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:auto;padding-top:12px}
+  .tool-card .mini b{display:block;width:5px;border-radius:2px 2px 0 0;background:#C9AE86}
+  .tool-card .mini b:nth-child(1){height:30%}.tool-card .mini b:nth-child(2){height:58%}.tool-card .mini b:nth-child(3){height:42%}.tool-card .mini b:nth-child(4){height:76%}.tool-card .mini b:nth-child(5){height:92%}
+  .tool-card .tool-go{margin-top:9px;font-size:11.5px;color:var(--brick2);border-bottom:1px solid rgba(139,75,50,.28);align-self:flex-start;padding-bottom:1px}
+  .tool-card .mini span{margin-left:8px;font-size:10.5px;color:#9A8168;align-self:center}
+  .tool-note{position:relative;z-index:1;margin:14px 0 0;padding-top:12px;border-top:1px dashed #DDCBB0;
+    font-size:11.5px;color:#8A7458;display:flex;gap:16px;flex-wrap:wrap}
+  @media(max-width:960px){.tool-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.tools{padding:24px 18px 20px}.tool-grid{grid-template-columns:1fr}.tools-head{display:block}.tools-head a{display:inline-block;margin-top:8px}.tool-card{min-height:0}.tools:after{font-size:96px}}
 </style>
+<link rel="stylesheet" href="en-hance.css">
 </head>
 <body>
 <div class="wrap">
@@ -232,6 +267,7 @@
       </div>
       <a class="dock-link" href="#how">怎么用</a>
       <a class="dock-link" href="#flow">学习动线</a>
+      <a class="dock-link" href="records.html">学习记录</a>
       <a class="dock-link" href="#story">设计</a>
       <a class="dock-cta" href="lesson01.html">开始 L01 →</a>
     </div>
@@ -258,6 +294,22 @@
     <div class="step"><b>02 · 看差在哪</b><p>结果卡会给出通过分、命中关键词、遗漏词和一句更自然的说法。</p></div>
     <div class="step"><b>03 · 再说一次</b><p>按参考答句或变体重说，直到关键词和数字都对上，再点“下一句”。</p></div>
     <div class="step"><b>04 · 看回放</b><p>最后用“收起答句”自测，再用 60 秒产出把三幕信息串成一段。</p></div>
+  </section>
+
+  <section class="tools" id="tools" aria-label="学习工具">
+    <div class="tools-head">
+      <div><div class="tk">LEARNING TOOLS · 把工具放到手边</div>
+        <h2>查一个词，听一遍，再说一次。</h2>
+        <p>词义气泡、盲听、四段式反馈和本地记录都做进了课程页；首页只是入口，真正的练习发生在每一幕的对话里。</p></div>
+      <a href="records.html">打开学习记录 →</a>
+    </div>
+    <div class="tool-grid">
+      <div class="tool-card"><div class="tn">01 · WORD BUBBLE</div><h3>点任意英文词</h3><p>单词级释义，带音标和词性；再点收起，点别处或滚动关闭。</p><div class="sample"><b>deadline</b> <i>/ˈdedlaɪn/ n. 截止时间</i></div><a class="tool-go" href="lesson01.html">打开这一课 →</a></div>
+      <div class="tool-card"><div class="tn">02 · BLIND LISTEN</div><h3>先不看字幕</h3><p>点字幕或“盲听”，先靠语气判断；再点一次恢复文字对照。</p><div class="sample"><b>◉ 盲听</b> <i>只留声音和停顿</i></div><a class="tool-go" href="lesson01.html">打开这一课 →</a></div>
+      <div class="tool-card"><div class="tn">03 · FOUR-STEP REVIEW</div><h3>直译 → 回译 → 改错</h3><p>说完一句，先看中文直译，再对照参考表达，错误点直接标在句子里。</p><div class="sample"><b>五段式</b> <i>最后落到评分和一句建议</i></div><a class="tool-go" href="lesson01.html">打开这一课 →</a></div>
+      <div class="tool-card"><div class="tn">04 · LOCAL RECORDS</div><h3>看见自己的趋势</h3><p>每次评分、遗漏词和日期都存在本机，不上传；记录页汇总通过率与错误趋势。</p><div class="mini"><b></b><b></b><b></b><b></b><b></b><span>本机记录</span></div><a class="tool-go" href="records.html">打开学习记录 →</a></div>
+    </div>
+    <div class="tool-note"><span>词库 2,833 条 · 本地优先</span><span>在线翻译仅作兜底，失败自动退回逐词释义</span><span>记录保存在浏览器 localStorage</span></div>
   </section>
 
   <div class="section"><h2>从 L01 开始</h2><p>建议按顺序；每节 45 分钟，也可以只做一幕</p></div>
@@ -424,6 +476,7 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
+<script src="en-hance.js"></script>
 <script>
 (function(){
   "use strict";

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学习记录 · MISSION ENGLISH</title>
+<meta name="description" content="MISSION ENGLISH 本机学习记录：每次语音作答的评分、遗漏词和趋势。">
+<style>
+  :root{--ink:#26332C;--ink2:#5D5242;--paper:#FFFCF5;--paper2:#F6EEDF;--line:#E3D4BD;--brick:#A8492E;--brick2:#8B4B32;--green:#2F4A3D;--gold:#C99A5B;--serif:"Noto Serif SC","Songti SC",Georgia,serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(circle at 82% 8%,rgba(201,154,91,.13),transparent 34%),linear-gradient(180deg,#FBF5E8,#F2E8D8 70%,#EDE0CB);color:var(--ink);font:14px/1.75 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 42px 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0 26px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#FBF5E8 70%,rgba(251,245,232,.88));backdrop-filter:blur(10px)}
+  .brand{font-family:var(--serif);font-size:15px;letter-spacing:.16em;font-weight:700}.brand b{color:var(--brick)}
+  .top nav{display:flex;gap:20px;align-items:center;font-size:12.5px;color:var(--ink2)}
+  .top nav a:hover{color:var(--brick)}
+  .back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(255,252,245,.7)}
+  .eyebrow{margin:38px 0 8px;font-size:10.5px;letter-spacing:.26em;color:#9B6A45;font-weight:700}
+  h1{font-family:var(--serif);font-size:clamp(31px,4.4vw,48px);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--brick)}
+  .lead{max-width:670px;margin:0;color:var(--ink2);font-size:14px}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 14px}
+  .metric{background:rgba(255,252,245,.78);border:1px solid var(--line);border-radius:16px;padding:16px 17px 13px;position:relative;overflow:hidden}
+  .metric:after{content:"";position:absolute;right:-22px;bottom:-28px;width:74px;height:74px;border-radius:50%;background:rgba(201,154,91,.1)}
+  .metric .k{font-size:10px;letter-spacing:.16em;color:#9A8168;font-weight:700}
+  .metric .v{font-family:var(--serif);font-size:34px;line-height:1.1;margin-top:6px;color:var(--green)}
+  .metric .v small{font-size:13px;color:var(--ink2);font-weight:400;margin-left:3px}
+  .metric .s{font-size:11px;color:#8A7458;margin-top:3px}
+  .panel{background:rgba(255,252,245,.76);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:14px;box-shadow:0 16px 34px rgba(60,43,26,.05)}
+  .panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .panel h2{font-family:var(--serif);font-size:22px;margin:0}
+  .panel .sub{font-size:11.5px;color:#8A7458}
+  .chart{width:100%;height:170px;display:block;overflow:visible}
+  .chart .grid{stroke:#E8DAC3;stroke-dasharray:2 5}
+  .chart .axis{fill:#9A8168;font-size:9px;font-family:system-ui}
+  .chart .line{fill:none;stroke:var(--brick);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+  .chart .area{fill:url(#g1);opacity:.55}
+  .chart .dot{fill:var(--paper);stroke:var(--brick);stroke-width:2}
+  .chart .dot.pass{fill:var(--green);stroke:var(--green)}
+  .trends{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+  .bars{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .bar{display:grid;grid-template-columns:82px 1fr 30px;gap:9px;align-items:center;font-size:12px}
+  .bar i{font-style:normal;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .track{height:8px;background:#EDE1CC;border-radius:9px;overflow:hidden}
+  .bar .fill{height:100%;background:linear-gradient(90deg,#C99A5B,#A8492E);border-radius:9px}
+  .bar b{text-align:right;font-weight:600;color:#8A7458;font-size:11px}
+  .list-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:rgba(255,253,248,.6)}
+  table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
+  th{text-align:left;font-weight:600;color:#8A7458;background:#F4EAD9;padding:10px 12px;white-space:nowrap;position:sticky;top:0}
+  td{padding:11px 12px;border-top:1px solid #EDE1CC;vertical-align:top;color:var(--ink2)}
+  td.sc{font-family:var(--serif);font-size:18px;color:var(--green);white-space:nowrap}
+  td.sc.bad{color:var(--brick)}
+  td .en{color:var(--ink);font-size:12.5px}
+  td .miss{display:inline-block;margin:2px 3px 0 0;padding:1px 6px;border-radius:5px;background:#F7E4DA;color:#9B4A30;font-size:10.5px}
+  .empty{padding:38px 20px;text-align:center;color:#8A7458}
+  .empty b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:5px}
+  .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 15px;background:rgba(255,252,245,.8);font:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer}
+  .btn.primary{background:var(--brick);border-color:var(--brick);color:#fff8ee}
+  .btn:hover{filter:brightness(.98)}
+  .btn.danger{color:#9B4A30;border-color:#DCC0AE}
+  .foot{margin-top:28px;color:#8A7458;font-size:11.5px;line-height:1.9}
+  .foot a{border-bottom:1px solid rgba(139,75,50,.35)}
+  @media(max-width:900px){.wrap{padding:0 22px 50px}.metrics{grid-template-columns:repeat(2,1fr)}.trends{grid-template-columns:1fr}.top{position:static}.top nav{display:none}}
+  @media(max-width:560px){.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric .v{font-size:27px}.panel{padding:17px 15px}h1{font-size:30px}.back{padding:5px 10px}}
+</style>
+<link rel="stylesheet" href="en-hance.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">MISSION <b>ENGLISH</b></a>
+    <nav><a href="index.html">课程首页</a><a href="lesson01.html">L01</a><a href="lesson12.html">L12</a><a class="back" href="index.html">← 返回课程</a></nav>
+  </header>
+
+  <div class="eyebrow">LOCAL LEARNING RECORD · 只保存在这台设备</div>
+  <h1>把每一次开口，<br><em>连成一条线。</em></h1>
+  <p class="lead">每轮语音作答都会在本地留一条记录：得分、通过与否、遗漏的关键词。这里汇总通过率、最近 20 次分数和最常见的遗漏，不上传任何录音或文本。</p>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">TOTAL TURNS</div><div class="v" id="mTotal">0<small>轮</small></div><div class="s">已记录的语音作答</div></div>
+    <div class="metric"><div class="k">AVERAGE</div><div class="v" id="mAvg">—<small>分</small></div><div class="s">全部轮次平均</div></div>
+    <div class="metric"><div class="k">PASS RATE</div><div class="v" id="mPass">—<small>%</small></div><div class="s">关键词与信息对上</div></div>
+    <div class="metric"><div class="k">LAST 7 DAYS</div><div class="v" id="mWeek">0<small>轮</small></div><div class="s">最近一周的练习量</div></div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>最近 20 次分数</h2><div class="sub">实线为得分；绿点为通过，空心为待改</div></div>
+    <svg class="chart" id="chart" viewBox="0 0 620 170" preserveAspectRatio="none" role="img" aria-label="最近二十次得分折线图">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99A5B" stop-opacity=".34"/><stop offset="1" stop-color="#C99A5B" stop-opacity="0"/></linearGradient></defs>
+      <g id="grid"></g><path class="area" id="area" d=""></path><path class="line" id="line" d=""></path><g id="dots"></g>
+    </svg>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>最常漏掉的词</h2><div class="sub">来自“待改”轮次的 missing 列表</div></div>
+    <div class="trends">
+      <div class="bars" id="bars"><div class="empty" style="padding:20px 0">还没有足够数据；先完成几轮语音作答。</div></div>
+      <div>
+        <div class="panel-head" style="margin-bottom:8px"><h2 style="font-size:17px">最近练习</h2></div>
+        <div class="list-wrap">
+          <table><thead><tr><th>时间</th><th>课</th><th>分</th><th>识别</th></tr></thead><tbody id="recent"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>全部记录</h2><div class="sub" id="listSub">最多保留 300 条</div></div>
+    <div class="list-wrap">
+      <table>
+        <thead><tr><th>时间</th><th>课 / 场景</th><th>分数</th><th>识别文本</th><th>遗漏词</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5"><div class="empty"><b>还没有记录。</b>去 L01 说一句，面板会自动保存。</div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <span class="sub" style="font-size:11.5px;color:#8A7458">记录只在本机浏览器里；换设备或清缓存后会消失。</span>
+      <span><button class="btn danger" id="clearBtn" type="button">清空记录</button> <a class="btn primary" href="lesson01.html">去说一句 →</a></span>
+    </div>
+  </section>
+
+  <p class="foot">数据键：<code>me2d.records.v1</code> · 翻译缓存键：<code>me2d.trcache.v1</code> · 词义缓存键：<code>me2d.wordcache.v1</code><br>
+  语音识别使用浏览器 Web Speech API，建议 Chrome / Edge；本页不发送录音。</p>
+</div>
+
+<script src="en-hance.js"></script>
+<script>
+(function(){
+  "use strict";
+  var KEY="me2d.records.v1";
+  function read(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fmt(ts){var d=new Date(ts);if(isNaN(d))return"—";var p=function(n){return(n<10?"0":"")+n};return (d.getMonth()+1)+"/"+d.getDate()+" "+p(d.getHours())+":"+p(d.getMinutes())}
+  var all=read();
+  var total=all.length;
+  var avg=total?Math.round(all.reduce(function(a,b){return a+(b.score||0)},0)/total):0;
+  var pass=total?Math.round(all.filter(function(r){return r.pass}).length/total*100):0;
+  var week=all.filter(function(r){return Date.now()-new Date(r.ts).getTime()<7*864e5}).length;
+  document.getElementById("mTotal").innerHTML=total+"<small>轮</small>";
+  document.getElementById("mAvg").innerHTML=(total?avg:"—")+"<small>分</small>";
+  document.getElementById("mPass").innerHTML=(total?pass:"—")+"<small>%</small>";
+  document.getElementById("mWeek").innerHTML=week+"<small>轮</small>";
+
+  // chart
+  var last=all.slice(0,20).reverse();
+  var W=620,H=150,padL=30,padR=14,padT=12,padB=22;
+  var g=document.getElementById("grid"),gg="";
+  [0,50,100].forEach(function(v){var y=padT+(100-v)/100*(H-padT-padB);gg+='<line class="grid" x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y+'" y2="'+y+'"/><text class="axis" x="4" y="'+(y+3)+'">'+v+'</text>'});
+  g.innerHTML=gg;
+  if(last.length){
+    var step=(W-padL-padR)/Math.max(1,last.length-1);
+    var pts=last.map(function(r,i){var x=padL+i*step,y=padT+(100-Math.max(0,Math.min(100,r.score||0)))/100*(H-padT-padB);return {x:x,y:y,r:r}});
+    document.getElementById("line").setAttribute("d","M"+pts.map(function(p){return p.x.toFixed(1)+" "+p.y.toFixed(1)}).join(" L"));
+    document.getElementById("area").setAttribute("d","M"+pts[0].x.toFixed(1)+" "+(H-padB)+" L"+pts.map(function(p){return p.x.toFixed(1)+" "+p.y.toFixed(1)}).join(" L")+" L"+pts[pts.length-1].x.toFixed(1)+" "+(H-padB)+" Z");
+    document.getElementById("dots").innerHTML=pts.map(function(p){return '<circle class="dot'+(p.r.pass?" pass":"")+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(p.r.pass?4.2:3.4)+'"><title>'+(p.r.score||0)+' 分 · '+esc(p.r.lessonId||"")+'</title></circle>'}).join("");
+  } else {
+    document.getElementById("line").setAttribute("d",""); document.getElementById("area").setAttribute("d","");
+    document.getElementById("dots").innerHTML='<text class="axis" x="'+(W/2-70)+'" y="'+(H/2)+'">完成第一轮后，这里会出现趋势</text>';
+  }
+
+  // missing words
+  var counts={};
+  all.forEach(function(r){(r.missing||[]).forEach(function(w){w=String(w).toLowerCase();if(w)counts[w]=(counts[w]||0)+1})});
+  var tops=Object.keys(counts).map(function(w){return [w,counts[w]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8);
+  var max=tops.length?tops[0][1]:1;
+  document.getElementById("bars").innerHTML=tops.length?tops.map(function(t){return '<div class="bar"><i>'+esc(t[0])+'</i><div class="track"><div class="fill" style="width:'+Math.max(8,t[1]/max*100)+'%"></div></div><b>'+t[1]+'</b></div>'}).join(""):'<div class="empty" style="padding:20px 0">还没有足够数据；先完成几轮语音作答。</div>';
+
+  // recent table
+  var recent=all.slice(0,8);
+  document.getElementById("recent").innerHTML=recent.length?recent.map(function(r){return '<tr><td style="white-space:nowrap">'+fmt(r.ts)+'</td><td>'+(r.lessonId||"—")+'</td><td class="'+(r.pass?"sc":"sc bad")+'">'+(r.score||0)+'</td><td><span class="en">'+esc((r.transcript||"").slice(0,42))+'</span></td></tr>'}).join(""):'<tr><td colspan="4"><div class="empty" style="padding:16px">还没有记录。</div></td></tr>';
+
+  // all rows
+  document.getElementById("listSub").textContent="共 "+total+" 条，最多保留 300 条";
+  document.getElementById("rows").innerHTML=total?all.map(function(r){
+    var miss=(r.missing||[]).slice(0,6).map(function(w){return '<span class="miss">'+esc(w)+'</span>'}).join("");
+    return '<tr><td style="white-space:nowrap">'+fmt(r.ts)+'</td><td>'+(r.lessonId||"—")+(r.scene?' · S'+r.scene:'')+'</td><td class="'+(r.pass?"sc":"sc bad")+'">'+(r.score||0)+'</td><td><span class="en">'+esc(r.transcript||"（没识别到）")+'</span></td><td>'+miss+'</td></tr>';
+  }).join(""):'<tr><td colspan="5"><div class="empty"><b>还没有记录。</b>去 L01 说一句，面板会自动保存。</div></td></tr>';
+
+  var clear=document.getElementById("clearBtn"), confirm=false;
+  clear.onclick=function(){
+    if(!confirm){confirm=true;clear.textContent="再点一次确认清空";clear.style.borderColor="#A8492E";return}
+    localStorage.removeItem(KEY);location.reload();
+  };
+})();
+</script>
+</body>
+</html>
