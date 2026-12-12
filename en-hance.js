@@ -5,7 +5,7 @@
 (function (global) {
   "use strict";
 
-  var DICT_URL = global.ME2D_DICT || "data/dict.json";
+  var DICT_URL = global.ME2D_DICT || "data/dict.json?v=3";
   var CACHE_KEY = "me2d.wordcache.v1";
   var dict = null, dictLoading = null;
   var bubble = null, live = null, current = null;
