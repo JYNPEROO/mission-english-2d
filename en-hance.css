@@ -76,3 +76,11 @@
 #learnPanel .lp-close{position:absolute;right:10px;top:8px;background:transparent;color:#9a9486;font-size:18px;line-height:1;padding:4px 6px}
 @media(max-width:600px){#learnPanel{right:8px;left:8px;bottom:8px;width:auto;max-height:70vh;padding:15px 14px 12px}}
 @media(prefers-reduced-motion:reduce){#ehBubble,#learnPanel{transition:none}}
+
+#learnPanel .lp-npc-sec{background:#F5F0E4;border:1px solid #E8DCC8;border-radius:10px;padding:9px 10px;margin:2px 0 10px}
+#learnPanel .lp-npc-en{font:600 13.5px/1.6 Georgia,"Times New Roman",serif;color:#2A3A30;margin-bottom:5px}
+#learnPanel .lp-npc-sec .lp-cn{background:transparent;border-left:0;padding:0;font-size:12.5px;min-height:20px}
+#learnPanel .lp-answer{font-size:13.5px;line-height:1.8;color:#26352c;background:#FBF6EB;border-left:2px solid #C9A25A;border-radius:0 8px 8px 0;padding:7px 10px;min-height:34px}
+#learnPanel .lp-word{cursor:pointer;border-bottom:1px dotted #B08A5E;padding:0 1px}
+#learnPanel .lp-word:hover{background:#F3E3C9;border-bottom-color:#8B5A3C}
+#ehBubble.ipa-only .eh-zh{display:none}

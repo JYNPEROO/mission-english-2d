@@ -4,6 +4,7 @@
 
   var TR_KEY = "me2d.trcache.v1";
   var REC_KEY = "me2d.records.v1";
+  var CORR_KEY = "me2d.corrections.v1";
   var trCache = read(TR_KEY, {});
   var panel = null, live = null;
   var cur = null, saved = false;
@@ -30,17 +31,24 @@
     panel.innerHTML = '<button class="lp-close" type="button" aria-label="关闭反馈">×</button>' +
       '<div class="lp-kicker" id="lpKicker">SPEAKING REVIEW</div>' +
       '<h3 id="lpTitle">本次表达</h3>' +
+      '<div class="lp-sec lp-npc-sec" id="lpNpcSec" style="display:none"><div class="lp-lab">NPC 原句 · 中文</div>' +
+      '<div class="lp-npc-en" id="lpNpcEn"></div><div class="lp-cn" id="lpNpcZh"></div></div>' +
       '<div class="lp-score"><div class="lp-num" id="lpNum">0<small>/100</small></div>' +
       '<div class="lp-verdict" id="lpVerdict"><b></b><span></span></div></div>' +
-      '<div class="lp-sec"><div class="lp-lab">01 · 我的英语 → 中文直译</div>' +
+      '<div class="lp-sec"><div class="lp-lab">01 · 我的回答 · 点读 / 可修改</div>' +
+      '<div class="lp-answer" id="lpAnswer"></div>' +
+      '<div class="lp-actions"><button type="button" id="lpSpeak">🔊 点读我的回答</button><button type="button" class="ghost" id="lpEditToggle">修改这句</button></div>' +
+      '<div id="lpEditWrap" style="display:none"><textarea id="lpEdit" placeholder="修改你的句子，点“重新提交纠错”会重新判分并记下这次修改"></textarea>' +
+      '<div class="lp-actions"><button type="button" class="primary" id="lpResubmit">重新提交纠错</button></div></div></div>' +
+      '<div class="lp-sec"><div class="lp-lab">02 · 我的英语 → 中文直译</div>' +
       '<div class="lp-cn loading" id="lpLiteral">正在翻译你的句子…</div>' +
       '<div class="lp-actions"><button type="button" class="ghost" id="lpSkip">跳过翻译</button></div></div>' +
-      '<div class="lp-sec"><div class="lp-lab">02 · 参考表达 → 中文回译</div>' +
+      '<div class="lp-sec"><div class="lp-lab">03 · 参考表达 → 中文回译</div>' +
       '<div class="lp-cn loading" id="lpBack">正在回译参考表达…</div></div>' +
-      '<div class="lp-sec"><div class="lp-lab">03 · 更自然的说法 · 错误高亮</div>' +
+      '<div class="lp-sec"><div class="lp-lab">04 · 更自然的说法 · 错误高亮</div>' +
       '<div class="lp-correct" id="lpCorrect"></div><div class="lp-miss" id="lpMiss"></div>' +
       '<div class="lp-text muted" id="lpMine" style="margin-top:6px"></div></div>' +
-      '<div class="lp-sec"><div class="lp-lab">04 · 本次评分与建议</div>' +
+      '<div class="lp-sec"><div class="lp-lab">05 · 本次评分与建议</div>' +
       '<ul class="lp-tips" id="lpTips"></ul></div>' +
       '<div class="lp-actions" style="justify-content:space-between;margin-top:10px">' +
       '<span class="lp-text muted" id="lpSaved">已自动保存到本地记录</span>' +
@@ -56,6 +64,25 @@
     live.className = "sr-only"; live.setAttribute("aria-live", "polite");
     document.body.appendChild(live);
     panel.querySelector(".lp-close").onclick = function () { close(); };
+    panel.querySelector("#lpEditToggle").onclick = function () {
+      var w = panel.querySelector("#lpEditWrap");
+      w.style.display = w.style.display === "none" ? "" : "none";
+      if (w.style.display !== "none") panel.querySelector("#lpEdit").focus();
+    };
+    panel.querySelector("#lpSpeak").onclick = function () {
+      if (cur && typeof cur.onSpeak === "function") { cur.onSpeak(); return; }
+      speakText(cur && cur.transcript ? cur.transcript : "");
+    };
+    panel.querySelector("#lpResubmit").onclick = function () {
+      var t = panel.querySelector("#lpEdit").value.trim();
+      var c = cur;
+      if (!t) { panel.querySelector("#lpEdit").focus(); return; }
+      if (c && c.transcript && t !== c.transcript) {
+        saveCorrection({ lessonId: c.lessonId, lessonTitle: c.lessonTitle, scene: c.scene, lineIndex: c.lineIndex,
+          original: c.transcript, corrected: t, expected: c.expected });
+      }
+      if (c && typeof c.onResubmit === "function") c.onResubmit(t);
+    };
     panel.querySelector("#lpSkip").onclick = function () {
       panel.querySelector("#lpLiteral").textContent = "已跳过直译";
       panel.querySelector("#lpLiteral").classList.remove("loading");
@@ -177,6 +204,45 @@
     return rec;
   }
 
+  function speakText(text) {
+    if (!text) return;
+    if (global.ME2D_SPEAK) { global.ME2D_SPEAK(text); return; }
+    if (!global.speechSynthesis) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US"; u.rate = .9;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function saveCorrection(o) {
+    var list = read(CORR_KEY, []);
+    if (!Array.isArray(list)) list = [];
+    list.unshift({
+      id: Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+      ts: new Date().toISOString(),
+      lessonId: o.lessonId || "", lessonTitle: o.lessonTitle || "",
+      scene: o.scene || 0, lineIndex: o.lineIndex || 0,
+      original: o.original || "", corrected: o.corrected || "", expected: o.expected || ""
+    });
+    if (list.length > 200) list = list.slice(0, 200);
+    write(CORR_KEY, list);
+  }
+
+  function renderAnswer(text) {
+    var el = panel.querySelector("#lpAnswer");
+    if (!text) { el.innerHTML = '<span class="lp-text muted">（没有识别到语音）</span>'; return; }
+    var seg = String(text).split(/([A-Za-z][A-Za-z'’\-]*)/), html = "";
+    for (var i = 0; i < seg.length; i++) {
+      var w = seg[i];
+      if (!w) continue;
+      if (/[A-Za-z]/.test(w)) html += '<span class="lp-word" data-w="' + esc(w) + '">' + esc(w) + "</span>";
+      else html += esc(w);
+    }
+    el.innerHTML = html;
+  }
+
   function review(o) {
     ensurePanel();
     cur = o || {}; saved = false;
@@ -185,6 +251,21 @@
     cur.expected = cur.expected || "";
     var d = diff(cur.expected, cur.transcript || "");
     panel.querySelector("#lpKicker").textContent = "SPEAKING REVIEW · " + (cur.lessonId || "");
+    var npcSec = panel.querySelector("#lpNpcSec");
+    if (cur.npcText) {
+      npcSec.style.display = "";
+      panel.querySelector("#lpNpcEn").textContent = cur.npcText;
+      panel.querySelector("#lpNpcZh").className = "lp-cn loading";
+      panel.querySelector("#lpNpcZh").textContent = "正在翻译 NPC 这句…";
+      translate(cur.npcText, "en|zh-CN").then(function (r) {
+        var z = panel.querySelector("#lpNpcZh"); if (!z || !panel.classList.contains("on")) return;
+        z.classList.remove("loading");
+        z.textContent = r.text || ("离线逐词：" + gloss(cur.npcText));
+      });
+    } else { npcSec.style.display = "none"; }
+    renderAnswer(cur.transcript || "");
+    panel.querySelector("#lpEdit").value = cur.transcript || "";
+    panel.querySelector("#lpEditWrap").style.display = "none";
     panel.querySelector("#lpTitle").textContent = pass ? "这句说通了。" : "这句还差一点。";
     panel.querySelector("#lpNum").innerHTML = pct + "<small>/100</small>";
     panel.querySelector("#lpVerdict").innerHTML = "<b>" + (pass ? "通过 · 关键词与信息基本对上" : "待改 · 先把缺的信息补上") + "</b><span>" +
@@ -251,6 +332,8 @@
     close: close,
     translate: translate,
     recordsKey: REC_KEY,
+    correctionsKey: CORR_KEY,
+    saveCorrection: saveCorrection,
     gloss: gloss
   };
 })(window);

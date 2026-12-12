@@ -205,8 +205,16 @@ body.drawer-open .drawer{transform:none}
 .mp-foot button:hover{background:#93452F}
 .mp-foot span{font-size:10.5px;color:#8B7A66}
 @media(max-width:600px){.music-panel{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);left:8px;right:8px;width:auto;max-height:72vh;padding:13px 12px 10px}.mp-list{max-height:34vh}.mp-now b{max-width:100%}}
+
+.practice-row{display:flex;gap:6px;margin-top:5px}
+.practice-row input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.18);color:#FFF9F0;border-radius:9px;padding:7px 9px;font:inherit;font-size:12px;outline:none}
+.practice-row input::placeholder{color:rgba(255,255,255,.38)}
+.practice-row input:focus{border-color:rgba(228,179,99,.72);background:rgba(0,0,0,.28)}
+.practice-row button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#FFF9F0;border-radius:9px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.practice-row button:hover{background:rgba(255,255,255,.2)}
+@media(max-width:600px){.practice-row input{font-size:11px;padding:6px 8px}.practice-row button{padding:6px 9px;font-size:11px}}
 </style>
-<link rel="stylesheet" href="en-hance.css?v=6">
+<link rel="stylesheet" href="en-hance.css?v=7">
 </head>
 <body>
 <div class="start" id="start">
@@ -253,11 +261,13 @@ body.drawer-open .drawer{transform:none}
     <section class="dock" aria-label="当前台词与回答">
       <div class="speaker-row"><span class="speaker" id="speaker">RUTH OKONJO</span><span class="speaker-role" id="speakerRole">前台</span><span class="progress-text" id="lineProgress" style="margin-left:auto;font-size:11px;color:rgba(255,255,255,.55)">1 / 16</span></div>
       <div class="line" id="line" aria-live="polite"></div>
+      <div class="practice-row"><input id="practiceInput" type="text" autocomplete="off" spellcheck="false" placeholder="此输入框可以拿来练记单词和训练语句习惯，要自觉哈，哦鲸鲸！" aria-label="练习输入框，回车提交"><button id="practiceGo" type="button">提交</button></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
       <div class="controls">
         <button class="ctrl" id="prevBtn" type="button">← 上一句</button>
         <button class="ctrl" id="replayBtn" type="button">↻ 重播</button>
         <button class="ctrl" id="blindBtn" type="button" aria-pressed="false" title="隐藏字幕，只靠听">盲听</button>
+        <button class="ctrl" id="voiceBtn" type="button" title="自动连读你的句子时使用哪种声音">用我的声音</button>
         <button class="mic" id="micBtn" type="button" aria-label="按住说话" style="display:none">🎙</button>
         <span class="hint" id="hint">听 NPC 说完，点继续。</span>
         <button class="ctrl main" id="nextBtn" type="button">继续 →</button>
@@ -305,8 +315,8 @@ body.drawer-open .drawer{transform:none}
   <div class="mp-foot"><button type="button" id="mpPlay">▶ 播放</button><span>点曲目直接播放</span></div>
 </div>
 <script src="voice.js"></script>
-<script src="en-hance.js?v=6"></script>
-<script src="feedback.js?v=6"></script>
+<script src="en-hance.js?v=7"></script>
+<script src="feedback.js?v=7"></script>
 <script>
 const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme": "在科学博物馆争取水泵演示名额：先通过实验室安全培训，再守住海报答辩", "setting": "Kestrel Science Hall, Saturday morning, 10:40", "cast": {"Ruth Okonjo": {"role": "Ruth Okonjo", "cn": "水展廊", "img": "assets/chars/ruth.webp", "bg": "assets/bg/M12S1.webp", "mx": 50.0, "my": 42.0, "mw": 5.2, "mh": 2.4}, "Lab Assistant": {"role": "Lab Assistant", "cn": "地下实验室", "img": "assets/chars/labassistant.webp", "bg": "assets/bg/M12S2.webp", "mx": 50.0, "my": 49.63, "mw": 7.0, "mh": 2.94}, "Panel Judge": {"role": "Panel Judge", "cn": "海报厅", "img": "assets/chars/paneljudge.webp", "bg": "assets/bg/M12S3.webp", "mx": 50.0, "my": 56.0, "mw": 7.0, "mh": 2.94}}, "scenes": [{"no": 1, "name": "The Pump Waiting List", "short": "水展廊", "place": "Kestrel Science Hall, water gallery", "goal": "win the 11:20 Saturday pump demo slot", "obstacle": "another volunteer wants the slot, and the lab test is at two", "npc": "Ruth Okonjo", "bg": "assets/bg/M12S1.webp", "lines": [{"who": "npc", "text": "You are late. The ten forty tour left without you.", "audio": "assets/audio/l12/s1_01.mp3", "words": [{"text": "You", "start": 0.144, "end": 0.332}, {"text": "are", "start": 0.346, "end": 0.44}, {"text": "late", "start": 0.453, "end": 1.071}, {"text": "The", "start": 1.462, "end": 1.677}, {"text": "ten", "start": 1.691, "end": 2.0}, {"text": "forty", "start": 2.013, "end": 2.403}, {"text": "tour", "start": 2.417, "end": 2.753}, {"text": "left", "start": 2.766, "end": 3.169}, {"text": "without", "start": 3.183, "end": 3.599}, {"text": "you", "start": 3.613, "end": 3.949}]}, {"who": "you", "text": "Sorry, the bus stopped twice and I lost ten minutes.", "variants": []}, {"who": "npc", "text": "The eleven twenty pump demo is the only open slot.", "audio": "assets/audio/l12/s1_02.mp3", "words": [{"text": "The", "start": 0.101, "end": 0.303}, {"text": "eleven", "start": 0.316, "end": 0.733}, {"text": "twenty", "start": 0.746, "end": 1.136}, {"text": "pump", "start": 1.149, "end": 1.485}, {"text": "demo", "start": 1.499, "end": 1.942}, {"text": "is", "start": 1.956, "end": 2.157}, {"text": "the", "start": 2.171, "end": 2.346}, {"text": "only", "start": 2.359, "end": 2.682}, {"text": "open", "start": 2.695, "end": 3.058}, {"text": "slot", "start": 3.071, "end": 3.649}]}, {"who": "you", "text": "Is it still free, or has another volunteer taken it?", "variants": []}, {"who": "npc", "text": "Another assistant wants it, but he may come down with a cold.", "audio": "assets/audio/l12/s1_03.mp3", "words": [{"text": "Another", "start": 0.117, "end": 0.547}, {"text": "assistant", "start": 0.561, "end": 1.139}, {"text": "wants", "start": 1.152, "end": 1.502}, {"text": "it", "start": 1.515, "end": 1.784}, {"text": "but", "start": 2.08, "end": 2.227}, {"text": "he", "start": 2.241, "end": 2.362}, {"text": "may", "start": 2.375, "end": 2.55}, {"text": "come", "start": 2.563, "end": 2.819}, {"text": "down", "start": 2.832, "end": 3.128}, {"text": "with", "start": 3.141, "end": 3.289}, {"text": "a", "start": 3.303, "end": 3.356}, {"text": "cold", "start": 3.37, "end": 3.948}]}, {"who": "you", "text": "Then I should ask for the slot before he feels better.", "variants": []}, {"who": "npc", "text": "Slow down. You need badge B-14 and a clean leak test at two.", "audio": "assets/audio/l12/s1_04.mp3", "words": [{"text": "Slow", "start": 0.117, "end": 0.507}, {"text": "down", "start": 0.52, "end": 1.058}, {"text": "You", "start": 1.492, "end": 1.653}, {"text": "need", "start": 1.667, "end": 1.935}, {"text": "badge", "start": 1.949, "end": 2.285}, {"text": "B-14", "start": 2.298, "end": 3.199}, {"text": "and", "start": 3.212, "end": 3.387}, {"text": "a", "start": 3.401, "end": 3.454}, {"text": "clean", "start": 3.468, "end": 3.79}, {"text": "leak", "start": 3.804, "end": 4.073}, {"text": "test", "start": 4.086, "end": 4.449}, {"text": "at", "start": 4.462, "end": 4.597}, {"text": "two", "start": 4.61, "end": 5.027}]}, {"who": "you", "text": "Who is in charge of the test, and where does it happen?", "variants": []}, {"who": "npc", "text": "I am. Badge B-14, basement lab, and this pump copies the Broad Street water pump.", "audio": "assets/audio/l12/s1_05.mp3", "words": [{"text": "I", "start": 0.158, "end": 0.305}, {"text": "am", "start": 0.319, "end": 0.749}, {"text": "Badge", "start": 1.14, "end": 1.543}, {"text": "B-14", "start": 1.556, "end": 2.484}, {"text": "basement", "start": 2.726, "end": 3.223}, {"text": "lab", "start": 3.236, "end": 3.559}, {"text": "and", "start": 3.895, "end": 4.003}, {"text": "this", "start": 4.016, "end": 4.231}, {"text": "pump", "start": 4.245, "end": 4.634}, {"text": "copies", "start": 4.648, "end": 5.091}, {"text": "the", "start": 5.105, "end": 5.212}, {"text": "Broad Street", "start": 5.226, "end": 5.857}, {"text": "water", "start": 5.871, "end": 6.193}, {"text": "pump", "start": 6.207, "end": 6.65}]}, {"who": "you", "text": "The one linked to the cholera outbreak in London?", "variants": []}, {"who": "npc", "text": "Same one. A doctor traced the cases to that pump, and the city did not subscribe to his proof.", "audio": "assets/audio/l12/s1_06.mp3", "words": [{"text": "Same", "start": 0.117, "end": 0.494}, {"text": "one", "start": 0.507, "end": 0.977}, {"text": "A", "start": 1.411, "end": 1.505}, {"text": "doctor", "start": 1.519, "end": 1.976}, {"text": "traced", "start": 1.989, "end": 2.406}, {"text": "the", "start": 2.419, "end": 2.513}, {"text": "cases", "start": 2.527, "end": 3.051}, {"text": "to", "start": 3.064, "end": 3.172}, {"text": "that", "start": 3.186, "end": 3.427}, {"text": "pump", "start": 3.441, "end": 3.871}, {"text": "and", "start": 4.194, "end": 4.288}, {"text": "the", "start": 4.301, "end": 4.409}, {"text": "city", "start": 4.422, "end": 4.825}, {"text": "did", "start": 4.839, "end": 5.0}, {"text": "not", "start": 5.013, "end": 5.242}, {"text": "subscribe", "start": 5.255, "end": 5.86}, {"text": "to", "start": 5.874, "end": 5.981}, {"text": "his", "start": 5.995, "end": 6.156}, {"text": "proof", "start": 6.169, "end": 6.72}]}, {"who": "you", "text": "So people blame the air before they blame the water.", "variants": []}, {"who": "npc", "text": "Look past the pump. The aerospace wall has a jet, a missile and a mechanical wing, and the pump model pours water into the channel.", "audio": "assets/audio/l12/s1_07.mp3", "words": [{"text": "Look", "start": 0.144, "end": 0.413}, {"text": "past", "start": 0.426, "end": 0.856}, {"text": "the", "start": 0.87, "end": 0.964}, {"text": "pump", "start": 0.977, "end": 1.475}, {"text": "The", "start": 1.909, "end": 2.07}, {"text": "aerospace", "start": 2.083, "end": 2.796}, {"text": "wall", "start": 2.809, "end": 3.118}, {"text": "has", "start": 3.132, "end": 3.32}, {"text": "a", "start": 3.333, "end": 3.414}, {"text": "jet", "start": 3.427, "end": 3.858}, {"text": "a", "start": 4.126, "end": 4.167}, {"text": "missile", "start": 4.18, "end": 4.798}, {"text": "and", "start": 4.892, "end": 5.0}, {"text": "a", "start": 5.013, "end": 5.054}, {"text": "mechanical", "start": 5.067, "end": 5.659}, {"text": "wing", "start": 5.672, "end": 5.981}, {"text": "and", "start": 6.331, "end": 6.425}, {"text": "the", "start": 6.438, "end": 6.546}, {"text": "pump", "start": 6.559, "end": 6.882}, {"text": "model", "start": 6.895, "end": 7.231}, {"text": "pours", "start": 7.245, "end": 7.608}, {"text": "water", "start": 7.621, "end": 8.011}, {"text": "into", "start": 8.024, "end": 8.28}, {"text": "the", "start": 8.293, "end": 8.387}, {"text": "channel", "start": 8.401, "end": 8.911}]}, {"who": "you", "text": "Is the wing from the aviation hall?", "variants": []}, {"who": "npc", "text": "Yes. The retired mechanic built it, and the plasma ball casts a rainbow shadow beside it.", "audio": "assets/audio/l12/s1_08.mp3", "words": [{"text": "Yes", "start": 0.104, "end": 0.641}, {"text": "The", "start": 1.075, "end": 1.183}, {"text": "retired", "start": 1.196, "end": 1.72}, {"text": "mechanic", "start": 1.734, "end": 2.312}, {"text": "built", "start": 2.325, "end": 2.607}, {"text": "it", "start": 2.621, "end": 2.89}, {"text": "and", "start": 3.212, "end": 3.306}, {"text": "the", "start": 3.32, "end": 3.427}, {"text": "plasma", "start": 3.441, "end": 3.884}, {"text": "ball", "start": 3.898, "end": 4.234}, {"text": "casts", "start": 4.247, "end": 4.677}, {"text": "a", "start": 4.691, "end": 4.758}, {"text": "rainbow", "start": 4.771, "end": 5.202}, {"text": "shadow", "start": 5.215, "end": 5.605}, {"text": "beside", "start": 5.618, "end": 6.048}, {"text": "it", "start": 6.062, "end": 6.411}]}, {"who": "you", "text": "The aerospace wall feels patriotic, but the pump demo is the real story.", "variants": []}]}, {"no": 2, "name": "No Cups in the Lab", "short": "地下实验室", "place": "Kestrel Science Hall, basement water lab", "goal": "pass the leak test with the pump model", "obstacle": "your water sample is in an open cup, which breaks the lab rule", "npc": "Lab Assistant", "bg": "assets/bg/M12S2.webp", "lines": [{"who": "npc", "text": "Badge B-14, two o'clock. You are on time.", "audio": "assets/audio/l12/s2_01.mp3", "words": [{"text": "Badge", "start": 0.1, "end": 0.367}, {"text": "B-14", "start": 0.379, "end": 1.144}, {"text": "two", "start": 1.447, "end": 1.605}, {"text": "o'clock", "start": 1.617, "end": 2.042}, {"text": "You", "start": 2.392, "end": 2.574}, {"text": "are", "start": 2.586, "end": 2.683}, {"text": "on", "start": 2.696, "end": 2.853}, {"text": "time", "start": 2.866, "end": 3.254}]}, {"who": "you", "text": "I did not want to lose the eleven twenty slot.", "variants": []}, {"who": "npc", "text": "Then show me your sample. What is in that open cup?", "audio": "assets/audio/l12/s2_02.mp3", "words": [{"text": "Then", "start": 0.1, "end": 0.318}, {"text": "show", "start": 0.331, "end": 0.537}, {"text": "me", "start": 0.549, "end": 0.634}, {"text": "your", "start": 0.646, "end": 0.743}, {"text": "sample", "start": 0.755, "end": 1.18}, {"text": "What", "start": 1.531, "end": 1.725}, {"text": "is", "start": 1.737, "end": 1.822}, {"text": "in", "start": 1.834, "end": 1.895}, {"text": "that", "start": 1.907, "end": 2.04}, {"text": "open", "start": 2.052, "end": 2.295}, {"text": "cup", "start": 2.307, "end": 2.635}]}, {"who": "you", "text": "Raw water from the pond, for the filter test.", "variants": []}, {"who": "npc", "text": "No open cups in this lab. The concrete floor hides nothing.", "audio": "assets/audio/l12/s2_03.mp3", "words": [{"text": "No", "start": 0.1, "end": 0.416}, {"text": "open", "start": 0.428, "end": 0.622}, {"text": "cups", "start": 0.634, "end": 0.913}, {"text": "in", "start": 0.925, "end": 0.998}, {"text": "this", "start": 1.01, "end": 1.18}, {"text": "lab", "start": 1.192, "end": 1.52}, {"text": "The", "start": 1.87, "end": 2.04}, {"text": "concrete", "start": 2.052, "end": 2.501}, {"text": "floor", "start": 2.514, "end": 2.853}, {"text": "hides", "start": 2.866, "end": 3.157}, {"text": "nothing", "start": 3.169, "end": 3.521}]}, {"who": "you", "text": "I did not know, but I can seal it right now.", "variants": []}, {"who": "npc", "text": "Seal it and label it B-14. One germ can travel fast in open water.", "audio": "assets/audio/l12/s2_04.mp3", "words": [{"text": "Seal", "start": 0.1, "end": 0.403}, {"text": "it", "start": 0.416, "end": 0.525}, {"text": "and", "start": 0.731, "end": 0.84}, {"text": "label", "start": 0.852, "end": 1.132}, {"text": "it", "start": 1.144, "end": 1.217}, {"text": "B-14", "start": 1.229, "end": 2.005}, {"text": "One", "start": 2.356, "end": 2.647}, {"text": "germ", "start": 2.659, "end": 2.963}, {"text": "can", "start": 2.975, "end": 3.12}, {"text": "travel", "start": 3.133, "end": 3.533}, {"text": "fast", "start": 3.545, "end": 3.933}, {"text": "in", "start": 3.946, "end": 4.031}, {"text": "open", "start": 4.043, "end": 4.285}, {"text": "water", "start": 4.298, "end": 4.674}]}, {"who": "you", "text": "Will the test still work if the sample is sealed?", "variants": []}, {"who": "npc", "text": "Yes. We look for one germ and count the cells under the microscope.", "audio": "assets/audio/l12/s2_05.mp3", "words": [{"text": "Yes", "start": 0.1, "end": 0.598}, {"text": "We", "start": 0.948, "end": 1.142}, {"text": "look", "start": 1.154, "end": 1.312}, {"text": "for", "start": 1.324, "end": 1.482}, {"text": "one", "start": 1.494, "end": 1.676}, {"text": "germ", "start": 1.688, "end": 2.04}, {"text": "and", "start": 2.174, "end": 2.295}, {"text": "count", "start": 2.307, "end": 2.586}, {"text": "the", "start": 2.599, "end": 2.671}, {"text": "cells", "start": 2.683, "end": 3.035}, {"text": "under", "start": 3.048, "end": 3.181}, {"text": "the", "start": 3.193, "end": 3.254}, {"text": "microscope", "start": 3.266, "end": 3.909}]}, {"who": "you", "text": "So the filter should make the count decrease, right?", "variants": []}, {"who": "npc", "text": "A pure sample shows no growth. That is the proof we need.", "audio": "assets/audio/l12/s2_06.mp3", "words": [{"text": "A", "start": 0.1, "end": 0.27}, {"text": "pure", "start": 0.282, "end": 0.5}, {"text": "sample", "start": 0.513, "end": 0.877}, {"text": "shows", "start": 0.889, "end": 1.241}, {"text": "no", "start": 1.253, "end": 1.447}, {"text": "growth", "start": 1.459, "end": 1.896}, {"text": "That", "start": 2.247, "end": 2.441}, {"text": "is", "start": 2.453, "end": 2.514}, {"text": "the", "start": 2.526, "end": 2.611}, {"text": "proof", "start": 2.623, "end": 2.914}, {"text": "we", "start": 2.926, "end": 3.035}, {"text": "need", "start": 3.048, "end": 3.412}]}, {"who": "you", "text": "My last test was contradictory, so I want to get it right.", "variants": []}, {"who": "npc", "text": "Frustrated volunteers make mistakes. Attend to one step at a time.", "audio": "assets/audio/l12/s2_07.mp3", "words": [{"text": "Frustrated", "start": 0.1, "end": 0.67}, {"text": "volunteers", "start": 0.683, "end": 1.289}, {"text": "make", "start": 1.301, "end": 1.483}, {"text": "mistakes", "start": 1.496, "end": 2.078}, {"text": "Attend", "start": 2.429, "end": 2.768}, {"text": "to", "start": 2.781, "end": 2.841}, {"text": "one", "start": 2.853, "end": 3.072}, {"text": "step", "start": 3.084, "end": 3.363}, {"text": "at", "start": 3.375, "end": 3.46}, {"text": "a", "start": 3.472, "end": 3.521}, {"text": "time", "start": 3.533, "end": 3.873}]}, {"who": "you", "text": "I will handle the pump while you watch the gauge.", "variants": []}, {"who": "npc", "text": "Good. Do it once and for all, and keep the gauge steady.", "audio": "assets/audio/l12/s2_08.mp3", "words": [{"text": "Good", "start": 0.1, "end": 0.464}, {"text": "Do", "start": 0.815, "end": 1.009}, {"text": "it", "start": 1.021, "end": 1.106}, {"text": "once", "start": 1.118, "end": 1.373}, {"text": "and", "start": 1.385, "end": 1.482}, {"text": "for", "start": 1.494, "end": 1.688}, {"text": "all", "start": 1.7, "end": 1.931}, {"text": "and", "start": 2.21, "end": 2.283}, {"text": "keep", "start": 2.295, "end": 2.514}, {"text": "the", "start": 2.526, "end": 2.599}, {"text": "gauge", "start": 2.611, "end": 2.926}, {"text": "steady", "start": 2.938, "end": 3.315}]}, {"who": "you", "text": "The needle is steady, and the leak has stopped.", "variants": []}]}, {"no": 3, "name": "Two Labels Are Wrong", "short": "海报厅", "place": "Kestrel Science Hall, poster room", "goal": "defend the cholera poster at the afternoon panel", "obstacle": "Ruth says the chart is too simple and two labels are wrong", "npc": "Panel Judge", "bg": "assets/bg/M12S3.webp", "lines": [{"who": "npc", "text": "Your poster claims the pump caused every case. That is too simple.", "audio": "assets/audio/l12/s3_01.mp3", "words": [{"text": "Your", "start": 0.101, "end": 0.28}, {"text": "poster", "start": 0.292, "end": 0.7}, {"text": "claims", "start": 0.713, "end": 1.096}, {"text": "the", "start": 1.109, "end": 1.185}, {"text": "pump", "start": 1.198, "end": 1.466}, {"text": "caused", "start": 1.479, "end": 1.938}, {"text": "every", "start": 1.95, "end": 2.218}, {"text": "case", "start": 2.231, "end": 2.792}, {"text": "That", "start": 3.686, "end": 3.916}, {"text": "is", "start": 3.929, "end": 4.069}, {"text": "too", "start": 4.082, "end": 4.298}, {"text": "simple", "start": 4.311, "end": 4.86}]}, {"who": "you", "text": "The pump caused most cases, and the map shows the pattern.", "variants": []}, {"who": "npc", "text": "Then explain the severe cases in each household far from the pump.", "audio": "assets/audio/l12/s3_02.mp3", "words": [{"text": "Then", "start": 0.101, "end": 0.331}, {"text": "explain", "start": 0.343, "end": 0.777}, {"text": "the", "start": 0.79, "end": 0.866}, {"text": "severe", "start": 0.879, "end": 1.313}, {"text": "cases", "start": 1.325, "end": 1.746}, {"text": "in", "start": 1.759, "end": 1.874}, {"text": "each", "start": 1.887, "end": 2.116}, {"text": "household", "start": 2.129, "end": 2.614}, {"text": "far", "start": 2.627, "end": 2.933}, {"text": "from", "start": 2.945, "end": 3.06}, {"text": "the", "start": 3.073, "end": 3.137}, {"text": "pump", "start": 3.15, "end": 3.545}]}, {"who": "you", "text": "Each household there bought water from the same seller.", "variants": []}, {"who": "npc", "text": "Do you have proof, or only an abstract theory?", "audio": "assets/audio/l12/s3_03.mp3", "words": [{"text": "Do", "start": 0.101, "end": 0.203}, {"text": "you", "start": 0.216, "end": 0.305}, {"text": "have", "start": 0.318, "end": 0.535}, {"text": "proof", "start": 0.547, "end": 0.994}, {"text": "or", "start": 1.198, "end": 1.364}, {"text": "only", "start": 1.377, "end": 1.619}, {"text": "an", "start": 1.632, "end": 1.708}, {"text": "abstract", "start": 1.721, "end": 2.231}, {"text": "theory", "start": 2.244, "end": 2.69}]}, {"who": "you", "text": "I have the doctor's map and the death statistic.", "variants": []}, {"who": "npc", "text": "One statistic is not a finding. How did the infection spread?", "audio": "assets/audio/l12/s3_04.mp3", "words": [{"text": "One", "start": 0.101, "end": 0.382}, {"text": "statistic", "start": 0.394, "end": 0.968}, {"text": "is", "start": 0.981, "end": 1.109}, {"text": "not", "start": 1.121, "end": 1.351}, {"text": "a", "start": 1.364, "end": 1.402}, {"text": "finding", "start": 1.415, "end": 1.963}, {"text": "How", "start": 2.844, "end": 3.036}, {"text": "did", "start": 3.048, "end": 3.15}, {"text": "the", "start": 3.163, "end": 3.214}, {"text": "infection", "start": 3.227, "end": 3.775}, {"text": "spread", "start": 3.788, "end": 4.286}]}, {"who": "you", "text": "It could infect the people on a street, causing diarrhoea and dehydration.", "variants": []}, {"who": "npc", "text": "So the intervention worked. But the initial report blamed bad air.", "audio": "assets/audio/l12/s3_05.mp3", "words": [{"text": "So", "start": 0.101, "end": 0.356}, {"text": "the", "start": 0.369, "end": 0.458}, {"text": "intervention", "start": 0.471, "end": 1.058}, {"text": "worked", "start": 1.07, "end": 1.53}, {"text": "But", "start": 2.423, "end": 2.564}, {"text": "the", "start": 2.577, "end": 2.653}, {"text": "initial", "start": 2.666, "end": 3.087}, {"text": "report", "start": 3.099, "end": 3.52}, {"text": "blamed", "start": 3.533, "end": 3.903}, {"text": "bad", "start": 3.916, "end": 4.222}, {"text": "air", "start": 4.235, "end": 4.605}]}, {"who": "you", "text": "The report was wrong, and the doctor proved it.", "variants": []}, {"who": "npc", "text": "That shift in thinking was the breakthrough, thanks to his map.", "audio": "assets/audio/l12/s3_06.mp3", "words": [{"text": "That", "start": 0.101, "end": 0.343}, {"text": "shift", "start": 0.356, "end": 0.726}, {"text": "in", "start": 0.739, "end": 0.828}, {"text": "thinking", "start": 0.841, "end": 1.211}, {"text": "was", "start": 1.223, "end": 1.351}, {"text": "the", "start": 1.364, "end": 1.44}, {"text": "breakthrough", "start": 1.453, "end": 1.963}, {"text": "thanks", "start": 2.218, "end": 2.461}, {"text": "to", "start": 2.473, "end": 2.588}, {"text": "his", "start": 2.601, "end": 2.729}, {"text": "map", "start": 2.741, "end": 3.162}]}, {"who": "you", "text": "The map transformed how the city saw the outbreak.", "variants": []}, {"who": "npc", "text": "Your chart is vivid, but two labels are still contradictory.", "audio": "assets/audio/l12/s3_07.mp3", "words": [{"text": "Your", "start": 0.101, "end": 0.318}, {"text": "chart", "start": 0.331, "end": 0.649}, {"text": "is", "start": 0.662, "end": 0.803}, {"text": "vivid", "start": 0.815, "end": 1.172}, {"text": "but", "start": 1.402, "end": 1.581}, {"text": "two", "start": 1.593, "end": 1.81}, {"text": "labels", "start": 1.823, "end": 2.193}, {"text": "are", "start": 2.206, "end": 2.308}, {"text": "still", "start": 2.32, "end": 2.614}, {"text": "contradictory", "start": 2.627, "end": 3.456}]}, {"who": "you", "text": "I can fix the labels before the panel comes back.", "variants": []}, {"who": "npc", "text": "Fix them, then defend the vaccine line beside the solid pump data.", "audio": "assets/audio/l12/s3_08.mp3", "words": [{"text": "Fix", "start": 0.101, "end": 0.471}, {"text": "them", "start": 0.484, "end": 0.752}, {"text": "then", "start": 0.968, "end": 1.121}, {"text": "defend", "start": 1.134, "end": 1.504}, {"text": "the", "start": 1.517, "end": 1.568}, {"text": "vaccine", "start": 1.581, "end": 2.091}, {"text": "line", "start": 2.104, "end": 2.384}, {"text": "beside", "start": 2.397, "end": 2.792}, {"text": "the", "start": 2.805, "end": 2.869}, {"text": "solid", "start": 2.882, "end": 3.264}, {"text": "pump", "start": 3.277, "end": 3.507}, {"text": "data", "start": 3.519, "end": 3.915}]}, {"who": "you", "text": "The vaccine came much later, so it belongs at the end.", "variants": []}]}], "words": [{"word": "blame", "pos": "vt./n.", "zh": "把……归咎于；责怪；指责；责备", "core": true}, {"word": "cholera", "pos": "n.", "zh": "霍乱", "core": true}, {"word": "dehydration", "pos": "n.", "zh": "脱水", "core": true}, {"word": "germ", "pos": "n.", "zh": "微生物；细菌；病菌", "core": true}, {"word": "infection", "pos": "n.", "zh": "感染；传染", "core": true}, {"word": "proof", "pos": "n.", "zh": "证据；证明；检验", "core": true}, {"word": "pump", "pos": "n.", "zh": "泵；抽水机；打气筒", "core": true}, {"word": "pure", "pos": "adj.", "zh": "干净的；纯的；纯粹的", "core": true}, {"word": "raw", "pos": "adj.", "zh": "未煮的；生的；未经处理的；原始的", "core": true}, {"word": "severe", "pos": "adj.", "zh": "极为恶劣的；十分严重的；严厉的", "core": true}, {"word": "statistic", "pos": "n.", "zh": "统计数字；统计资料；统计学", "core": true}, {"word": "vaccine", "pos": "n.", "zh": "疫苗", "core": true}, {"word": "above all", "pos": "", "zh": "最重要的是；尤其是", "core": false}, {"word": "abstract", "pos": "adj./n.", "zh": "抽象的；理论上的；（文献等的）摘要", "core": false}], "bgm": [{"src": "assets/audio/bgm/01_focus_piano.mp3", "title": "专注 · 钢琴"}, {"src": "assets/audio/bgm/02_focus_guitar.mp3", "title": "专注 · 吉他"}, {"src": "assets/audio/bgm/03_focus_strings.mp3", "title": "专注 · 弦乐"}, {"src": "assets/audio/bgm/04_melancholy_piano.mp3", "title": "淡悲 · 钢琴"}, {"src": "assets/audio/bgm/05_melancholy_guitar.mp3", "title": "淡悲 · 吉他"}, {"src": "assets/audio/bgm/06_melancholy_ensemble.mp3", "title": "淡悲 · 合奏"}, {"src": "assets/audio/bgm/07_melancholy_strings.mp3", "title": "淡悲 · 弦乐"}]};
 (function(){
@@ -328,6 +338,10 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
   let audio = null, audioCtx = null, analyser = null, source = null, dataArr = null;
   let raf = 0, mouthOpen = 0, pulseUntil = 0, lastWord = -1;
   let micCtrl = null, micToken = 0, listening = false;
+  let autoTimer = 0, speakSeq = 0;
+  let useUserVoice = localStorage.getItem("me2d.useUserVoice") !== "0";
+  let micRecorder = null, micStream = null, micChunks = [], micRecKey = "";
+  const userRec = {};
   let total = 45 * 60, timerId = null, timerRunning = false, spent = 0;
   let stats = {npc: 0, pass: 0};
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -356,11 +370,52 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
   }
   function stopAudio(){
     cancelAnimationFrame(raf); raf = 0;
+    clearTimeout(autoTimer);
+    speakSeq++;
     if (audio){ try { audio.pause(); } catch(e){} audio.onended = null; audio.onerror = null; audio = null; }
     if (source){ try { source.disconnect(); } catch(e){} source = null; }
+    if ("speechSynthesis" in window){ try { speechSynthesis.cancel(); } catch(e){} }
     bgmDuckTo(false);
     mouthOpen = 0; setMouth(0); el("actor").classList.remove("talking");
   }
+  function scheduleAutoAdvance(ms){
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => { if (auto && started) advance(); }, ms || 450);
+  }
+  function lineKey(line){
+    line = line || curLine();
+    return DATA.lesson + "|" + scene + "|" + idx + "|" + (line ? line.who : "");
+  }
+  function pickVoice(kind){
+    if (!("speechSynthesis" in window)) return null;
+    const vs = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+    const want = (kind === "npc" || kind === "standard") ? /^en[-_]GB/i : /^en[-_]US/i;
+    for (const v of vs) if (want.test(v.lang) && /Natural|Google|Samantha|Aria|Jenny|Zira|Ryan|Sonia|Ezinne/i.test(v.name)) return v;
+    for (const v of vs) if (want.test(v.lang)) return v;
+    for (const v of vs) if (/^en[-_]/i.test(v.lang)) return v;
+    return null;
+  }
+  function speakText(text, kind, onend){
+    const seq = ++speakSeq;
+    const done = () => { if (seq !== speakSeq) return; setTalking(false); bgmDuckTo(false); if (typeof onend === "function") onend(); };
+    if (!text) { if (typeof onend === "function") setTimeout(onend, 120); return; }
+    if (!("speechSynthesis" in window)) { toast("这个浏览器不支持朗读。"); setTimeout(done, 500); return; }
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = (kind === "npc" || kind === "standard") ? "en-GB" : "en-US";
+      u.rate = kind === "you" ? .95 : .9;
+      u.pitch = kind === "you" ? 1.08 : 1;
+      const v = pickVoice(kind === "npc" ? "npc" : (kind === "standard" ? "standard" : "you"));
+      if (v) u.voice = v;
+      u.onstart = () => { if (kind === "npc") setTalking(true); bgmDuckTo(true); };
+      u.onend = done;
+      u.onerror = done;
+      bgmDuckTo(true);
+      speechSynthesis.speak(u);
+    } catch(e) { done(); }
+  }
+  function speakFallback(text){ speakText(text, "npc", () => { if (auto) scheduleAutoAdvance(450); }); }
   function setMouth(v){
     mouthOpen = Math.max(0, Math.min(1, v));
     el("actor").style.setProperty("--open", mouthOpen.toFixed(3));
@@ -403,10 +458,7 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
       setTalking(false);
       setMouth(0);
       bgmDuckTo(false);
-      if (auto){
-        const nx = curScene().lines[idx+1];
-        if (nx && nx.who === "npc") setTimeout(() => { if (auto && !audio) advance(); }, 520);
-      }
+      if (auto) scheduleAutoAdvance(520);
     };
     audio.onerror = () => { bgmDuckTo(false); speakFallback(line.text); };
     audio.play().catch(() => { bgmDuckTo(false); speakFallback(line.text); });
@@ -511,24 +563,26 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
     el("line").classList.remove("blind");
     if (el("blindBtn")) el("blindBtn").setAttribute("aria-pressed", "false");
     renderWords(line.text, line.who === "npc" ? line.words : null);
+    if (el("practiceInput")) el("practiceInput").value = "";
     el("lineProgress").textContent = (idx+1) + " / " + s.lines.length;
     const done = (scene*16 + idx + 1) / 48 * 100;
     el("progressBar").style.width = done + "%";
     el("feedback").textContent = "";
     el("feedback").className = "feedback";
     el("live").textContent = "";
-    el("micBtn").style.display = line.who === "you" ? "grid" : "none";
+    el("micBtn").style.display = "grid";
     el("micBtn").classList.remove("listening");
     el("micBtn").disabled = false;
     el("replayBtn").style.display = line.who === "npc" ? "" : "none";
     el("prevBtn").disabled = (scene === 0 && idx === 0);
     el("nextBtn").textContent = line.who === "you" ? "跳过 →" : (scene === 2 && idx === s.lines.length-1 ? "完成" : "继续 →");
-    el("hint").textContent = line.who === "you" ? "点麦克风，用英语回答；通过后会自动进入下一句。" : "听 NPC 说完，词会跟着高亮；点继续进入下一句。";
+    el("hint").textContent = line.who === "you" ? "点麦克风，用英语回答；也可以在下面输入框回车提交。" : "点麦克风跟读 NPC 这句，或听 NPC 说完点继续。";
     el("nextBtn").classList.toggle("main", true);
     updateDrawer();
     if (autoplay !== false){
       if (line.who === "npc") playLine();
-      else { stopAudio(); }
+      else if (auto) playUserLine();
+      else stopAudio();
     }
   }
 
@@ -563,15 +617,82 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
     setTimeout(()=>el("sceneFlash").classList.remove("show"), 1050);
   }
 
+  /* ---------- user voice / recorder ---------- */
+  function updateVoiceBtn(){
+    const b = el("voiceBtn"); if (!b) return;
+    b.textContent = useUserVoice ? "用我的声音" : "标准音色";
+    b.classList.toggle("on", useUserVoice);
+    b.title = useUserVoice ? "自动连读你自己的句子时，优先使用你的录音；没有录音用你的独立音色" : "自动连读你自己的句子时，使用默认的标准音色";
+  }
+  function startRecorder(key){
+    stopRecorder();
+    micRecKey = key; micChunks = [];
+    if (!navigator.mediaDevices || !window.MediaRecorder) return;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      if (!listening){ stream.getTracks().forEach(t => t.stop()); return; }
+      micStream = stream;
+      try { micRecorder = new MediaRecorder(stream); } catch(e){ return; }
+      const rec = micRecorder, chunks = micChunks, recKey = key;
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        if (chunks.length){
+          const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+          userRec[recKey] = { url: URL.createObjectURL(blob), ts: Date.now() };
+          if (el("voiceBtn")) updateVoiceBtn();
+        }
+      };
+      rec.start(250);
+    }).catch(() => {});
+  }
+  function stopRecorder(){
+    if (micRecorder){ try { if (micRecorder.state !== "inactive") micRecorder.stop(); } catch(e){} }
+    if (micStream){ try { micStream.getTracks().forEach(t => t.stop()); } catch(e){} }
+    micRecorder = null; micStream = null;
+  }
+  function playUserLine(){
+    const line = curLine();
+    if (!line || line.who !== "you") return;
+    const rec = userRec[lineKey(line)];
+    if (useUserVoice && rec && rec.url){
+      stopAudio();
+      audio = new Audio(rec.url);
+      audio.volume = .98; bgmDuckTo(true);
+      audio.onended = () => { bgmDuckTo(false); if (auto) scheduleAutoAdvance(420); };
+      audio.onerror = () => speakText(line.text, "you", () => { if (auto) scheduleAutoAdvance(450); });
+      audio.play().catch(() => speakText(line.text, "you", () => { if (auto) scheduleAutoAdvance(450); }));
+      return;
+    }
+    speakText(line.text, useUserVoice ? "you" : "standard", () => { if (auto) scheduleAutoAdvance(450); });
+  }
+  function playUserAnswer(text, line){
+    const rec = userRec[lineKey(line)];
+    if (rec && rec.url){
+      stopAudio(); audio = new Audio(rec.url); audio.volume = .98; bgmDuckTo(true);
+      audio.onended = () => { bgmDuckTo(false); };
+      audio.play().catch(() => speakText(text || line.text, useUserVoice ? "you" : "standard"));
+      return;
+    }
+    speakText(text || line.text, useUserVoice ? "you" : "standard");
+  }
+  window.ME2D_SPEAK = (text, kind) => speakText(text, kind || (useUserVoice ? "you" : "standard"));
+
   /* ---------- voice answer ---------- */
   function stopMic(){
     micToken++;
+    stopRecorder();
     if (micCtrl){ try { micCtrl.stop(); } catch(e){} micCtrl = null; }
     bgmDuckTo(false);
     listening = false;
     const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; }
   }
+  function npcLineFor(line, at){
+    if (line && line.who === "npc") return line;
+    const lines = curScene().lines;
+    for (let i = Math.min(at, lines.length - 1); i >= 0; i--){ if (lines[i].who === "npc") return lines[i]; }
+    return null;
+  }
   function applyVoiceResult(r, line){
+    const npcLine = npcLineFor(line, idx);
     const pct = Math.round((r.score || 0) * 100);
     const tr = r.transcript || "";
     const safe = esc(tr).replace(/"/g, "&quot;");
@@ -601,6 +722,14 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
         score: r.score, pass: r.pass, missing: r.missing || [],
         lessonId: info.lessonId || DATA.lesson, lessonTitle: info.lessonTitle || DATA.title,
         scene: info.scene || (scene + 1), lineIndex: info.index || idx,
+        npcText: npcLine ? npcLine.text : "",
+        onSpeak: function(){ playUserAnswer(tr || line.text, line); },
+        onResubmit: function(text){
+          if (!window.VoiceCheck) return;
+          const rr = VoiceCheck.score(text, line.text, line.variants || []);
+          rr.transcript = String(text || "").trim();
+          applyVoiceResult(rr, line);
+        },
         onContinue: function(){ if (started) advance(); },
         onRetry: function(){ if (started) startMic(); }
       });
@@ -608,10 +737,22 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
       setTimeout(() => { if (started) advance(); }, 720);
     }
   }
+  function submitPractice(text){
+    const line = curLine();
+    if (!line || !started) return;
+    const t = String(text || "").trim();
+    if (!t){ toast("先输入一句英文，再按回车提交。"); return; }
+    if (!window.VoiceCheck || !VoiceCheck.score){ toast("语音评分未加载，稍后再试。"); return; }
+    stopAudio();
+    const r = VoiceCheck.score(t, line.text, line.variants || []);
+    r.transcript = t;
+    applyVoiceResult(r, line);
+  }
   function startMic(){
     if (listening){ stopMic(); return; }
     const line = curLine();
-    if (!line || line.who !== "you") return;
+    if (!line) return;
+    stopAudio();
     if (!window.VoiceCheck || !VoiceCheck.supported()){
       el("feedback").className = "feedback bad";
       el("feedback").textContent = "这个浏览器不支持语音识别。用 Chrome / Edge 打开，或点“跳过”。";
@@ -621,6 +762,7 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
     bgmDuckTo(true);
     const token = ++micToken;
     listening = true;
+    startRecorder(lineKey(line));
     const b = el("micBtn"); b.classList.add("listening"); b.disabled = false;
     el("feedback").className = "feedback";
     el("feedback").textContent = "在听……说完停 1 秒会自动判分。";
@@ -634,6 +776,7 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
       onResult: (r) => {
         if (token !== micToken) return;
         listening = false; micCtrl = null;
+        stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening"); b.disabled = false;
         applyVoiceResult(r, line);
@@ -641,6 +784,7 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
       onError: (e) => {
         if (token !== micToken) return;
         listening = false; micCtrl = null;
+        stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening");
         el("feedback").className = "feedback bad";
@@ -806,6 +950,9 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
     el("statNpc").textContent = stats.npc;
     el("statPass").textContent = stats.pass;
     el("statTime").textContent = fmt(spent);
+    auto = false;
+    el("autoBtn").classList.remove("on");
+    el("autoBtn").textContent = "▶ 自动";
     el("end").classList.add("show");
     el("nextBtn").disabled = true;
   }
@@ -838,6 +985,10 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
   el("speaker").onclick = toggleBlind;
   el("speakerRole").onclick = toggleBlind;
   el("micBtn").onclick = startMic;
+  if (el("practiceGo")) el("practiceGo").onclick = () => submitPractice(el("practiceInput").value);
+  if (el("practiceInput")) el("practiceInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter"){ e.preventDefault(); submitPractice(e.target.value); }
+  });
   el("drawerBtn").onclick = () => openDrawer("script");
   el("drawerClose").onclick = closeDrawer;
   el("scrim").onclick = closeDrawer;
@@ -858,9 +1009,23 @@ const DATA = {"id": "M12", "lesson": "L12", "title": "Ask the Exhibit", "theme":
     auto = !auto;
     el("autoBtn").classList.toggle("on", auto);
     el("autoBtn").textContent = auto ? "❚❚ 自动" : "▶ 自动";
-    if (auto && audio && audio.paused) playLine();
-    if (!auto) toast("自动已关：你的回合不会自动跳过。");
+    if (auto){
+      const line = curLine();
+      if (line && line.who === "npc" && (!audio || audio.paused)) playLine();
+      else if (line && line.who === "you") playUserLine();
+      toast("自动连读：NPC 和你的句子会依次读下去。");
+    } else {
+      stopAudio();
+      toast("自动已关：你的回合不会自动跳过。");
+    }
   };
+  el("voiceBtn").onclick = () => {
+    useUserVoice = !useUserVoice;
+    localStorage.setItem("me2d.useUserVoice", useUserVoice ? "1" : "0");
+    updateVoiceBtn();
+    toast(useUserVoice ? "自动连读会优先使用你的录音/你的独立音色。" : "已改用默认标准音色。");
+  };
+  updateVoiceBtn();
   el("timerBtn").onclick = toggleTimer;
   el("tPause").onclick = toggleTimer;
   el("t45").onclick = () => resetTimer(45);

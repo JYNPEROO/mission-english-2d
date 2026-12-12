@@ -65,8 +65,16 @@
   .foot a{border-bottom:1px solid rgba(139,75,50,.35)}
   @media(max-width:900px){.wrap{padding:0 22px 50px}.metrics{grid-template-columns:repeat(2,1fr)}.trends{grid-template-columns:1fr}.top{position:static}.top nav{display:none}}
   @media(max-width:560px){.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric .v{font-size:27px}.panel{padding:17px 15px}h1{font-size:30px}.back{padding:5px 10px}}
+
+.corr-list{display:flex;flex-direction:column;gap:8px}
+.corr-item{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:rgba(255,253,248,.75)}
+.corr-item .meta{font-size:10.5px;color:#9A8168;display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.corr-item .orig{font-size:12px;color:#A8492E;text-decoration:line-through;text-decoration-color:rgba(168,73,46,.55)}
+.corr-item .fixed{font-size:13px;color:var(--ink);line-height:1.65;margin-top:2px}
+.corr-item button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 8px;font:inherit;font-size:10.5px;color:#8B5A3C;cursor:pointer;margin-left:6px}
+.corr-item button:hover{background:#F3E6D3}
 </style>
-<link rel="stylesheet" href="en-hance.css">
+<link rel="stylesheet" href="en-hance.css?v=7">
 </head>
 <body>
 <div class="wrap">
@@ -121,11 +129,16 @@
     </div>
   </section>
 
-  <p class="foot">数据键：<code>me2d.records.v1</code> · 翻译缓存键：<code>me2d.trcache.v1</code> · 词义缓存键：<code>me2d.wordcache.v1</code><br>
+
+  <section class="panel">
+    <div class="panel-head"><h2>我的改句本</h2><div class="sub">在反馈里改过并重新提交的句子，留在这里复习</div></div>
+    <div class="corr-list" id="corrRows"><div class="empty" style="padding:22px 0">还没有改句。下次在纠错面板点“修改这句 → 重新提交纠错”，这里会出现对照。</div></div>
+  </section>
+  <p class="foot">数据键：<code>me2d.records.v1</code> · 翻译缓存键：<code>me2d.trcache.v1</code> · 词义缓存键：<code>me2d.wordcache.v1</code> · 改句键：<code>me2d.corrections.v1</code><br>
   语音识别使用浏览器 Web Speech API，建议 Chrome / Edge；本页不发送录音。</p>
 </div>
 
-<script src="en-hance.js"></script>
+<script src="en-hance.js?v=7"></script>
 <script>
 (function(){
   "use strict";
@@ -183,6 +196,25 @@
     if(!confirm){confirm=true;clear.textContent="再点一次确认清空";clear.style.borderColor="#A8492E";return}
     localStorage.removeItem(KEY);location.reload();
   };
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var CKEY="me2d.corrections.v1";
+  function read(){try{var v=JSON.parse(localStorage.getItem(CKEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fmt(ts){var d=new Date(ts);if(isNaN(d))return"—";var p=function(n){return(n<10?"0":"")+n};return (d.getMonth()+1)+"/"+d.getDate()+" "+p(d.getHours())+":"+p(d.getMinutes())}
+  function speak(t){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+  var list=read(), box=document.getElementById("corrRows");
+  if(!list.length){box.innerHTML='<div class="empty" style="padding:22px 0">还没有改句。下次在纠错面板点“修改这句 → 重新提交纠错”，这里会出现对照。</div>';return;}
+  box.innerHTML=list.map(function(r){
+    return '<div class="corr-item"><div class="meta"><span>'+(r.lessonId||"—")+(r.scene?' · S'+r.scene:'')+(r.lineIndex?' · '+(r.lineIndex+1):'')+' · '+fmt(r.ts)+'</span><span>原句 → 改句</span></div>'+
+      '<div class="orig">'+esc(r.original||"")+'</div>'+
+      '<div class="fixed">'+esc(r.corrected||"")+' <button type="button" data-say="'+esc(r.corrected||"")+'">🔊 读一遍</button></div></div>';
+  }).join("");
+  box.querySelectorAll("button[data-say]").forEach(function(b){b.onclick=function(){speak(b.getAttribute("data-say"))}});
 })();
 </script>
 </body>

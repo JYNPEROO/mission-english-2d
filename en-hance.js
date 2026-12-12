@@ -165,26 +165,42 @@
     }
   }
 
-  function renderBubble(word, entry, x, y) {
+  function speakWord(word) {
+    if (!global.speechSynthesis || !word) return false;
+    try {
+      global.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(word));
+      u.lang = "en-US"; u.rate = 0.82; u.pitch = 1;
+      var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
+      for (var i = 0; i < voices.length; i++) {
+        if (/^en[-_]/i.test(voices[i].lang) && /Google|Samantha|Zira|Aria|Jenny|Natural/i.test(voices[i].name)) { u.voice = voices[i]; break; }
+      }
+      global.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function renderBubble(word, entry, x, y, ipaOnly) {
     if (!bubble) ensureBubble();
     var data = entry && entry.data;
     var ipa = data && data.ipa ? data.ipa : "—";
     var pos = data && data.pos ? data.pos : "—";
-    var zh = data && data.zh ? data.zh : "词义加载中…";
+    var zh = ipaOnly ? "只读音标（右键）" : (data && data.zh ? data.zh : "词义加载中…");
     bubble.querySelector(".eh-word").textContent = word;
     bubble.querySelector(".eh-ipa").textContent = ipa;
     var posEl = bubble.querySelector(".eh-pos");
     posEl.textContent = pos;
     posEl.style.display = pos && pos !== "—" ? "" : "none";
     bubble.querySelector(".eh-zh").textContent = zh;
-    bubble.querySelector(".eh-note").textContent = data && data.zh
-      ? "本地词库 · 点击词外 / 滚动关闭 · 再点收起"
-      : "本地词库暂无，联网直译中（单词级，可能不准）…";
+    bubble.querySelector(".eh-note").textContent = ipaOnly
+      ? "右键音标 · 左键点词会读一遍"
+      : (data && data.zh ? "本地词库 · 左键点词发音 · 右键看音标 · 点词外关闭" : "本地词库暂无，联网直译中（单词级，可能不准）…");
+    bubble.classList.toggle("ipa-only", !!ipaOnly);
     bubble.classList.add("on");
     bubble.setAttribute("aria-hidden", "false");
     positionBubble(x, y);
     if (live) live.textContent = word + "，" + (pos !== "—" ? pos + "，" : "") + zh;
-    if (!data || !data.zh) fillOnline(word, entry, x, y);
+    if (!ipaOnly && (!data || !data.zh)) fillOnline(word, entry, x, y);
   }
 
   function positionBubble(x, y) {
@@ -233,21 +249,22 @@
     });
   }
 
-  function open(word, range, x, y) {
+  function open(word, range, x, y, ipaOnly) {
     ensureBubble();
     var entry = lookup(word);
     current = { word: word, node: range.startContainer, left: range.startOffset, right: range.endOffset, range: range };
     setHighlight(range);
-    renderBubble(word, entry, x, y);
+    renderBubble(word, entry, x, y, ipaOnly);
+    if (!ipaOnly) speakWord(word);
   }
 
-  function showAt(x, y) {
-    if (!dict) { loadDict().then(function () { showAt(x, y); }); return; }
+  function showAt(x, y, ipaOnly) {
+    if (!dict) { loadDict().then(function () { showAt(x, y, ipaOnly); }); return; }
     var found = wordAt(x, y);
     if (!found) { close(); return; }
     if (current && sameRange(current, found)) { close(); return; }
     close();
-    open(found.word, found.range, x, y);
+    open(found.word, found.range, x, y, ipaOnly);
   }
 
   function close() {
@@ -295,6 +312,17 @@
     clearTimeout(pressTimer); pressTimer = null; touchStart = null;
   }
 
+  function onContextMenu(e) {
+    if (bubble && bubble.contains(e.target)) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("a,button,input,textarea,select,label,[role=button]")) return;
+    var found = wordAt(e.clientX, e.clientY);
+    if (!found) return;
+    e.preventDefault();
+    showAt(e.clientX, e.clientY, true);
+  }
+
   function init() {
     ensureBubble();
     loadDict();
@@ -303,12 +331,13 @@
     document.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("pointerup", onPointerUp, { passive: true });
     document.addEventListener("pointercancel", onPointerUp, { passive: true });
+    document.addEventListener("contextmenu", onContextMenu);
     document.addEventListener("scroll", function () { close(); }, true);
     global.addEventListener("resize", close, { passive: true });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
 
-  global.EnHance = { init: init, close: close, lookup: function (w) { return lookup(w); } };
+  global.EnHance = { init: init, close: close, lookup: function (w) { return lookup(w); }, speak: speakWord };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })(window);
