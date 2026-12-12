@@ -56,16 +56,201 @@
   .foot a{color:var(--sage)}
   @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:repeat(2,1fr)}.hero{padding:36px 30px}h1{font-size:34px}}
   @media(max-width:560px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr}h1{font-size:28px}.hero{padding:28px 22px}}
+
+  /* ══ GSAP HERO: 3D particles + pointer spotlight ══ */
+  .hero{isolation:isolate}
+  .hero:after{pointer-events:none;z-index:0}
+  #gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.92;pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.12),#000 42%,#000 100%);
+    mask-image:linear-gradient(90deg,rgba(0,0,0,.12),#000 42%,#000 100%)}
+  #spot{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
+    z-index:1;pointer-events:none;opacity:0;mix-blend-mode:screen;
+    background:radial-gradient(circle,rgba(233,185,138,.38),rgba(180,92,62,.14) 42%,rgba(180,92,62,0) 70%);
+    transition:opacity .35s ease}
+  .hero > .kicker,.hero > h1,.hero > .lead,.hero > .hero-meta{position:relative;z-index:2}
+  .hero .hero-shine{position:absolute;right:44px;bottom:34px;z-index:2;font-family:var(--serif);
+    font-size:12px;letter-spacing:.18em;color:rgba(246,239,223,.55);pointer-events:none}
+  @media(max-width:700px){.hero .hero-shine{display:none}#gl{opacity:.7}}
+
+  /* ══ SIGNAL WALL: alternating marquee rows ══ */
+  .signal{position:relative;margin:22px 0 8px;padding:10px 0;overflow:hidden;border-radius:16px;
+    background:linear-gradient(180deg,#1E2F28,#243B31);border:1px solid rgba(233,185,138,.16);
+    box-shadow:0 16px 38px rgba(36,53,46,.14)}
+  .signal:before{content:"SIGNAL WALL · 12 LESSONS";position:absolute;left:18px;top:8px;z-index:2;
+    font-size:9px;letter-spacing:.2em;color:rgba(233,185,138,.64)}
+  .signal:after{content:"HOVER TO PAUSE";position:absolute;right:18px;top:8px;z-index:2;
+    font-size:9px;letter-spacing:.2em;color:rgba(246,239,223,.3)}
+  .mq{position:relative;overflow:hidden;padding:11px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .mq + .mq{border-top:1px solid rgba(246,239,223,.06)}
+  .mq-track{display:inline-flex;white-space:nowrap;will-change:transform}
+  .mq-track span{display:inline-block;padding-right:2.2em;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
+    font-size:12.5px;letter-spacing:.11em;color:rgba(246,239,223,.82);line-height:1.35}
+  .mq:nth-child(2n) .mq-track span{color:rgba(143,179,158,.86)}
+  .mq:nth-child(3n) .mq-track span{color:rgba(233,185,138,.86)}
+  .mq em{font-style:normal;color:#E9B98A}
+  .mq i{font-style:normal;color:rgba(246,239,223,.32)}
+
+  /* card entrance is JS-driven; no pre-hide to keep no-JS usable */
+  @media(prefers-reduced-motion:reduce){
+    #gl,#spot{display:none}
+    .mq-track{transform:none!important}
+  }
+
+
+  /* ══ Sticky dock / hover course menu ══ */
+  #scrollbar{position:fixed;left:0;top:0;height:3px;width:0;z-index:120;
+    background:linear-gradient(90deg,#B45C3E,#C9A25A,#5E7B6B)}
+  .dock{position:sticky;top:8px;z-index:90;display:flex;align-items:center;gap:14px;
+    margin:0 0 16px;padding:10px 14px;border-radius:14px;
+    background:rgba(251,246,234,.82);border:1px solid rgba(231,222,205,.9);
+    backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);
+    box-shadow:0 8px 24px rgba(36,53,46,.07);transition:padding .25s,background .25s,box-shadow .25s}
+  .dock.is-stuck{padding:7px 12px;background:rgba(251,246,234,.95);box-shadow:0 10px 30px rgba(36,53,46,.13)}
+  .dock-brand{font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:var(--ink);text-decoration:none;
+    white-space:nowrap}
+  .dock-brand b{color:var(--brick)}
+  .dock-links{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .dock-link{appearance:none;border:0;background:transparent;font:inherit;font-size:12px;color:#47564F;
+    padding:7px 10px;border-radius:8px;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .dock-link:hover,.dock-menu.open .dock-link{background:#F1E9DA;color:var(--ink)}
+  .dock-cta{font-size:12px;font-weight:800;text-decoration:none;color:#FFF9EE;background:var(--brick);
+    padding:8px 12px;border-radius:9px;white-space:nowrap;box-shadow:0 4px 12px rgba(180,92,62,.22)}
+  .dock-cta:hover{background:var(--brick-d)}
+  .dock-menu{position:relative}
+  .dock-drop{position:absolute;right:0;top:calc(100% + 10px);width:min(520px,86vw);display:grid;
+    grid-template-columns:1fr 1fr;gap:4px;padding:10px;border-radius:14px;
+    background:rgba(255,253,247,.98);border:1px solid var(--line);box-shadow:0 20px 50px rgba(36,53,46,.16);
+    opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s}
+  .dock-menu.open .dock-drop,.dock-menu:focus-within .dock-drop{
+    opacity:1;visibility:visible;transform:translateY(0)}
+  @media(hover:hover){
+    .dock-menu:hover .dock-drop{opacity:1;visibility:visible;transform:translateY(0)}
+  }
+  .dock-drop a{display:block;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink);
+    font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock-drop a b{color:var(--brick);font-family:var(--serif);font-size:12px;margin-right:6px}
+  .dock-drop a:hover{background:#F4EDDF}
+  @media(max-width:820px){
+    .dock-links .dock-link:not(.dock-menu .dock-link){display:none}
+    .dock-drop{right:0;width:min(82vw,340px)}
+  }
+  @media(max-width:560px){.dock{gap:8px;padding:8px 10px}.dock-brand{font-size:13px}.dock-drop{width:min(84vw,320px);right:0}}
+
+  /* ══ Horizontal lesson rail ══ */
+  .rail-sec{position:relative;margin:42px 0 8px;padding:0;min-height:calc(100vh - 90px);display:flex;flex-direction:column;justify-content:center}
+  .rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 2px 14px}
+  .rail-head h2{font-family:var(--serif);font-size:24px}
+  .rail-head p{font-size:12px;color:var(--sub);max-width:34ch;line-height:1.7}
+  .rail-viewport{overflow:hidden;border-radius:18px;background:linear-gradient(135deg,#F4EDDF,#EFE5D2);
+    border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .rail-track{display:flex;gap:12px;width:max-content;padding:18px;will-change:transform}
+  .rail-card{width:252px;min-height:262px;flex:none;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:16px 15px 13px;text-decoration:none;color:var(--ink);box-shadow:0 6px 16px rgba(36,53,46,.06)}
+  .rail-card:hover{border-color:#D8C7A6;box-shadow:0 12px 26px rgba(36,53,46,.12)}
+  .rail-card .rn{font-family:var(--serif);color:var(--brick);font-size:19px;font-weight:700}
+  .rail-card h3{font-family:var(--serif);font-size:15.5px;line-height:1.25;margin:7px 0 5px}
+  .rail-card p{font-size:10.5px;color:var(--sub);line-height:1.6}
+  .rail-card:after{content:"3 场景 · 24 轮 · 45 分钟";display:block;margin-top:12px;padding-top:10px;
+    border-top:1px solid #EFE5D2;font-size:10px;color:#7A877F;letter-spacing:.04em}
+  .rail-card .rg{display:block;margin-top:auto;padding-top:10px;font-size:10.5px;font-weight:800;color:var(--brick)}
+  @media(max-width:860px){
+    .rail-sec{min-height:0;display:block}
+    .rail-viewport{overflow-x:auto;scrollbar-width:thin}
+    .rail-track{transform:none!important}
+    .rail-sec{padding-bottom:0}
+  }
+
+  /* ══ Mask reveal ══ */
+  .mask-sec{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;margin:46px 0 10px}
+  .mask-copy{background:linear-gradient(140deg,#24352E,#31463C);border-radius:18px;padding:30px 30px 26px;
+    color:#F7F1E3;position:relative;overflow:hidden}
+  .mask-copy .mk{font-size:10px;letter-spacing:.24em;color:#D8C7A6;font-weight:800}
+  .mask-copy h2{font-family:var(--serif);font-size:31px;line-height:1.15;margin:12px 0 10px}
+  .mask-copy p{font-size:13px;line-height:1.85;color:#D9E3DC;max-width:34ch}
+  .mask-visual{position:relative;overflow:hidden;border-radius:18px;min-height:300px;
+    background:radial-gradient(120% 120% at 20% 10%,#B45C3E,#5C3A2C 55%,#24352E 100%)}
+  .mask-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:26px;color:#FFF9EE;clip-path:inset(0 100% 0 0)}
+  .mask-inner:before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 16px)}
+  .mask-inner blockquote{position:relative;font-family:var(--serif);font-size:25px;line-height:1.32;margin:0 0 10px}
+  .mask-inner small{position:relative;font-size:10.5px;letter-spacing:.13em;color:rgba(255,249,238,.62)}
+  @media(max-width:760px){.mask-sec{grid-template-columns:1fr}.mask-visual{min-height:240px}}
+
+  /* ══ Scroll narrative ══ */
+  .narr{display:grid;grid-template-columns:320px 1fr;gap:26px;margin:46px 0 8px;align-items:start}
+  .narr-sticky{position:sticky;top:92px;padding:22px 22px 20px;border-radius:18px;background:#FBF6EA;
+    border:1px solid var(--line);box-shadow:0 10px 26px rgba(36,53,46,.06)}
+  .narr-sticky .no{font-family:var(--serif);font-size:44px;line-height:1;color:var(--brick)}
+  .narr-sticky h2{font-family:var(--serif);font-size:24px;line-height:1.2;margin:7px 0 8px}
+  .narr-sticky p{font-size:12px;line-height:1.7;color:var(--sub)}
+  .narr-steps{display:flex;flex-direction:column;gap:14px}
+  .narr-step{min-height:52vh;display:flex;flex-direction:column;justify-content:center;padding:24px 26px;
+    border-radius:18px;background:rgba(255,253,247,.55);border:1px solid rgba(231,222,205,.65);
+    opacity:.35;transform:translateY(8px);transition:opacity .35s,transform .35s,background .35s,border-color .35s}
+  .narr-step.active{opacity:1;transform:none;background:var(--paper);border-color:#D8C7A6;
+    box-shadow:0 14px 32px rgba(36,53,46,.08)}
+  .narr-step .st{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--brick)}
+  .narr-step h3{font-family:var(--serif);font-size:24px;line-height:1.2;margin:8px 0 8px}
+  .narr-step p{font-size:13px;line-height:1.85;color:#4C5B54;max-width:40ch}
+  @media(max-width:820px){.narr{grid-template-columns:1fr}.narr-sticky{position:relative;top:0}.narr-step{min-height:0;padding:20px}}
+
+  /* ══ Parallax band ══ */
+  .para{position:relative;overflow:hidden;height:280px;margin:44px 0 8px;border-radius:20px;
+    background:linear-gradient(120deg,#1E2F28,#31463C 55%,#4B3A2E);display:grid;place-items:center}
+  .para-layer{position:absolute;inset:-12% 0;pointer-events:none}
+  .para-big{font-family:var(--serif);font-size:clamp(52px,8.5vw,108px);line-height:.9;color:rgba(246,239,223,.075);
+    white-space:nowrap;letter-spacing:.02em;text-align:center}
+  .para-mid{position:relative;text-align:center;padding:0 20px}
+  .para-mid h2{font-family:var(--serif);font-size:clamp(27px,4.5vw,46px);color:#F7F1E3;line-height:1.1}
+  .para-mid h2 em{font-style:normal;color:#E9B98A}
+  .para-mid p{margin-top:10px;font-size:12px;letter-spacing:.12em;color:rgba(246,239,223,.55)}
+  #paraBack .para-big{transform:translateY(-54px)}
+  #paraFront .para-big{transform:translateY(86px);color:rgba(233,185,138,.065)}
+  .para-mid{position:relative;z-index:2}
+  .para-dot{position:absolute;border-radius:50%;filter:blur(4px);opacity:.6}
+  .para-dot.a{width:10px;height:10px;left:18%;top:26%;background:#E9B98A}
+  .para-dot.b{width:6px;height:6px;right:22%;top:62%;background:#8FB39E}
+  .para-dot.c{width:14px;height:14px;left:62%;top:18%;background:#B45C3E;opacity:.35}
+  @media(max-width:600px){.para{height:230px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
+
+  <div id="scrollbar"></div>
+  <nav class="dock" id="dock" aria-label="课程导航">
+    <a class="dock-brand" href="#top">MISSION <b>ENGLISH</b></a>
+    <div class="dock-links">
+      <div class="dock-menu" id="dockMenu">
+        <button class="dock-link" id="dockMenuBtn" aria-haspopup="true" aria-expanded="false">课程 12 ▾</button>
+        <div class="dock-drop" role="menu"><a href="lesson01.html"><b>L01</b>First Light on a Strange Campus</a><a href="lesson02.html"><b>L02</b>Two Clubs, One Thursday</a><a href="lesson03.html"><b>L03</b>The Body Keeps Score</a><a href="lesson04.html"><b>L04</b>Rehearsal Room Roulette</a><a href="lesson05.html"><b>L05</b>Borrowed Tongues</a><a href="lesson06.html"><b>L06</b>The Silence Between Gestures</a><a href="lesson07.html"><b>L07</b>A Table for Two Minds</a><a href="lesson08.html"><b>L08</b>The Map That Lied</a><a href="lesson09.html"><b>L09</b>Small Hours, Big Choices</a><a href="lesson10.html"><b>L10</b>The Last Ten Minutes</a><a href="lesson11.html"><b>L11</b>A Loan of Light</a><a href="lesson12.html"><b>L12</b>Ask the Exhibit</a></div>
+      </div>
+      <a class="dock-link" href="#how">怎么用</a>
+      <a class="dock-link" href="#flow">学习动线</a>
+      <a class="dock-link" href="#story">设计</a>
+      <a class="dock-cta" href="lesson01.html">开始 L01 →</a>
+    </div>
+  </nav>
+  <header class="hero" id="top">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="spot" aria-hidden="true"></div>
     <div class="kicker">MISSION ENGLISH · 2D 情景课</div>
     <h1>把课本变成<br><em>可以开口的十二个现场</em></h1>
     <p class="lead">12 节 45 分钟情景课，覆盖重置版 M01–M12。每节 3 个场景、24 个学生轮、10–14 个核心词；NPC 逐句开口，你也可以逐句开口——说完立即给出通过/待改、缺了哪个关键词、哪句可以更好。</p>
     <div class="hero-meta"><span>12 节课</span><span>36 个场景</span><span>288 个学生轮</span><span>142 个核心词</span><span>语音识别 + 分句评分</span><span>预习 / 情景双模式</span></div>
+    <div class="hero-shine">MOVE · THE · LIGHT</div>
   </header>
+
+<section class="signal" aria-label="课程信号墙">
+  <div class="mq" data-dir="1" data-speed="34"><div class="mq-track"><span>M01 FIRST LIGHT · WELCOME UNIT · <em>SPEAK</em> · 24 STUDENT TURNS · 3 SCENES ·</span><span>M01 FIRST LIGHT · WELCOME UNIT · <em>SPEAK</em> · 24 STUDENT TURNS · 3 SCENES ·</span><span>M01 FIRST LIGHT · WELCOME UNIT · <em>SPEAK</em> · 24 STUDENT TURNS · 3 SCENES ·</span></div></div>
+  <div class="mq" data-dir="-1" data-speed="26"><div class="mq-track"><span>ASK · ANSWER · <em>RECORD</em> · REPEAT · 142 CORE WORDS · 36 SCENES ·</span><span>ASK · ANSWER · <em>RECORD</em> · REPEAT · 142 CORE WORDS · 36 SCENES ·</span><span>ASK · ANSWER · <em>RECORD</em> · REPEAT · 142 CORE WORDS · 36 SCENES ·</span></div></div>
+  <div class="mq" data-dir="1" data-speed="42"><div class="mq-track"><span>L01 → L12 · 45 MINUTES EACH · <em>VOICE CHECK</em> · INSTANT FEEDBACK ·</span><span>L01 → L12 · 45 MINUTES EACH · <em>VOICE CHECK</em> · INSTANT FEEDBACK ·</span><span>L01 → L12 · 45 MINUTES EACH · <em>VOICE CHECK</em> · INSTANT FEEDBACK ·</span></div></div>
+  <div class="mq" data-dir="-1" data-speed="22"><div class="mq-track"><span>MISSION ENGLISH · <em>2D SCENE COURSE</em> · ORIGINAL STORIES · NO CDN ·</span><span>MISSION ENGLISH · <em>2D SCENE COURSE</em> · ORIGINAL STORIES · NO CDN ·</span><span>MISSION ENGLISH · <em>2D SCENE COURSE</em> · ORIGINAL STORIES · NO CDN ·</span></div></div>
+</section>
 
   <section class="how">
     <div class="step"><b>01 · 先自己说</b><p>看 NPC 的句子，先别点参考；用一句话回答，点“语音”说完自动停。</p></div>
@@ -185,8 +370,291 @@
       </a>
   </div>
 
+
+  <section class="rail-sec" id="flow">
+    <div class="rail-head"><div><h2>12 个现场，一条时间线</h2></div><p>横向滚过 12 节课。每一张都是独立场景，顺序可以跳，能力是叠加的。</p></div>
+    <div class="rail-viewport"><div class="rail-track" id="railTrack">
+      <a class="rail-card" href="lesson01.html"><div class="rn">L01</div><h3>First Light on a Strange Campus</h3><p>校门 · 宿舍 · 学习中心</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson02.html"><div class="rn">L02</div><h3>Two Clubs, One Thursday</h3><p>社团展 · 排练室 · 时间表</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson03.html"><div class="rn">L03</div><h3>The Body Keeps Score</h3><p>跑道 · 医务室 · 训练角</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson04.html"><div class="rn">L04</div><h3>Rehearsal Room Roulette</h3><p>琴房 · 后台 · 舞台</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson05.html"><div class="rn">L05</div><h3>Borrowed Tongues</h3><p>图书馆 · 博物馆 · 翻译台</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson06.html"><div class="rn">L06</div><h3>The Silence Between Gestures</h3><p>机场 · 候考区 · 手势课</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson07.html"><div class="rn">L07</div><h3>A Table for Two Minds</h3><p>餐厅 · 后厨 · 前台</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson08.html"><div class="rn">L08</div><h3>The Map That Lied</h3><p>游客中心 · 山路 · 观景台</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson09.html"><div class="rn">L09</div><h3>Small Hours, Big Choices</h3><p>便利店 · 夜班台 · 清晨</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson10.html"><div class="rn">L10</div><h3>The Last Ten Minutes</h3><p>急诊 · 走廊 · 分诊台</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson11.html"><div class="rn">L11</div><h3>A Loan of Light</h3><p>器材室 · 展厅 · 修复台</p><span class="rg">进入这一课 →</span></a>
+      <a class="rail-card" href="lesson12.html"><div class="rn">L12</div><h3>Ask the Exhibit</h3><p>水族馆 · 实验室 · 展台</p><span class="rg">进入这一课 →</span></a>
+    </div></div>
+  </section>
+
+  <section class="mask-sec" id="story">
+    <div class="mask-copy">
+      <div class="mk">DESIGN NOTE · 03</div>
+      <h2>不是把课文<br>读给你听。</h2>
+      <p>每一幕都从一句必须开口的话开始：问路、改时间、解释一次失误。背景、人物、字幕和语音都只为这一句服务。</p>
+    </div>
+    <div class="mask-visual"><div class="mask-inner" id="maskInner">
+      <blockquote>“You must be the new student. I’m Nadia, and I’m a senior here.”</blockquote>
+      <small>L01 · SCENE 2 · DORMITORY CORRIDOR</small>
+    </div></div>
+  </section>
+
+  <section class="narr" id="how">
+    <div class="narr-sticky"><div class="no" id="narrNo">01</div><h2>听 → 说 → 改</h2><p>不是看完就算。每一轮都要你开口，系统只在你真的说出来之后才往前走。</p></div>
+    <div class="narr-steps">
+      <article class="narr-step active" data-n="1"><div class="st">STEP 01 · LISTEN</div><h3>先听语气，不急着看字</h3><p>NPC 逐句开口，字幕跟着声音走。先判断这句话是在欢迎、拒绝，还是在给你一个截止时间。</p></article>
+      <article class="narr-step" data-n="2"><div class="st">STEP 02 · SPEAK</div><h3>用一句话接住</h3><p>点麦克风，说完自动停。识别文本会显示出来；说错了可以改文字重判，不用重录整段。</p></article>
+      <article class="narr-step" data-n="3"><div class="st">STEP 03 · REPAIR</div><h3>缺哪个词，就补哪个词</h3><p>结果卡只指关键词和数字，不给你一句“发音 78 分”。补上信息，再说一遍，直到这一轮真正闭合。</p></article>
+    </div>
+  </section>
+
+  <section class="para" id="para">
+    <div class="para-layer" id="paraBack"><div class="para-big">SPEAK · REPEAT · REPAIR</div></div>
+    <div class="para-dot a"></div><div class="para-dot b"></div><div class="para-dot c"></div>
+    <div class="para-mid"><h2>把“学过”变成<br><em>“说得出来”</em></h2><p>12 LESSONS · 36 SCENES · 288 TURNS</p></div>
+    <div class="para-layer" id="paraFront"><div class="para-big">MISSION ENGLISH · 2D</div></div>
+  </section>
+
   <p class="foot">语音识别使用浏览器 Web Speech API，建议 Chrome / Edge；首次需允许麦克风。<br>
   内容与词表来自 <a href="../英语重置版_全七册/README.md">英语重置版 · 全七册</a>，人物与故事均为原创。</p>
 </div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!window.gsap) return;
+  gsap.registerPlugin(window.ScrollTrigger || {});
+
+  /* ── 1. 3D particle field ── */
+  function initParticles(){
+    var canvas = document.getElementById('gl');
+    if (!canvas) return;
+    var gl = canvas.getContext('webgl', {alpha:true, antialias:false, depth:false});
+    if (!gl) return;
+    var N = 3400;
+    var pos = new Float32Array(N*3), size = new Float32Array(N), seed = new Float32Array(N);
+    for (var i=0;i<N;i++){
+      var u = Math.random()*2-1, phi = Math.random()*Math.PI*2;
+      var rad = Math.sqrt(1-u*u);
+      var r = 1.05 + Math.pow(Math.random(),0.52)*1.55;
+      pos[i*3]   = rad*Math.cos(phi)*r*1.28;
+      pos[i*3+1] = u*r*0.78;
+      pos[i*3+2] = rad*Math.sin(phi)*r;
+      size[i] = 0.6 + Math.pow(Math.random(),2)*2.2;
+      seed[i] = Math.random();
+    }
+    var vs = "attribute vec3 aPos;attribute float aSize;attribute float aSeed;" +
+      "uniform float uTime,uScroll,uDpr;uniform vec2 uMouse;varying float vD;varying float vS;" +
+      "void main(){vec3 p=aPos;float a=uTime*0.09+aSeed*6.283+uScroll*2.0;" +
+      "float c=cos(a),s=sin(a);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c);" +
+      "p.x+=uMouse.x*0.55*(0.35+aSeed);p.y-=uMouse.y*0.45*(0.35+aSeed);" +
+      "float z=p.z+4.0;float f=1.85;" +
+      "gl_Position=vec4(p.x*f/z,p.y*f/z,0.0,1.0);" +
+      "gl_PointSize=clamp(aSize*uDpr*(21.0/z),1.0,5.5*uDpr);" +
+      "vD=clamp((z-1.8)/3.8,0.0,1.0);vS=aSeed;}";
+    var fs = "precision mediump float;varying float vD;varying float vS;" +
+      "uniform vec3 uC1,uC2;void main(){vec2 d=gl_PointCoord-0.5;float r=length(d);" +
+      "if(r>0.5)discard;float a=smoothstep(0.5,0.0,r);" +
+      "vec3 col=mix(uC2,uC1,vS);gl_FragColor=vec4(col,a*0.46*(1.0-vD*0.62));}";
+    function sh(type, txt){
+      var o=gl.createShader(type); gl.shaderSource(o,txt); gl.compileShader(o);
+      if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null;}
+      return o;
+    }
+    var v=sh(gl.VERTEX_SHADER,vs), f=sh(gl.FRAGMENT_SHADER,fs);
+    if(!v||!f) return;
+    var prog=gl.createProgram(); gl.attachShader(prog,v); gl.attachShader(prog,f); gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(prog));return;}
+    gl.useProgram(prog);
+    function buf(data, name, n){
+      var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+      var loc=gl.getAttribLocation(prog,name); gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0);
+    }
+    buf(pos,'aPos',3); buf(size,'aSize',1); buf(seed,'aSeed',1);
+    var U={
+      time:gl.getUniformLocation(prog,'uTime'), scroll:gl.getUniformLocation(prog,'uScroll'),
+      dpr:gl.getUniformLocation(prog,'uDpr'), mouse:gl.getUniformLocation(prog,'uMouse'),
+      c1:gl.getUniformLocation(prog,'uC1'), c2:gl.getUniformLocation(prog,'uC2')
+    };
+    gl.uniform3f(U.c1,0.91,0.73,0.50);
+    gl.uniform3f(U.c2,0.56,0.70,0.62);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+    gl.clearColor(0,0,0,0);
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    function resize(){
+      var w=canvas.clientWidth,h=canvas.clientHeight;
+      canvas.width=Math.max(1,Math.floor(w*dpr)); canvas.height=Math.max(1,Math.floor(h*dpr));
+      gl.viewport(0,0,canvas.width,canvas.height); gl.uniform1f(U.dpr,dpr);
+    }
+    resize(); window.addEventListener('resize',resize,{passive:true});
+    var mx=0,my=0;
+    var hero=document.querySelector('.hero');
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect();
+      mx=(e.clientX-r.left)/r.width*2-1;
+      my=(e.clientY-r.top)/r.height*2-1;
+    },{passive:true});
+    var t0=performance.now(), vis=true;
+    document.addEventListener('visibilitychange',function(){vis=!document.hidden;});
+    function frame(now){
+      if(vis){
+        var t=(now-t0)/1000;
+        gl.uniform1f(U.time,t);
+        gl.uniform1f(U.scroll,window.scrollY/(window.innerHeight||1));
+        gl.uniform2f(U.mouse,mx,my);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.POINTS,0,N);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ── 2. pointer spotlight ── */
+  function initSpot(){
+    var hero=document.querySelector('.hero'), spot=document.getElementById('spot');
+    if(!hero||!spot) return;
+    var xTo=gsap.quickTo(spot,'x',{duration:.55,ease:'power3.out'});
+    var yTo=gsap.quickTo(spot,'y',{duration:.55,ease:'power3.out'});
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect();
+      xTo(e.clientX-r.left); yTo(e.clientY-r.top); spot.style.opacity='1';
+    },{passive:true});
+    hero.addEventListener('pointerleave',function(){spot.style.opacity='0';});
+  }
+
+  /* ── 3. signal wall: alternating directions ── */
+  function initSignal(){
+    document.querySelectorAll('.mq').forEach(function(mq){
+      var track=mq.querySelector('.mq-track'); if(!track) return;
+      track.innerHTML += track.innerHTML;
+      var dir=parseInt(mq.dataset.dir||'1',10);
+      var speed=parseFloat(mq.dataset.speed||'30');
+      var half=track.scrollWidth/2 || 600;
+      gsap.set(track,{xPercent:dir>0?0:-50});
+      var tween=gsap.to(track,{xPercent:dir>0?-50:0,duration:half/speed,repeat:-1,ease:'none'});
+      mq.addEventListener('mouseenter',function(){tween.pause();});
+      mq.addEventListener('mouseleave',function(){tween.play();});
+    });
+  }
+
+  /* ── 4. entrance + card reveal ── */
+  function initEntrance(){
+    gsap.from('.hero .kicker, .hero h1, .hero .lead, .hero .hero-meta', {
+      y:22, autoAlpha:0, duration:.85, stagger:.08, ease:'power3.out'
+    });
+    if(window.ScrollTrigger){
+      gsap.utils.toArray('.card').forEach(function(card,i){
+        gsap.from(card,{y:22,autoAlpha:0,duration:.6,ease:'power2.out',
+          scrollTrigger:{trigger:card,start:'top 92%',once:true},delay:(i%3)*0.04});
+      });
+      gsap.utils.toArray('.step').forEach(function(step,i){
+        gsap.from(step,{y:16,autoAlpha:0,duration:.55,ease:'power2.out',
+          scrollTrigger:{trigger:step,start:'top 94%',once:true},delay:i*0.04});
+      });
+    }
+  }
+
+  function boot(){
+    if(!reduced){ initParticles(); initSpot(); initSignal(); }
+    else { document.querySelectorAll('.mq-track').forEach(function(t){t.style.transform='none';}); }
+    if(!reduced) initEntrance();
+    document.documentElement.dataset.ready='1';
+  }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
+})();
+</script>
+
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!window.gsap) return;
+  var ST = window.ScrollTrigger;
+  if (ST) gsap.registerPlugin(ST);
+
+  /* progress bar + sticky dock */
+  var bar=document.getElementById('scrollbar'), dock=document.getElementById('dock');
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?window.scrollY/max:0;
+    if(bar) bar.style.width=(p*100).toFixed(2)+'%';
+    if(dock) dock.classList.toggle('is-stuck',window.scrollY>36);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* hover/click course menu */
+  var menu=document.getElementById('dockMenu'), btn=document.getElementById('dockMenuBtn');
+  if(menu && btn){
+    btn.addEventListener('click',function(e){e.stopPropagation();var on=menu.classList.toggle('open');btn.setAttribute('aria-expanded',on?'true':'false');});
+    document.addEventListener('click',function(e){if(!menu.contains(e.target)){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.blur();}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.blur();}});
+  }
+
+  if (reduced) return;
+
+  /* horizontal rail: pinned scrub on desktop, native scroll on mobile */
+  var track=document.getElementById('railTrack'), sec=document.getElementById('flow');
+  var mm=window.matchMedia('(min-width:861px)');
+  var railTween=null;
+  function buildRail(){
+    if(railTween){railTween.scrollTrigger&&railTween.scrollTrigger.kill();railTween.kill();railTween=null;}
+    if(!track||!sec||!ST) return;
+    if(mm.matches){
+      var dist=Math.max(0,track.scrollWidth-window.innerWidth+40);
+      gsap.set(track,{x:0});
+      railTween=gsap.to(track,{x:-dist,ease:'none',scrollTrigger:{trigger:sec,start:'top top+=70',end:'+='+dist,pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    } else {
+      gsap.set(track,{clearProps:'transform'});
+    }
+  }
+  buildRail();
+  if(mm.addEventListener) mm.addEventListener('change',buildRail);
+
+  /* mask reveal */
+  var mask=document.getElementById('maskInner');
+  if(mask&&ST){
+    gsap.fromTo(mask,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',
+      scrollTrigger:{trigger:mask,start:'top 78%',end:'top 35%',scrub:.8}});
+    gsap.from('.mask-inner blockquote,.mask-inner small',{y:18,autoAlpha:0,duration:.6,stagger:.08,ease:'power2.out',
+      scrollTrigger:{trigger:mask,start:'top 68%',once:true}});
+  }
+
+  /* scroll narrative */
+  var steps=gsap.utils.toArray('.narr-step'), no=document.getElementById('narrNo');
+  steps.forEach(function(el,i){
+    if(!ST) return;
+    ST.create({trigger:el,start:'top 62%',end:'bottom 48%',onEnter:function(){activate(i);},onEnterBack:function(){activate(i);}});
+  });
+  function activate(i){
+    steps.forEach(function(s,j){s.classList.toggle('active',j===i);});
+    if(no) no.textContent=('0'+(i+1)).slice(-2);
+  }
+
+  /* parallax band */
+  var back=document.getElementById('paraBack'), front=document.getElementById('paraFront'), para=document.getElementById('para');
+  if(back&&front&&para&&ST){
+    gsap.to(back,{yPercent:-16,ease:'none',scrollTrigger:{trigger:para,start:'top bottom',end:'bottom top',scrub:1}});
+    gsap.to(front,{yPercent:12,ease:'none',scrollTrigger:{trigger:para,start:'top bottom',end:'bottom top',scrub:1}});
+  }
+
+  /* hero parallax on the particle field (subtle) */
+  if(ST){
+    gsap.to('#gl',{yPercent:9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+    gsap.to('#spot',{yPercent:5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  }
+
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ST&&ST.refresh();});
+  setTimeout(function(){ST&&ST.refresh();},600);
+})();
+</script>
+
 </body>
 </html>
