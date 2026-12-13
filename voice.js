@@ -207,7 +207,7 @@
 
     rec.onerror = function (e) {
       if (done) return;
-      if (e.error === "no-speech" || e.error === "network") { restart(); return; }
+      if (e.error === "no-speech") { restart(); return; }
       if (e.error === "aborted") return;
       done = true;
       clearTimeout(silenceTimer);
@@ -232,6 +232,9 @@
 
   global.VoiceCheck = {
     supported: function () { return !!SR; },
+    recordingSupported: function () {
+      return !!(global.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && global.MediaRecorder);
+    },
     score: score,
     listen: listen,
     normalize: normalize

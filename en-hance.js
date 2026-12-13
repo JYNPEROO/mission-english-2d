@@ -165,19 +165,56 @@
     }
   }
 
-  function speakWord(word) {
-    if (!global.speechSynthesis || !word) return false;
+  var speakSeq = 0, wordAudio = null;
+  function audioUrl(word, alt) {
+    if (alt) return "https://api.dictionaryapi.dev/media/pronunciations/en/" + encodeURIComponent(word) + "-us.mp3";
+    return "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(word) + "&type=2";
+  }
+  function playWordAudio(word, alt) {
+    if (!global.Audio) return false;
     try {
-      global.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(word));
-      u.lang = "en-US"; u.rate = 0.82; u.pitch = 1;
-      var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
-      for (var i = 0; i < voices.length; i++) {
-        if (/^en[-_]/i.test(voices[i].lang) && /Google|Samantha|Zira|Aria|Jenny|Natural/i.test(voices[i].name)) { u.voice = voices[i]; break; }
-      }
-      global.speechSynthesis.speak(u);
+      if (wordAudio) { wordAudio.pause(); wordAudio = null; }
+      var a = new Audio(audioUrl(word, alt));
+      a.volume = 1;
+      a.onerror = function () { if (!alt) playWordAudio(word, true); };
+      wordAudio = a;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { if (!alt) playWordAudio(word, true); });
       return true;
     } catch (e) { return false; }
+  }
+  function speakWord(word) {
+    if (!word) return false;
+    var seq = ++speakSeq;
+    if (global.speechSynthesis) {
+      try {
+        global.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(String(word));
+        u.lang = "en-US"; u.rate = 0.8; u.pitch = 1; u.volume = 1;
+        var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
+        var en = [], i;
+        for (i = 0; i < voices.length; i++) if (/^en[-_]/i.test(voices[i].lang)) en.push(voices[i]);
+        for (i = 0; i < en.length; i++) {
+          if (/Google|Samantha|Zira|Aria|Jenny|Natural|Microsoft/i.test(en[i].name)) { u.voice = en[i]; break; }
+        }
+        if (!u.voice && en.length) u.voice = en[0];
+        var started = false, fellBack = false;
+        function fallback() {
+          if (fellBack || seq !== speakSeq) return;
+          fellBack = true;
+          try { global.speechSynthesis.cancel(); } catch (e) {}
+          playWordAudio(String(word));
+        }
+        u.onstart = function () { started = true; };
+        u.onerror = fallback;
+        var watchdog = setTimeout(function () { if (!started) fallback(); }, 450);
+        u.onend = function () { clearTimeout(watchdog); };
+        global.speechSynthesis.speak(u);
+        if (!en.length) fallback();
+        return true;
+      } catch (e) {}
+    }
+    return playWordAudio(String(word));
   }
 
   function renderBubble(word, entry, x, y, ipaOnly) {
@@ -200,7 +237,7 @@
     bubble.setAttribute("aria-hidden", "false");
     positionBubble(x, y);
     if (live) live.textContent = word + "，" + (pos !== "—" ? pos + "，" : "") + zh;
-    if (!ipaOnly && (!data || !data.zh)) fillOnline(word, entry, x, y);
+    if (!ipaOnly && dict && (!data || !data.zh)) fillOnline(word, entry, x, y);
   }
 
   function positionBubble(x, y) {
@@ -249,22 +286,28 @@
     });
   }
 
-  function open(word, range, x, y, ipaOnly) {
+  function open(word, range, x, y, ipaOnly, skipSpeak) {
     ensureBubble();
     var entry = lookup(word);
-    current = { word: word, node: range.startContainer, left: range.startOffset, right: range.endOffset, range: range };
+    current = { word: word, node: range.startContainer, left: range.startOffset, right: range.endOffset, range: range, x: x, y: y, ipaOnly: ipaOnly };
     setHighlight(range);
     renderBubble(word, entry, x, y, ipaOnly);
-    if (!ipaOnly) speakWord(word);
+    if (!ipaOnly && !skipSpeak) speakWord(word);
   }
 
   function showAt(x, y, ipaOnly) {
-    if (!dict) { loadDict().then(function () { showAt(x, y, ipaOnly); }); return; }
     var found = wordAt(x, y);
     if (!found) { close(); return; }
     if (current && sameRange(current, found)) { close(); return; }
     close();
-    open(found.word, found.range, x, y, ipaOnly);
+    if (!ipaOnly) speakWord(found.word);
+    open(found.word, found.range, x, y, ipaOnly, true);
+    if (!dict) {
+      loadDict().then(function () {
+        if (!current || current.word !== found.word) return;
+        renderBubble(found.word, lookup(found.word), current.x, current.y, current.ipaOnly);
+      });
+    }
   }
 
   function close() {
@@ -325,7 +368,6 @@
 
   function init() {
     ensureBubble();
-    loadDict();
     document.addEventListener("click", onClick, true);
     document.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("pointermove", onPointerMove, { passive: true });

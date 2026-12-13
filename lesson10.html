@@ -67,6 +67,10 @@ body.started .start{display:none}
 .loc p{font-size:11.5px;line-height:1.55;margin:0;color:rgba(255,255,255,.72)}
 .actor{position:absolute;left:clamp(2%,5vw,8%);bottom:10vh;height:min(60vh,680px);width:auto;z-index:6;pointer-events:none;filter:drop-shadow(0 30px 38px rgba(0,0,0,.45));transition:opacity .25s,transform .35s}
 .actor img{display:block;height:100%;width:auto;max-width:none;animation:actorIn .45s ease both}
+.actor-fallback{display:none;width:min(34vh,300px);height:min(46vh,420px);border-radius:22px 22px 0 0;background:linear-gradient(160deg,rgba(246,240,228,.96),rgba(215,196,164,.92));border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.35);place-items:center;align-content:center;gap:6px;color:#4A3D2C;text-align:center}
+.actor-fallback b{font:700 64px/1 Georgia,"Times New Roman",serif;color:#A94E38}
+.actor-fallback span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#6B5B45}
+.actor.no-img img{display:none}.actor.no-img .actor-fallback{display:grid}
 .actor.out{opacity:0;transform:translateY(10px)}
 @keyframes actorIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -152,6 +156,26 @@ body.drawer-open .drawer{transform:none}
 .end-actions{display:flex;gap:8px;flex-wrap:wrap}
 .end-actions button,.end-actions a{border:1px solid #D3C3A9;background:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;color:var(--ink)}
 .end-actions .primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.end-next{font-size:12px;line-height:1.65;color:#6B5B45;background:#EFE5D4;border:1px solid #E0D2B9;border-radius:10px;padding:9px 11px;margin:0 0 12px}
+.end-next b{color:var(--brick2)}
+.picker{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(5,10,8,.82);padding:16px}
+.picker.show{display:grid}
+.picker-card{width:min(920px,96vw);max-height:90vh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 18px}
+.picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.picker-head small{display:block;font-size:10px;letter-spacing:.16em;color:var(--brick);font-weight:900;text-transform:uppercase}
+.picker-head h3{font-family:var(--serif);font-size:28px;margin:3px 0 0}
+.picker-close{border:0;background:#E7DCC8;width:36px;height:36px;border-radius:50%;font-size:19px;cursor:pointer;color:var(--ink);flex:0 0 auto}
+.picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.picker-item{position:relative;display:block;border:1px solid #DCCCB2;background:#FFFDF7;border-radius:12px;padding:11px 12px 10px;text-decoration:none;color:var(--ink);min-height:96px}
+.picker-item:hover{border-color:var(--brick);transform:translateY(-1px)}
+.picker-item img{width:100%;height:58px;object-fit:cover;border-radius:7px;margin-bottom:7px;display:block;background:#E9DFCC}
+.picker-item b{display:block;font-size:11px;color:var(--brick);letter-spacing:.06em}
+.picker-item strong{display:block;font-family:var(--serif);font-size:15px;line-height:1.25;margin:1px 0 3px}
+.picker-item span{display:block;font-size:10.5px;line-height:1.4;color:#6B5B45}
+.picker-item .pk-state{position:absolute;right:9px;top:9px;font-size:9.5px;font-weight:900;background:#1F4A3A;color:#fff;border-radius:999px;padding:3px 7px}
+.picker-item.done .pk-state{background:#7FA38F}
+.picker-note{font-size:11.5px;line-height:1.6;color:#6B5B45;margin:12px 0 0}
+@media(max-width:700px){.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:18px 16px 14px}.picker-head h3{font-size:23px}}
 .toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,14px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.18);padding:9px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -214,7 +238,7 @@ body.drawer-open .drawer{transform:none}
 .practice-row button:hover{background:rgba(255,255,255,.2)}
 @media(max-width:600px){.practice-row input{font-size:11px;padding:6px 8px}.practice-row button{padding:6px 9px;font-size:11px}}
 </style>
-<link rel="stylesheet" href="en-hance.css?v=7">
+<link rel="stylesheet" href="en-hance.css?v=8">
 </head>
 <body>
 <div class="start" id="start">
@@ -255,7 +279,8 @@ body.drawer-open .drawer{transform:none}
     </section>
 
     <div class="actor" id="actor" style="--mx:50.0%;--my:56.0%;--mw:4.2%;--mh:1.76%">
-      <img id="actorImg" src="assets/chars/desmond.webp" alt="Desmond Achebe" onerror="this.style.visibility='hidden'">
+      <img id="actorImg" src="assets/chars/desmond.webp" alt="Desmond Achebe" onerror="this.closest('.actor').classList.add('no-img')">
+      <div class="actor-fallback" id="actorFallback" aria-hidden="true"><b id="actorInitial">W</b><span id="actorName">Wren</span></div>
     </div>
 
     <section class="dock" aria-label="当前台词与回答">
@@ -301,7 +326,16 @@ body.drawer-open .drawer{transform:none}
     <h2>三幕走完了。</h2>
     <p>你刚刚在三个真实场景里说了 24 轮英语。现在用 60 秒复述：你从哪里来、卡在哪、怎么解决、最后定下了什么。</p>
     <div class="end-stats"><div><b id="statNpc">0</b><span>NPC 句听完</span></div><div><b id="statPass">0</b><span>语音通过</span></div><div><b id="statTime">0:00</b><span>用时</span></div></div>
-    <div class="end-actions"><button class="primary" id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+    <div class="end-next" id="endNext">下一课会在这里出现；你也可以自己挑一节。</div>
+    <div class="end-actions"><button class="primary" id="nextLessonBtn" type="button">下一课 →</button><button id="pickLessonBtn" type="button">自选课程</button><button id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+  </div>
+</div>
+
+<div class="picker" id="lessonPicker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-hidden="true">
+  <div class="picker-card">
+    <div class="picker-head"><div><small>COURSE PICKER · 12 LESSONS</small><h3 id="pickerTitle">挑一节课</h3></div><button class="picker-close" id="pickerClose" type="button" aria-label="关闭课程选择">×</button></div>
+    <div class="picker-grid" id="pickerGrid"></div>
+    <p class="picker-note">点任意一节课直接进入；已完成课程会标“已完成”，当前课会标“正在上”。课程进度保存在本机浏览器。</p>
   </div>
 </div>
 
@@ -314,9 +348,9 @@ body.drawer-open .drawer{transform:none}
   <ol class="mp-list" id="mpList"></ol>
   <div class="mp-foot"><button type="button" id="mpPlay">▶ 播放</button><span>点曲目直接播放</span></div>
 </div>
-<script src="voice.js"></script>
-<script src="en-hance.js?v=7"></script>
-<script src="feedback.js?v=7"></script>
+<script src="voice.js?v=8"></script>
+<script src="en-hance.js?v=8"></script>
+<script src="feedback.js?v=8"></script>
 <script>
 const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", "theme": "第一次急救课之后：先在公园处理一个扭伤的陌生人，再去药房补齐班级急救包", "setting": "a community hall, then a park path, then a pharmacy on Mill Lane", "cast": {"Desmond Achebe": {"role": "Desmond Achebe", "cn": "社区礼堂", "img": "assets/chars/desmond.webp", "bg": "assets/bg/M10S1.webp", "mx": 50.0, "my": 56.0, "mw": 4.2, "mh": 1.76}, "Passerby": {"role": "Passerby", "cn": "公园", "img": "assets/chars/passerby.webp?v=fix20261213", "bg": "assets/bg/M10S2.webp", "mx": 50.0, "my": 54.03, "mw": 5.4, "mh": 2.27}, "Pharmacist": {"role": "Pharmacist", "cn": "药房", "img": "assets/chars/pharmacist.webp?v=fix20261213", "bg": "assets/bg/M10S3.webp", "mx": 50.0, "my": 53.51, "mw": 5.94, "mh": 2.5}}, "scenes": [{"no": 1, "name": "A Word Is Missing", "short": "社区礼堂", "place": "community hall", "goal": "finish the first-aid class and leave with a full kit list", "obstacle": "the leaflet uses phrases nobody explains, and the coach will not repeat himself", "npc": "Desmond Achebe", "bg": "assets/bg/M10S1.webp", "lines": [{"who": "npc", "text": "Phones away. In the first minute, technique matters more than speed.", "audio": "assets/audio/l10/s1_01.mp3", "words": [{"text": "Phones", "start": 0.103, "end": 0.47}, {"text": "away", "start": 0.47, "end": 0.728}, {"text": "In", "start": 1.807, "end": 1.957}, {"text": "the", "start": 1.997, "end": 2.079}, {"text": "first", "start": 2.092, "end": 2.391}, {"text": "minute", "start": 2.418, "end": 2.731}, {"text": "technique", "start": 3.084, "end": 3.41}, {"text": "matters", "start": 3.478, "end": 3.872}, {"text": "more", "start": 3.913, "end": 4.049}, {"text": "than", "start": 4.13, "end": 4.28}, {"text": "speed", "start": 4.321, "end": 4.633}]}, {"who": "you", "text": "What exactly should my hands do in that minute?", "variants": []}, {"who": "npc", "text": "Check, call, and start. This leaflet shows the three steps in order.", "audio": "assets/audio/l10/s1_02.mp3", "words": [{"text": "Check", "start": 0.104, "end": 0.417}, {"text": "call", "start": 0.77, "end": 1.083}, {"text": "and", "start": 1.327, "end": 1.463}, {"text": "start", "start": 1.49, "end": 1.884}, {"text": "This", "start": 2.948, "end": 3.261}, {"text": "leaflet", "start": 3.288, "end": 3.696}, {"text": "shows", "start": 3.736, "end": 3.981}, {"text": "the", "start": 4.022, "end": 4.13}, {"text": "three", "start": 4.212, "end": 4.361}, {"text": "steps", "start": 4.416, "end": 4.783}, {"text": "in", "start": 4.796, "end": 4.905}, {"text": "order", "start": 4.946, "end": 5.299}]}, {"who": "you", "text": "Line four says help someone to their feet, but how exactly?", "variants": []}, {"who": "npc", "text": "Support the back and one arm, then let them stand slowly.", "audio": "assets/audio/l10/s1_03.mp3", "words": [{"text": "Support", "start": 0.104, "end": 0.539}, {"text": "the", "start": 0.553, "end": 0.621}, {"text": "back", "start": 0.716, "end": 0.92}, {"text": "and", "start": 0.96, "end": 1.042}, {"text": "one", "start": 1.137, "end": 1.3}, {"text": "arm", "start": 1.341, "end": 1.613}, {"text": "then", "start": 1.952, "end": 2.102}, {"text": "let", "start": 2.102, "end": 2.292}, {"text": "them", "start": 2.373, "end": 2.536}, {"text": "stand", "start": 2.564, "end": 2.822}, {"text": "slowly", "start": 2.89, "end": 3.256}]}, {"who": "you", "text": "Does the leaflet cover bleeding and a minor burn?", "variants": []}, {"who": "npc", "text": "Bleeding, burns, choking, and a small sprain. No electric shock today.", "audio": "assets/audio/l10/s1_04.mp3", "words": [{"text": "Bleeding", "start": 0.104, "end": 0.675}, {"text": "burns", "start": 0.96, "end": 1.354}, {"text": "choking", "start": 1.585, "end": 2.102}, {"text": "and", "start": 2.346, "end": 2.482}, {"text": "a", "start": 2.482, "end": 2.55}, {"text": "small", "start": 2.591, "end": 2.862}, {"text": "sprain", "start": 2.89, "end": 3.311}, {"text": "No", "start": 4.293, "end": 4.538}, {"text": "electric", "start": 4.552, "end": 5.027}, {"text": "shock", "start": 5.041, "end": 5.258}, {"text": "today", "start": 5.353, "end": 5.639}]}, {"who": "you", "text": "A diner choked on steak at the cafe next door?", "variants": []}, {"who": "npc", "text": "Yes. Start with one slap between the shoulder blades, then check the mouth.", "audio": "assets/audio/l10/s1_05.mp3", "words": [{"text": "Yes", "start": 0.104, "end": 0.648}, {"text": "Start", "start": 1.63, "end": 2.024}, {"text": "with", "start": 2.079, "end": 2.242}, {"text": "one", "start": 2.296, "end": 2.473}, {"text": "slap", "start": 2.514, "end": 2.772}, {"text": "between", "start": 2.867, "end": 3.139}, {"text": "the", "start": 3.193, "end": 3.288}, {"text": "shoulder", "start": 3.302, "end": 3.668}, {"text": "blades", "start": 3.736, "end": 4.144}, {"text": "then", "start": 4.429, "end": 4.592}, {"text": "check", "start": 4.647, "end": 4.837}, {"text": "the", "start": 4.932, "end": 5.0}, {"text": "mouth", "start": 5.027, "end": 5.435}]}, {"who": "you", "text": "One slap, then check, and I keep talking to him.", "variants": []}, {"who": "npc", "text": "Now the recovery position. Turn the patient on his side first, then tilt his head back.", "audio": "assets/audio/l10/s1_06.mp3", "words": [{"text": "Now", "start": 0.104, "end": 0.39}, {"text": "the", "start": 0.458, "end": 0.526}, {"text": "recovery", "start": 0.553, "end": 0.987}, {"text": "position", "start": 1.069, "end": 1.585}, {"text": "Turn", "start": 2.609, "end": 2.826}, {"text": "the", "start": 2.88, "end": 2.948}, {"text": "patient", "start": 3.03, "end": 3.41}, {"text": "on", "start": 3.41, "end": 3.546}, {"text": "his", "start": 3.56, "end": 3.655}, {"text": "side", "start": 3.655, "end": 3.927}, {"text": "first", "start": 3.967, "end": 4.334}, {"text": "then", "start": 4.701, "end": 4.878}, {"text": "tilt", "start": 4.932, "end": 5.163}, {"text": "his", "start": 5.217, "end": 5.367}, {"text": "head", "start": 5.394, "end": 5.557}, {"text": "back", "start": 5.639, "end": 5.87}]}, {"who": "you", "text": "On his side, then tilt the head back, and keep the throat open.", "variants": []}, {"who": "npc", "text": "Kit seven is on the shelf. Take a leaflet and one pair of gloves.", "audio": "assets/audio/l10/s1_07.mp3", "words": [{"text": "Kit", "start": 0.104, "end": 0.308}, {"text": "seven", "start": 0.349, "end": 0.743}, {"text": "is", "start": 0.757, "end": 0.879}, {"text": "on", "start": 0.879, "end": 0.987}, {"text": "the", "start": 1.028, "end": 1.096}, {"text": "shelf", "start": 1.123, "end": 1.667}, {"text": "Take", "start": 2.649, "end": 2.88}, {"text": "a", "start": 2.894, "end": 2.935}, {"text": "leaflet", "start": 2.962, "end": 3.424}, {"text": "and", "start": 3.478, "end": 3.587}, {"text": "one", "start": 3.696, "end": 3.832}, {"text": "pair", "start": 3.913, "end": 4.09}, {"text": "of", "start": 4.09, "end": 4.239}, {"text": "gloves", "start": 4.307, "end": 4.81}]}, {"who": "you", "text": "Can I keep the gloves in my bag for the park?", "variants": []}, {"who": "npc", "text": "Yes, but check them monthly. Cold makes the fabric loose and weak.", "audio": "assets/audio/l10/s1_08.mp3", "words": [{"text": "Yes", "start": 0.104, "end": 0.58}, {"text": "but", "start": 0.797, "end": 0.933}, {"text": "check", "start": 0.988, "end": 1.178}, {"text": "them", "start": 1.259, "end": 1.395}, {"text": "monthly", "start": 1.395, "end": 1.843}, {"text": "Cold", "start": 2.894, "end": 3.179}, {"text": "makes", "start": 3.207, "end": 3.492}, {"text": "the", "start": 3.533, "end": 3.628}, {"text": "fabric", "start": 3.641, "end": 4.062}, {"text": "loose", "start": 4.103, "end": 4.348}, {"text": "and", "start": 4.375, "end": 4.457}, {"text": "weak", "start": 4.565, "end": 4.864}]}, {"who": "you", "text": "I will check them every month, and read the leaflet tonight.", "variants": []}]}, {"no": 2, "name": "Wet Path, East Gate", "short": "公园", "place": "park path near the east gate", "goal": "keep a fallen cyclist still and get an ambulance to the right gate", "obstacle": "the cyclist wants to stand up, and nobody knows the gate number", "npc": "Passerby", "bg": "assets/bg/M10S2.webp", "lines": [{"who": "npc", "text": "Over here. His ankle is swollen, and he cannot stand on it.", "audio": "assets/audio/l10/s2_01.mp3", "words": [{"text": "Over", "start": 0.1, "end": 0.362}, {"text": "here", "start": 0.375, "end": 0.887}, {"text": "His", "start": 1.75, "end": 2.0}, {"text": "ankle", "start": 2.013, "end": 2.4}, {"text": "is", "start": 2.413, "end": 2.525}, {"text": "swollen", "start": 2.538, "end": 3.038}, {"text": "and", "start": 3.2, "end": 3.288}, {"text": "he", "start": 3.3, "end": 3.425}, {"text": "cannot", "start": 3.438, "end": 3.812}, {"text": "stand", "start": 3.825, "end": 4.213}, {"text": "on", "start": 4.225, "end": 4.362}, {"text": "it", "start": 4.375, "end": 4.6}]}, {"who": "you", "text": "Did he slip on the wet path near the gate?", "variants": []}, {"who": "npc", "text": "Yes, and the path is still wet. Grab kit seven and put on gloves.", "audio": "assets/audio/l10/s2_02.mp3", "words": [{"text": "Yes", "start": 0.1, "end": 0.55}, {"text": "and", "start": 0.738, "end": 0.838}, {"text": "the", "start": 0.85, "end": 0.938}, {"text": "path", "start": 0.95, "end": 1.275}, {"text": "is", "start": 1.288, "end": 1.413}, {"text": "still", "start": 1.425, "end": 1.738}, {"text": "wet", "start": 1.75, "end": 2.138}, {"text": "Grab", "start": 3.0, "end": 3.375}, {"text": "kit", "start": 3.388, "end": 3.612}, {"text": "seven", "start": 3.625, "end": 3.95}, {"text": "and", "start": 3.962, "end": 4.088}, {"text": "put", "start": 4.1, "end": 4.35}, {"text": "on", "start": 4.362, "end": 4.487}, {"text": "gloves", "start": 4.5, "end": 5.037}]}, {"who": "you", "text": "Gloves on, kit open. Is he bleeding anywhere?", "variants": []}, {"who": "npc", "text": "Underneath his knee, a small cut. Press the pad tightly for a minute.", "audio": "assets/audio/l10/s2_03.mp3", "words": [{"text": "Underneath", "start": 0.1, "end": 0.625}, {"text": "his", "start": 0.637, "end": 0.812}, {"text": "knee", "start": 0.825, "end": 1.163}, {"text": "a", "start": 1.4, "end": 1.425}, {"text": "small", "start": 1.438, "end": 1.788}, {"text": "cut", "start": 1.8, "end": 2.2}, {"text": "Press", "start": 3.062, "end": 3.375}, {"text": "the", "start": 3.388, "end": 3.487}, {"text": "pad", "start": 3.5, "end": 3.8}, {"text": "tightly", "start": 3.812, "end": 4.175}, {"text": "for", "start": 4.188, "end": 4.312}, {"text": "a", "start": 4.325, "end": 4.388}, {"text": "minute", "start": 4.4, "end": 4.812}]}, {"who": "you", "text": "Pressing now. Should I wrap it after the bleeding stops?", "variants": []}, {"who": "npc", "text": "No, do not lift the leg. Moving a sprain makes the swelling worse.", "audio": "assets/audio/l10/s2_04.mp3", "words": [{"text": "No", "start": 0.1, "end": 0.525}, {"text": "do", "start": 0.65, "end": 0.762}, {"text": "not", "start": 0.775, "end": 0.963}, {"text": "lift", "start": 0.975, "end": 1.2}, {"text": "the", "start": 1.212, "end": 1.275}, {"text": "leg", "start": 1.288, "end": 1.663}, {"text": "Moving", "start": 2.525, "end": 2.95}, {"text": "a", "start": 2.962, "end": 3.013}, {"text": "sprain", "start": 3.025, "end": 3.413}, {"text": "makes", "start": 3.425, "end": 3.663}, {"text": "the", "start": 3.675, "end": 3.763}, {"text": "swelling", "start": 3.775, "end": 4.175}, {"text": "worse", "start": 4.188, "end": 4.688}]}, {"who": "you", "text": "Then I will wrap it and check his vital sign.", "variants": []}, {"who": "npc", "text": "Good. Keep the victim warm, and do not let him stand up.", "audio": "assets/audio/l10/s2_05.mp3", "words": [{"text": "Good", "start": 0.1, "end": 0.537}, {"text": "Keep", "start": 1.4, "end": 1.65}, {"text": "the", "start": 1.663, "end": 1.738}, {"text": "victim", "start": 1.75, "end": 2.175}, {"text": "warm", "start": 2.188, "end": 2.538}, {"text": "and", "start": 2.725, "end": 2.812}, {"text": "do", "start": 2.825, "end": 2.975}, {"text": "not", "start": 2.987, "end": 3.2}, {"text": "let", "start": 3.212, "end": 3.388}, {"text": "him", "start": 3.4, "end": 3.525}, {"text": "stand", "start": 3.538, "end": 3.938}, {"text": "up", "start": 3.95, "end": 4.213}]}, {"who": "you", "text": "Should I ease the pain with ice from the shop?", "variants": []}, {"who": "npc", "text": "No ice yet. If he starts to collapse, lower him slowly.", "audio": "assets/audio/l10/s2_06.mp3", "words": [{"text": "No", "start": 0.1, "end": 0.412}, {"text": "ice", "start": 0.425, "end": 0.713}, {"text": "yet", "start": 0.725, "end": 1.125}, {"text": "If", "start": 1.988, "end": 2.175}, {"text": "he", "start": 2.188, "end": 2.3}, {"text": "starts", "start": 2.312, "end": 2.688}, {"text": "to", "start": 2.7, "end": 2.788}, {"text": "collapse", "start": 2.8, "end": 3.375}, {"text": "lower", "start": 3.538, "end": 3.788}, {"text": "him", "start": 3.8, "end": 3.975}, {"text": "slowly", "start": 3.987, "end": 4.5}]}, {"who": "you", "text": "Then I will keep him still and watch his face.", "variants": []}, {"who": "npc", "text": "The paramedic is ten minutes away. Give the operator our gate number.", "audio": "assets/audio/l10/s2_07.mp3", "words": [{"text": "The", "start": 0.1, "end": 0.263}, {"text": "paramedic", "start": 0.275, "end": 0.85}, {"text": "is", "start": 0.863, "end": 1.012}, {"text": "ten", "start": 1.025, "end": 1.312}, {"text": "minutes", "start": 1.325, "end": 1.613}, {"text": "away", "start": 1.625, "end": 2.125}, {"text": "Give", "start": 2.987, "end": 3.2}, {"text": "the", "start": 3.212, "end": 3.312}, {"text": "operator", "start": 3.325, "end": 3.812}, {"text": "our", "start": 3.825, "end": 3.987}, {"text": "gate", "start": 4.0, "end": 4.275}, {"text": "number", "start": 4.287, "end": 4.7}]}, {"who": "you", "text": "East gate, near the foggy bridge. Is that clear enough?", "variants": []}, {"who": "npc", "text": "Good. Now check his breathing again and count out loud for me.", "audio": "assets/audio/l10/s2_08.mp3", "words": [{"text": "Good", "start": 0.1, "end": 0.537}, {"text": "Now", "start": 1.4, "end": 1.725}, {"text": "check", "start": 1.738, "end": 2.0}, {"text": "his", "start": 2.013, "end": 2.163}, {"text": "breathing", "start": 2.175, "end": 2.538}, {"text": "again", "start": 2.55, "end": 2.825}, {"text": "and", "start": 2.837, "end": 2.962}, {"text": "count", "start": 2.975, "end": 3.288}, {"text": "out", "start": 3.3, "end": 3.45}, {"text": "loud", "start": 3.462, "end": 3.712}, {"text": "for", "start": 3.725, "end": 3.825}, {"text": "me", "start": 3.837, "end": 4.075}]}, {"who": "you", "text": "One, two, three... his chest is rising.", "variants": []}]}, {"no": 3, "name": "Closing in Twenty Minutes", "short": "药房", "place": "pharmacy on Mill Lane", "goal": "buy dressings for kit seven and learn the right way to treat a small burn", "obstacle": "the pharmacist will not sell scissors without a signed note", "npc": "Pharmacist", "bg": "assets/bg/M10S3.webp", "lines": [{"who": "npc", "text": "We close in twenty minutes. What do you need?", "audio": "assets/audio/l10/s3_01.mp3", "words": [{"text": "We close", "start": 0.142, "end": 0.787}, {"text": "in", "start": 0.8, "end": 0.971}, {"text": "twenty", "start": 0.984, "end": 1.405}, {"text": "minutes", "start": 1.418, "end": 2.037}, {"text": "What", "start": 2.434, "end": 2.671}, {"text": "do", "start": 2.684, "end": 2.789}, {"text": "you", "start": 2.803, "end": 2.961}, {"text": "need", "start": 2.974, "end": 3.487}]}, {"who": "you", "text": "Burn dressings and tape, please. The class kit is empty.", "variants": []}, {"who": "npc", "text": "Aisle three, next to the blister plasters. Are you treating a burn?", "audio": "assets/audio/l10/s3_02.mp3", "words": [{"text": "Aisle", "start": 0.142, "end": 0.353}, {"text": "three", "start": 0.366, "end": 0.826}, {"text": "next", "start": 1.116, "end": 1.445}, {"text": "to", "start": 1.458, "end": 1.537}, {"text": "the", "start": 1.55, "end": 1.668}, {"text": "blister", "start": 1.682, "end": 2.076}, {"text": "plasters", "start": 2.089, "end": 2.892}, {"text": "Are", "start": 3.316, "end": 3.382}, {"text": "you", "start": 3.395, "end": 3.618}, {"text": "treating", "start": 3.632, "end": 4.118}, {"text": "a", "start": 4.132, "end": 4.211}, {"text": "burn", "start": 4.224, "end": 4.697}]}, {"who": "you", "text": "Not yet, but my kit needs two more dressings.", "variants": []}, {"who": "npc", "text": "Then take this size. Do you need a needle for the kit too?", "audio": "assets/audio/l10/s3_03.mp3", "words": [{"text": "Then", "start": 0.142, "end": 0.418}, {"text": "take", "start": 0.432, "end": 0.734}, {"text": "this", "start": 0.747, "end": 0.945}, {"text": "size", "start": 0.958, "end": 1.563}, {"text": "Do", "start": 1.946, "end": 2.104}, {"text": "you", "start": 2.117, "end": 2.262}, {"text": "need", "start": 2.275, "end": 2.486}, {"text": "a", "start": 2.499, "end": 2.564}, {"text": "needle", "start": 2.578, "end": 3.038}, {"text": "for", "start": 3.051, "end": 3.183}, {"text": "the", "start": 3.196, "end": 3.301}, {"text": "kit", "start": 3.314, "end": 3.604}, {"text": "too", "start": 3.617, "end": 4.051}]}, {"who": "you", "text": "No needle, but the manual says we need small scissors.", "variants": []}, {"who": "npc", "text": "I cannot sell scissors without a note from your coach.", "audio": "assets/audio/l10/s3_04.mp3", "words": [{"text": "I", "start": 0.142, "end": 0.261}, {"text": "cannot", "start": 0.274, "end": 0.695}, {"text": "sell", "start": 0.708, "end": 0.984}, {"text": "scissors", "start": 0.997, "end": 1.524}, {"text": "without", "start": 1.537, "end": 1.918}, {"text": "a", "start": 1.932, "end": 1.984}, {"text": "note", "start": 1.997, "end": 2.34}, {"text": "from", "start": 2.353, "end": 2.55}, {"text": "your", "start": 2.563, "end": 2.708}, {"text": "coach", "start": 2.721, "end": 3.353}]}, {"who": "you", "text": "Why not, and what should the note say?", "variants": []}, {"who": "npc", "text": "Because of the rules. A signed note with his name and the class date.", "audio": "assets/audio/l10/s3_05.mp3", "words": [{"text": "Because", "start": 0.142, "end": 0.511}, {"text": "of", "start": 0.524, "end": 0.655}, {"text": "the", "start": 0.668, "end": 0.787}, {"text": "rules", "start": 0.8, "end": 1.471}, {"text": "A", "start": 1.895, "end": 1.974}, {"text": "signed", "start": 1.987, "end": 2.434}, {"text": "note", "start": 2.447, "end": 2.776}, {"text": "with", "start": 2.789, "end": 2.934}, {"text": "his", "start": 2.947, "end": 3.132}, {"text": "name", "start": 3.145, "end": 3.553}, {"text": "and", "start": 3.566, "end": 3.711}, {"text": "the", "start": 3.724, "end": 3.816}, {"text": "class", "start": 3.829, "end": 4.211}, {"text": "date", "start": 4.224, "end": 4.684}]}, {"who": "you", "text": "Then I will bring the note tomorrow and buy them then.", "variants": []}, {"who": "npc", "text": "Fine. For a small burn, cool it under water, not on ice, and never butter.", "audio": "assets/audio/l10/s3_06.mp3", "words": [{"text": "Fine", "start": 0.116, "end": 0.695}, {"text": "For", "start": 1.105, "end": 1.303}, {"text": "a", "start": 1.316, "end": 1.395}, {"text": "small", "start": 1.408, "end": 1.789}, {"text": "burn", "start": 1.803, "end": 2.224}, {"text": "cool", "start": 2.513, "end": 2.75}, {"text": "it", "start": 2.763, "end": 2.895}, {"text": "under", "start": 2.908, "end": 3.118}, {"text": "water", "start": 3.132, "end": 3.632}, {"text": "not", "start": 3.882, "end": 4.105}, {"text": "on", "start": 4.118, "end": 4.25}, {"text": "ice", "start": 4.263, "end": 4.684}, {"text": "and", "start": 4.895, "end": 5.013}, {"text": "never", "start": 5.026, "end": 5.303}, {"text": "butter", "start": 5.316, "end": 5.776}]}, {"who": "you", "text": "How long should I hold it under the tap?", "variants": []}, {"who": "npc", "text": "Ten minutes, then cover it loosely. That is the practical part.", "audio": "assets/audio/l10/s3_07.mp3", "words": [{"text": "Ten", "start": 0.116, "end": 0.353}, {"text": "minutes", "start": 0.366, "end": 0.905}, {"text": "then", "start": 1.182, "end": 1.392}, {"text": "cover", "start": 1.405, "end": 1.708}, {"text": "it", "start": 1.721, "end": 1.866}, {"text": "loosely", "start": 1.879, "end": 2.471}, {"text": "That", "start": 2.895, "end": 3.145}, {"text": "is", "start": 3.158, "end": 3.289}, {"text": "the", "start": 3.303, "end": 3.434}, {"text": "practical", "start": 3.447, "end": 4.04}, {"text": "part", "start": 4.053, "end": 4.618}]}, {"who": "you", "text": "Ten minutes, then a loose cover. I will write that down.", "variants": []}, {"who": "npc", "text": "And show the others where the tap is, so they can help.", "audio": "assets/audio/l10/s3_08.mp3", "words": [{"text": "And", "start": 0.142, "end": 0.274}, {"text": "show", "start": 0.287, "end": 0.563}, {"text": "the", "start": 0.576, "end": 0.721}, {"text": "others", "start": 0.734, "end": 1.129}, {"text": "where", "start": 1.142, "end": 1.313}, {"text": "the", "start": 1.326, "end": 1.458}, {"text": "tap", "start": 1.471, "end": 1.787}, {"text": "is", "start": 1.8, "end": 2.103}, {"text": "so", "start": 2.392, "end": 2.537}, {"text": "they", "start": 2.55, "end": 2.668}, {"text": "can", "start": 2.682, "end": 2.853}, {"text": "help", "start": 2.866, "end": 3.366}]}, {"who": "you", "text": "I'll take them to the kitchen tap now.", "variants": []}]}], "words": [{"word": "bleeding", "pos": "n.", "zh": "流血；失血", "core": true}, {"word": "fabric", "pos": "n.", "zh": "织物；布料；（社会、机构等的）结构", "core": true}, {"word": "leaflet", "pos": "n.", "zh": "散页印刷品；传单；小册子", "core": true}, {"word": "minor", "pos": "adj.", "zh": "较小的；次要的；轻微的", "core": true}, {"word": "operator", "pos": "n.", "zh": "电话接线员；操作员", "core": true}, {"word": "paramedic", "pos": "n.", "zh": "急救医生；护理人员", "core": true}, {"word": "sprain", "pos": "vt./n.", "zh": "扭伤（关节）；扭伤", "core": true}, {"word": "swollen", "pos": "adj.", "zh": "（身体部位）肿起的；肿胀的", "core": true}, {"word": "tightly", "pos": "adv.", "zh": "紧紧地；牢固地；紧密地", "core": true}, {"word": "vital sign", "pos": "", "zh": "生命体征", "core": true}, {"word": "wrap", "pos": "vt.", "zh": "包、裹；（用手臂等）围住", "core": true}, {"word": "acid", "pos": "n./adj.", "zh": "酸；酸的；酸性的", "core": false}, {"word": "ambulance", "pos": "n.", "zh": "救护车", "core": false}, {"word": "ankle", "pos": "n.", "zh": "踝；踝关节", "core": false}], "bgm": [{"src": "assets/audio/bgm/01_focus_piano.mp3", "title": "专注 · 钢琴"}, {"src": "assets/audio/bgm/02_focus_guitar.mp3", "title": "专注 · 吉他"}, {"src": "assets/audio/bgm/03_focus_strings.mp3", "title": "专注 · 弦乐"}, {"src": "assets/audio/bgm/04_melancholy_piano.mp3", "title": "淡悲 · 钢琴"}, {"src": "assets/audio/bgm/05_melancholy_guitar.mp3", "title": "淡悲 · 吉他"}, {"src": "assets/audio/bgm/06_melancholy_ensemble.mp3", "title": "淡悲 · 合奏"}, {"src": "assets/audio/bgm/07_melancholy_strings.mp3", "title": "淡悲 · 弦乐"}]};
 (function(){
@@ -328,6 +362,7 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
     .filter(t => t && (typeof t === "string" ? t : t.src))
     .map(t => typeof t === "string" ? {src:t, title:""} : t);
   const BGM_VOL = 0.07, BGM_DUCK = 0.028;
+  const ALL_LESSONS = [{"lesson": "L01", "title": "First Light on a Strange Campus", "file": "lesson01.html", "cover": "assets/bg/M01S1.webp"}, {"lesson": "L02", "title": "Two Clubs, One Thursday", "file": "lesson02.html", "cover": "assets/bg/M02S1.webp"}, {"lesson": "L03", "title": "The Body Keeps Score", "file": "lesson03.html", "cover": "assets/bg/M03S1.webp"}, {"lesson": "L04", "title": "Rehearsal Room Roulette", "file": "lesson04.html", "cover": "assets/bg/M04S1.webp"}, {"lesson": "L05", "title": "Borrowed Tongues", "file": "lesson05.html", "cover": "assets/bg/M05S1.webp"}, {"lesson": "L06", "title": "The Silence Between Gestures", "file": "lesson06.html", "cover": "assets/bg/M06S1.webp"}, {"lesson": "L07", "title": "The Price of Everything", "file": "lesson07.html", "cover": "assets/bg/M07S1.webp"}, {"lesson": "L08", "title": "Salt, Smoke and Stories", "file": "lesson08.html", "cover": "assets/bg/M08S1.webp"}, {"lesson": "L09", "title": "Sleep Is a Skill", "file": "lesson09.html", "cover": "assets/bg/M09S1.webp"}, {"lesson": "L10", "title": "The First Sixty Seconds", "file": "lesson10.html", "cover": "assets/bg/M10S1.webp"}, {"lesson": "L11", "title": "Signal Lost", "file": "lesson11.html", "cover": "assets/bg/M11S1.webp"}, {"lesson": "L12", "title": "Ask the Exhibit", "file": "lesson12.html", "cover": "assets/bg/M12S1.webp"}];
   bgm.removeAttribute("loop");
   bgm.volume = BGM_VOL;
   let bgmOrder = [], bgmPos = 0, bgmCurrent = -1, bgmDuck = false;
@@ -337,7 +372,9 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
   let scene = 0, idx = 0, started = false, auto = false, bgmOn = false;
   let audio = null, audioCtx = null, analyser = null, source = null, dataArr = null;
   let raf = 0, mouthOpen = 0, pulseUntil = 0, lastWord = -1;
-  let micCtrl = null, micToken = 0, listening = false;
+  let micCtrl = null, micToken = 0, listening = false, recordingOnly = false;
+  let blindOn = false;
+  try { blindOn = localStorage.getItem("me2d.blindAll") === "1"; } catch(e){}
   let autoTimer = 0, speakSeq = 0;
   let useUserVoice = localStorage.getItem("me2d.useUserVoice") !== "0";
   let micRecorder = null, micStream = null, micChunks = [], micRecKey = "";
@@ -545,12 +582,29 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
     actor.style.setProperty("--mw", c.mw + "%");
     actor.style.setProperty("--mh", c.mh + "%");
     const img = el("actorImg");
+    if (el("actorInitial")) el("actorInitial").textContent = String(s.npc || "?").charAt(0).toUpperCase();
+    if (el("actorName")) el("actorName").textContent = s.npc || "";
     if (img.getAttribute("src") !== c.img){
       actor.classList.add("out");
+      actor.classList.remove("no-img");
       setTimeout(()=>{ img.src = c.img; img.alt = s.npc; actor.classList.remove("out"); }, 150);
     }
   }
 
+  function applyBlind(on, quiet){
+    blindOn = !!on;
+    const line = el("line");
+    if (line) line.classList.toggle("blind", blindOn);
+    const b = el("blindBtn");
+    if (b){
+      b.setAttribute("aria-pressed", blindOn ? "true" : "false");
+      b.textContent = blindOn ? "显示字幕" : "盲听";
+      b.title = blindOn ? "全站盲听已开：所有课都隐藏字幕" : "隐藏字幕，只靠听；全站所有课联动";
+      b.classList.toggle("on", blindOn);
+    }
+    if (blindOn && window.EnHance) window.EnHance.close();
+    if (!quiet){ try { localStorage.setItem("me2d.blindAll", blindOn ? "1" : "0"); } catch(e){} }
+  }
   function renderLine(autoplay){
     const s = curScene(), line = curLine(), c = castFor(s);
     window.__me2dLine = { line: line, lessonId: DATA.lesson, lessonTitle: DATA.title, scene: scene + 1, index: idx };
@@ -560,9 +614,8 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
     el("speaker").className = "speaker" + (line.who === "you" ? " you" : "");
     el("speakerRole").textContent = line.who === "you" ? "你的回答" : (c.cn || c.role || "");
     el("line").className = "line" + (line.who === "you" ? " you" : "");
-    el("line").classList.remove("blind");
-    if (el("blindBtn")) el("blindBtn").setAttribute("aria-pressed", "false");
     renderWords(line.text, line.who === "npc" ? line.words : null);
+    applyBlind(blindOn, true);
     if (el("practiceInput")) el("practiceInput").value = "";
     el("lineProgress").textContent = (idx+1) + " / " + s.lines.length;
     const done = (scene*16 + idx + 1) / 48 * 100;
@@ -643,7 +696,15 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
         }
       };
       rec.start(250);
-    }).catch(() => {});
+    }).catch(() => {
+      if (recordingOnly){
+        listening = false; recordingOnly = false; bgmDuckTo(false);
+        const mb = el("micBtn"); if (mb){ mb.classList.remove("listening"); mb.disabled = false; }
+        el("feedback").className = "feedback bad";
+        el("feedback").textContent = "无法访问麦克风。允许权限后重试，或直接输入文字提交。";
+        if (el("practiceInput")) el("practiceInput").focus();
+      }
+    });
   }
   function stopRecorder(){
     if (micRecorder){ try { if (micRecorder.state !== "inactive") micRecorder.stop(); } catch(e){} }
@@ -684,7 +745,45 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
     if (micCtrl){ try { micCtrl.stop(); } catch(e){} micCtrl = null; }
     bgmDuckTo(false);
     listening = false;
-    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; }
+    recordingOnly = false;
+    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; b.setAttribute("aria-label", "按住说话"); }
+  }
+  function startRecordOnly(){
+    const line = curLine();
+    if (!line) return;
+    if (!window.VoiceCheck || !VoiceCheck.recordingSupported()){
+      if (el("practiceInput")) el("practiceInput").focus();
+      el("feedback").className = "feedback bad";
+      el("feedback").textContent = "这台设备不能语音识别，也不能录音；直接用下面的输入框打英文，回车提交。";
+      toast("先用输入框练习，效果一样按句评分。");
+      return;
+    }
+    stopAudio();
+    bgmDuckTo(true);
+    listening = true;
+    recordingOnly = true;
+    micToken++;
+    const b = el("micBtn");
+    b.classList.add("listening");
+    b.setAttribute("aria-label", "结束录音");
+    el("feedback").className = "feedback";
+    el("feedback").textContent = "录音中……说完再点一次麦克风结束；可以先回放听自己的发音。";
+    el("live").textContent = "这台设备不支持自动转写，先录音回放，或在下面输入框提交文字。";
+    startRecorder(lineKey(line));
+  }
+  function finishRecordOnly(){
+    const line = curLine();
+    if (!line) return;
+    stopRecorder();
+    listening = false;
+    recordingOnly = false;
+    bgmDuckTo(false);
+    const b = el("micBtn");
+    b.classList.remove("listening");
+    b.setAttribute("aria-label", "按住说话");
+    el("feedback").className = "feedback ok";
+    el("feedback").textContent = "录音结束。正在回放你的声音；想评分就用下面的输入框提交文字。";
+    setTimeout(() => { if (started) playUserAnswer(line.text, line); }, 380);
   }
   function npcLineFor(line, at){
     if (line && line.who === "npc") return line;
@@ -750,20 +849,20 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
     applyVoiceResult(r, line);
   }
   function startMic(){
+    if (listening && recordingOnly){ finishRecordOnly(); return; }
     if (listening){ stopMic(); return; }
     const line = curLine();
     if (!line) return;
     stopAudio();
     if (!window.VoiceCheck || !VoiceCheck.supported()){
-      el("feedback").className = "feedback bad";
-      el("feedback").textContent = "这个浏览器不支持语音识别。用 Chrome / Edge 打开，或点“跳过”。";
+      startRecordOnly();
       return;
     }
     ensureCtx();
     bgmDuckTo(true);
     const token = ++micToken;
     listening = true;
-    startRecorder(lineKey(line));
+    recordingOnly = false;
     const b = el("micBtn"); b.classList.add("listening"); b.disabled = false;
     el("feedback").className = "feedback";
     el("feedback").textContent = "在听……说完停 1 秒会自动判分。";
@@ -776,7 +875,7 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
       },
       onResult: (r) => {
         if (token !== micToken) return;
-        listening = false; micCtrl = null;
+        listening = false; recordingOnly = false; micCtrl = null;
         stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening"); b.disabled = false;
@@ -784,12 +883,22 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
       },
       onError: (e) => {
         if (token !== micToken) return;
-        listening = false; micCtrl = null;
+        listening = false; recordingOnly = false; micCtrl = null;
         stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening");
+        const msg = {
+          "not-allowed": "麦克风被拒绝。点地址栏的锁图标允许麦克风，再点一次。",
+          "service-not-allowed": "浏览器禁用了语音服务。用 Chrome / Edge，或直接输入文字提交。",
+          "audio-capture": "没有找到麦克风。检查系统输入设备，或直接输入文字提交。",
+          "network": "语音识别服务没连上。换 Chrome / Edge，或直接输入文字提交。",
+          "no-speech": "没听到声音。靠近麦克风再说一次，或直接输入文字提交。",
+          "unsupported": "这台浏览器不支持语音识别，已切到录音/文字模式。"
+        }[e] || ("没听清（" + e + "）。再点一次麦克风，或直接输入文字提交。");
         el("feedback").className = "feedback bad";
-        el("feedback").textContent = e === "not-allowed" ? "麦克风被拒绝。允许权限后重试，或点“跳过”。" : "没听清（" + e + "）。再点一次麦克风。";
+        el("feedback").textContent = msg;
+        if (["network", "not-allowed", "audio-capture", "service-not-allowed"].indexOf(e) >= 0 && el("practiceInput")) el("practiceInput").focus();
+        if (window.VoiceCheck && !VoiceCheck.supported() && el("practiceInput")) el("practiceInput").focus();
       }
     });
     if (!micCtrl){ listening = false; b.classList.remove("listening"); }
@@ -945,7 +1054,53 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
   }
   bgm.addEventListener("ended", () => { if (bgmOn) playNextBgm(); });
 
-  /* ---------- end ---------- */
+  /* ---------- end / course picker ---------- */
+  function readDone(){
+    try { return JSON.parse(localStorage.getItem("me2d.done.v1") || "{}") || {}; } catch(e){ return {}; }
+  }
+  function markDone(){
+    try {
+      const done = readDone();
+      done[DATA.lesson] = { ts: Date.now(), pass: stats.pass, npc: stats.npc };
+      localStorage.setItem("me2d.done.v1", JSON.stringify(done));
+    } catch(e){}
+  }
+  function nextLessonInfo(){
+    if (!ALL_LESSONS.length) return null;
+    const at = ALL_LESSONS.findIndex(l => l.lesson === DATA.lesson);
+    if (at >= 0 && ALL_LESSONS[at + 1]) return ALL_LESSONS[at + 1];
+    const done = readDone();
+    return ALL_LESSONS.find(l => l.lesson !== DATA.lesson && !done[l.lesson]) || ALL_LESSONS[0];
+  }
+  function renderPicker(){
+    const grid = el("pickerGrid");
+    if (!grid) return;
+    const done = readDone();
+    grid.innerHTML = ALL_LESSONS.map((l) => {
+      const isDone = !!done[l.lesson];
+      const cur = l.lesson === DATA.lesson;
+      const state = cur ? "正在上" : (isDone ? "已完成" : "");
+      return '<a class="picker-item' + (isDone ? " done" : "") + '" href="' + esc(l.file) + '" data-lesson="' + esc(l.lesson) + '">' +
+        (state ? '<em class="pk-state">' + state + '</em>' : '') +
+        (l.cover ? '<img src="' + esc(l.cover) + '" alt="" loading="lazy" decoding="async">' : '') +
+        '<b>' + esc(l.lesson) + '</b><strong>' + esc(l.title) + '</strong>' +
+        '<span>' + (isDone ? "本机已完成 · 可以再走一遍" : "3 场景 · 24 轮 · 45 分钟") + '</span></a>';
+    }).join("");
+  }
+  function openPicker(){
+    renderPicker();
+    const p = el("lessonPicker");
+    if (!p) return;
+    p.classList.add("show");
+    p.setAttribute("aria-hidden", "false");
+    const b = el("pickerClose"); if (b) b.focus();
+  }
+  function closePicker(){
+    const p = el("lessonPicker");
+    if (!p) return;
+    p.classList.remove("show");
+    p.setAttribute("aria-hidden", "true");
+  }
   function finish(){
     stopAudio(); stopMic();
     el("statNpc").textContent = stats.npc;
@@ -954,6 +1109,18 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
     auto = false;
     el("autoBtn").classList.remove("on");
     el("autoBtn").textContent = "▶ 自动";
+    markDone();
+    const next = nextLessonInfo();
+    const btn = el("nextLessonBtn");
+    if (next && btn){
+      btn.dataset.href = next.file;
+      btn.textContent = "下一课 " + next.lesson + " →";
+      el("endNext").innerHTML = "下一课是 <b>" + esc(next.lesson) + " · " + esc(next.title) + "</b>；也可以点“自选课程”挑一节。";
+    } else if (btn){
+      btn.textContent = "回到 L01 →";
+      btn.dataset.href = "lesson01.html";
+      el("endNext").textContent = "12 节都走完了。可以回 L01 再走一遍，或自选课程复盘。";
+    }
     el("end").classList.add("show");
     el("nextBtn").disabled = true;
   }
@@ -978,9 +1145,8 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
   el("prevBtn").onclick = back;
   el("replayBtn").onclick = playLine;
   function toggleBlind(){
-    const on = el("line").classList.toggle("blind");
-    if (on && window.EnHance) window.EnHance.close();
-    if (el("blindBtn")) { el("blindBtn").setAttribute("aria-pressed", on ? "true" : "false"); el("blindBtn").textContent = on ? "显示字幕" : "盲听"; }
+    applyBlind(!blindOn);
+    toast(blindOn ? "全站盲听已开启：所有课都隐藏字幕" : "全站盲听已关闭：恢复字幕");
   }
   if (el("blindBtn")) el("blindBtn").onclick = toggleBlind;
   el("speaker").onclick = toggleBlind;
@@ -1035,6 +1201,12 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
   el("tReset").onclick = () => resetTimer(45);
   el("againBtn").onclick = restart;
   el("closeEnd").onclick = () => el("end").classList.remove("show");
+  el("nextLessonBtn").onclick = (e) => { const h = e.currentTarget.dataset.href; if (h) location.href = h; };
+  el("pickLessonBtn").onclick = openPicker;
+  el("pickerClose").onclick = closePicker;
+  el("lessonPicker").onclick = (e) => { if (e.target === el("lessonPicker")) closePicker(); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePicker(); });
+  applyBlind(blindOn, true);
   document.addEventListener("keydown", (e) => {
     if (!started) { if (e.key === "Enter") start(); return; }
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;

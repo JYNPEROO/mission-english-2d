@@ -67,6 +67,10 @@ body.started .start{display:none}
 .loc p{font-size:11.5px;line-height:1.55;margin:0;color:rgba(255,255,255,.72)}
 .actor{position:absolute;left:clamp(2%,5vw,8%);bottom:10vh;height:min(60vh,680px);width:auto;z-index:6;pointer-events:none;filter:drop-shadow(0 30px 38px rgba(0,0,0,.45));transition:opacity .25s,transform .35s}
 .actor img{display:block;height:100%;width:auto;max-width:none;animation:actorIn .45s ease both}
+.actor-fallback{display:none;width:min(34vh,300px);height:min(46vh,420px);border-radius:22px 22px 0 0;background:linear-gradient(160deg,rgba(246,240,228,.96),rgba(215,196,164,.92));border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.35);place-items:center;align-content:center;gap:6px;color:#4A3D2C;text-align:center}
+.actor-fallback b{font:700 64px/1 Georgia,"Times New Roman",serif;color:#A94E38}
+.actor-fallback span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#6B5B45}
+.actor.no-img img{display:none}.actor.no-img .actor-fallback{display:grid}
 .actor.out{opacity:0;transform:translateY(10px)}
 @keyframes actorIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -152,6 +156,26 @@ body.drawer-open .drawer{transform:none}
 .end-actions{display:flex;gap:8px;flex-wrap:wrap}
 .end-actions button,.end-actions a{border:1px solid #D3C3A9;background:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;color:var(--ink)}
 .end-actions .primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.end-next{font-size:12px;line-height:1.65;color:#6B5B45;background:#EFE5D4;border:1px solid #E0D2B9;border-radius:10px;padding:9px 11px;margin:0 0 12px}
+.end-next b{color:var(--brick2)}
+.picker{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(5,10,8,.82);padding:16px}
+.picker.show{display:grid}
+.picker-card{width:min(920px,96vw);max-height:90vh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 18px}
+.picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.picker-head small{display:block;font-size:10px;letter-spacing:.16em;color:var(--brick);font-weight:900;text-transform:uppercase}
+.picker-head h3{font-family:var(--serif);font-size:28px;margin:3px 0 0}
+.picker-close{border:0;background:#E7DCC8;width:36px;height:36px;border-radius:50%;font-size:19px;cursor:pointer;color:var(--ink);flex:0 0 auto}
+.picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.picker-item{position:relative;display:block;border:1px solid #DCCCB2;background:#FFFDF7;border-radius:12px;padding:11px 12px 10px;text-decoration:none;color:var(--ink);min-height:96px}
+.picker-item:hover{border-color:var(--brick);transform:translateY(-1px)}
+.picker-item img{width:100%;height:58px;object-fit:cover;border-radius:7px;margin-bottom:7px;display:block;background:#E9DFCC}
+.picker-item b{display:block;font-size:11px;color:var(--brick);letter-spacing:.06em}
+.picker-item strong{display:block;font-family:var(--serif);font-size:15px;line-height:1.25;margin:1px 0 3px}
+.picker-item span{display:block;font-size:10.5px;line-height:1.4;color:#6B5B45}
+.picker-item .pk-state{position:absolute;right:9px;top:9px;font-size:9.5px;font-weight:900;background:#1F4A3A;color:#fff;border-radius:999px;padding:3px 7px}
+.picker-item.done .pk-state{background:#7FA38F}
+.picker-note{font-size:11.5px;line-height:1.6;color:#6B5B45;margin:12px 0 0}
+@media(max-width:700px){.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:18px 16px 14px}.picker-head h3{font-size:23px}}
 .toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,14px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.18);padding:9px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -214,7 +238,7 @@ body.drawer-open .drawer{transform:none}
 .practice-row button:hover{background:rgba(255,255,255,.2)}
 @media(max-width:600px){.practice-row input{font-size:11px;padding:6px 8px}.practice-row button{padding:6px 9px;font-size:11px}}
 </style>
-<link rel="stylesheet" href="en-hance.css?v=7">
+<link rel="stylesheet" href="en-hance.css?v=8">
 </head>
 <body>
 <div class="start" id="start">
@@ -255,7 +279,8 @@ body.drawer-open .drawer{transform:none}
     </section>
 
     <div class="actor" id="actor" style="--mx:50.0%;--my:40.2%;--mw:5.0%;--mh:2.2%">
-      <img id="actorImg" src="assets/chars/wren.webp" alt="Wren" onerror="this.style.visibility='hidden'">
+      <img id="actorImg" src="assets/chars/wren.webp" alt="Wren" onerror="this.closest('.actor').classList.add('no-img')">
+      <div class="actor-fallback" id="actorFallback" aria-hidden="true"><b id="actorInitial">W</b><span id="actorName">Wren</span></div>
     </div>
 
     <section class="dock" aria-label="当前台词与回答">
@@ -301,7 +326,16 @@ body.drawer-open .drawer{transform:none}
     <h2>三幕走完了。</h2>
     <p>你刚刚在三个真实场景里说了 24 轮英语。现在用 60 秒复述：你从哪里来、卡在哪、怎么解决、最后定下了什么。</p>
     <div class="end-stats"><div><b id="statNpc">0</b><span>NPC 句听完</span></div><div><b id="statPass">0</b><span>语音通过</span></div><div><b id="statTime">0:00</b><span>用时</span></div></div>
-    <div class="end-actions"><button class="primary" id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+    <div class="end-next" id="endNext">下一课会在这里出现；你也可以自己挑一节。</div>
+    <div class="end-actions"><button class="primary" id="nextLessonBtn" type="button">下一课 →</button><button id="pickLessonBtn" type="button">自选课程</button><button id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+  </div>
+</div>
+
+<div class="picker" id="lessonPicker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-hidden="true">
+  <div class="picker-card">
+    <div class="picker-head"><div><small>COURSE PICKER · 12 LESSONS</small><h3 id="pickerTitle">挑一节课</h3></div><button class="picker-close" id="pickerClose" type="button" aria-label="关闭课程选择">×</button></div>
+    <div class="picker-grid" id="pickerGrid"></div>
+    <p class="picker-note">点任意一节课直接进入；已完成课程会标“已完成”，当前课会标“正在上”。课程进度保存在本机浏览器。</p>
   </div>
 </div>
 
@@ -314,9 +348,9 @@ body.drawer-open .drawer{transform:none}
   <ol class="mp-list" id="mpList"></ol>
   <div class="mp-foot"><button type="button" id="mpPlay">▶ 播放</button><span>点曲目直接播放</span></div>
 </div>
-<script src="voice.js"></script>
-<script src="en-hance.js?v=7"></script>
-<script src="feedback.js?v=7"></script>
+<script src="voice.js?v=8"></script>
+<script src="en-hance.js?v=8"></script>
+<script src="feedback.js?v=8"></script>
 <script>
 const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange Campus", "theme": "新生报到日的第一小时：在九点前完成注册，否则只能等下周", "setting": "Northgate Campus, early September, 8:40 a.m.; you are an exchange student from New Zealand with a cracked phone and no map", "cast": {"Wren": {"role": "Wren", "cn": "校门", "img": "assets/chars/wren.webp", "bg": "assets/bg/M01S1.webp", "mx": 50.0, "my": 40.2, "mw": 5.0, "mh": 2.2}, "Nadia": {"role": "Nadia", "cn": "宿舍", "img": "assets/chars/nadia.webp", "bg": "assets/bg/M01S2.webp", "mx": 50.0, "my": 53.2, "mw": 6.0, "mh": 2.8}, "Mr. Okafor": {"role": "Mr. Okafor", "cn": "学习中心", "img": "assets/chars/okafor.webp", "bg": "assets/bg/M01S3.webp", "mx": 50.0, "my": 49.2, "mw": 5.6, "mh": 2.4}}, "scenes": [{"no": 1, "name": "The Gate That Ate My Map", "short": "校门", "place": "Northgate Campus main gate", "goal": "find the registration hall before 9:00", "obstacle": "the campus map is being reprinted, and the QR code leads to a dead page", "npc": "Wren", "bg": "assets/bg/M01S1.webp", "lines": [{"who": "npc", "text": "You look anxious. Are you arguing with that map?", "audio": "assets/audio/l01/s1_01.mp3", "words": [{"text": "You", "start": 0.113, "end": 0.275}, {"text": "look", "start": 0.287, "end": 0.512}, {"text": "anxious", "start": 0.525, "end": 1.262}, {"text": "Are", "start": 1.663, "end": 1.725}, {"text": "you", "start": 1.738, "end": 1.975}, {"text": "arguing", "start": 1.988, "end": 2.487}, {"text": "with", "start": 2.5, "end": 2.638}, {"text": "that", "start": 2.65, "end": 2.888}, {"text": "map", "start": 2.9, "end": 3.362}]}, {"who": "you", "text": "I am, because it keeps sending me to a building that isn't there.", "variants": []}, {"who": "npc", "text": "That's the old design. The new map is still at the printer.", "audio": "assets/audio/l01/s1_02.mp3", "words": [{"text": "That's", "start": 0.113, "end": 0.45}, {"text": "the", "start": 0.463, "end": 0.613}, {"text": "old", "start": 0.625, "end": 0.863}, {"text": "design", "start": 0.875, "end": 1.475}, {"text": "The", "start": 1.875, "end": 1.988}, {"text": "new", "start": 2.0, "end": 2.237}, {"text": "map", "start": 2.25, "end": 2.6}, {"text": "is", "start": 2.612, "end": 2.763}, {"text": "still", "start": 2.775, "end": 3.075}, {"text": "at", "start": 3.087, "end": 3.188}, {"text": "the", "start": 3.2, "end": 3.3}, {"text": "printer", "start": 3.312, "end": 3.85}]}, {"who": "you", "text": "So how do I find the registration hall?", "variants": []}, {"who": "npc", "text": "Walk past the clock tower. The hall is behind it, next to the lecture rooms.", "audio": "assets/audio/l01/s1_03.mp3", "words": [{"text": "Walk", "start": 0.138, "end": 0.5}, {"text": "past", "start": 0.512, "end": 0.912}, {"text": "the", "start": 0.925, "end": 1.0}, {"text": "clock", "start": 1.012, "end": 1.3}, {"text": "tower", "start": 1.312, "end": 1.825}, {"text": "The", "start": 2.225, "end": 2.3}, {"text": "hall", "start": 2.312, "end": 2.638}, {"text": "is", "start": 2.65, "end": 2.763}, {"text": "behind", "start": 2.775, "end": 3.212}, {"text": "it", "start": 3.225, "end": 3.462}, {"text": "next", "start": 3.737, "end": 4.037}, {"text": "to", "start": 4.05, "end": 4.112}, {"text": "the", "start": 4.125, "end": 4.213}, {"text": "lecture", "start": 4.225, "end": 4.612}, {"text": "rooms", "start": 4.625, "end": 5.138}]}, {"who": "you", "text": "Behind the clock tower, next to the lecture rooms, right?", "variants": []}, {"who": "npc", "text": "Registration closes at nine. It's eight forty a.m. now.", "audio": "assets/audio/l01/s1_04.mp3", "words": [{"text": "Registration", "start": 0.113, "end": 1.05}, {"text": "closes", "start": 1.062, "end": 1.575}, {"text": "at", "start": 1.587, "end": 1.75}, {"text": "nine", "start": 1.762, "end": 2.237}, {"text": "It's", "start": 2.638, "end": 2.85}, {"text": "eight", "start": 2.862, "end": 3.087}, {"text": "forty", "start": 3.1, "end": 3.513}, {"text": "a.m.", "start": 3.525, "end": 3.812}, {"text": "now", "start": 3.825, "end": 4.225}]}, {"who": "you", "text": "Then I should stop talking and start walking.", "variants": []}, {"who": "npc", "text": "Wait, the form asks for sex and nationality. Male or female?", "audio": "assets/audio/l01/s1_05.mp3", "words": [{"text": "Wait", "start": 0.138, "end": 0.588}, {"text": "the", "start": 0.838, "end": 0.938}, {"text": "form", "start": 0.95, "end": 1.262}, {"text": "asks", "start": 1.275, "end": 1.688}, {"text": "for", "start": 1.7, "end": 1.812}, {"text": "sex", "start": 1.825, "end": 2.25}, {"text": "and", "start": 2.263, "end": 2.362}, {"text": "nationality", "start": 2.375, "end": 3.225}, {"text": "Male", "start": 3.612, "end": 4.062}, {"text": "or", "start": 4.075, "end": 4.188}, {"text": "female", "start": 4.2, "end": 4.85}]}, {"who": "you", "text": "Female, and I'm from New Zealand.", "variants": []}, {"who": "npc", "text": "And your student number?", "audio": "assets/audio/l01/s1_06.mp3", "words": [{"text": "And", "start": 0.138, "end": 0.275}, {"text": "your", "start": 0.287, "end": 0.45}, {"text": "student", "start": 0.463, "end": 0.988}, {"text": "number", "start": 1.0, "end": 1.538}]}, {"who": "you", "text": "It's on my phone, and the screen still works.", "variants": []}, {"who": "npc", "text": "You're registered. Now you need a formal photo for your campus card.", "audio": "assets/audio/l01/s1_07.mp3", "words": [{"text": "You're", "start": 0.113, "end": 0.312}, {"text": "registered", "start": 0.325, "end": 1.163}, {"text": "Now", "start": 1.538, "end": 1.788}, {"text": "you", "start": 1.8, "end": 1.962}, {"text": "need", "start": 1.975, "end": 2.188}, {"text": "a", "start": 2.2, "end": 2.263}, {"text": "formal", "start": 2.275, "end": 2.688}, {"text": "photo", "start": 2.7, "end": 3.2}, {"text": "for", "start": 3.212, "end": 3.337}, {"text": "your", "start": 3.35, "end": 3.475}, {"text": "campus", "start": 3.487, "end": 3.925}, {"text": "card", "start": 3.938, "end": 4.388}]}, {"who": "you", "text": "Where do I take that?", "variants": []}, {"who": "npc", "text": "Room 12, same hall. Ask for Ms. Ibarra.", "audio": "assets/audio/l01/s1_08.mp3", "words": [{"text": "Room 12", "start": 0.125, "end": 0.975}, {"text": "same", "start": 1.25, "end": 1.525}, {"text": "hall", "start": 1.538, "end": 1.988}, {"text": "Ask", "start": 2.388, "end": 2.737}, {"text": "for", "start": 2.75, "end": 2.888}, {"text": "Ms.", "start": 2.9, "end": 3.125}, {"text": "Ibarra", "start": 3.138, "end": 3.7}]}, {"who": "you", "text": "Thanks, you just saved my first day.", "variants": []}]}, {"no": 2, "name": "Room 314 Has a Poster Problem", "short": "宿舍", "place": "dormitory corridor, third floor", "goal": "find room 314 and survive the first conversation with a roommate", "obstacle": "the door poster is upside down, and the roommate is aggressively friendly", "npc": "Nadia", "bg": "assets/bg/M01S2.webp", "lines": [{"who": "npc", "text": "You must be the new student. I'm Nadia, and I'm a senior here.", "audio": "assets/audio/l01/s2_01.mp3", "words": [{"text": "You", "start": 0.1, "end": 0.25}, {"text": "must", "start": 0.287, "end": 0.512}, {"text": "be", "start": 0.575, "end": 0.65}, {"text": "the", "start": 0.713, "end": 0.8}, {"text": "new", "start": 0.838, "end": 1.0}, {"text": "student", "start": 1.05, "end": 1.562}, {"text": "I'm", "start": 2.562, "end": 2.75}, {"text": "Nadia", "start": 2.788, "end": 3.212}, {"text": "and", "start": 3.587, "end": 3.712}, {"text": "I'm", "start": 3.712, "end": 3.862}, {"text": "a", "start": 3.862, "end": 3.938}, {"text": "senior", "start": 3.987, "end": 4.3}, {"text": "here", "start": 4.325, "end": 4.562}]}, {"who": "you", "text": "Hi, I finished junior high school in June, so I'm technically a junior.", "variants": []}, {"who": "npc", "text": "Welcome to senior high school. At last, a face that isn't frightened of me.", "audio": "assets/audio/l01/s2_02.mp3", "words": [{"text": "Welcome", "start": 0.1, "end": 0.525}, {"text": "to", "start": 0.6, "end": 0.7}, {"text": "senior", "start": 0.738, "end": 1.05}, {"text": "high", "start": 1.087, "end": 1.238}, {"text": "school", "start": 1.288, "end": 1.55}, {"text": "At", "start": 2.513, "end": 2.737}, {"text": "last", "start": 2.775, "end": 3.112}, {"text": "a", "start": 3.413, "end": 3.487}, {"text": "face", "start": 3.5, "end": 3.775}, {"text": "that", "start": 3.825, "end": 4.025}, {"text": "isn't", "start": 4.05, "end": 4.338}, {"text": "frightened", "start": 4.35, "end": 4.812}, {"text": "of", "start": 4.812, "end": 4.987}, {"text": "me", "start": 5.013, "end": 5.15}]}, {"who": "you", "text": "I'm not frightened, just a little awkward.", "variants": []}, {"who": "npc", "text": "I'm the poster designer, and I have no sense of direction.", "audio": "assets/audio/l01/s2_03.mp3", "words": [{"text": "I'm", "start": 0.1, "end": 0.263}, {"text": "the", "start": 0.35, "end": 0.412}, {"text": "poster", "start": 0.487, "end": 0.787}, {"text": "designer", "start": 0.838, "end": 1.337}, {"text": "and", "start": 1.725, "end": 1.85}, {"text": "I", "start": 1.85, "end": 1.95}, {"text": "have", "start": 1.975, "end": 2.175}, {"text": "no", "start": 2.2, "end": 2.375}, {"text": "sense", "start": 2.425, "end": 2.725}, {"text": "of", "start": 2.725, "end": 2.825}, {"text": "direction", "start": 2.888, "end": 3.4}]}, {"who": "you", "text": "So the upside-down poster is your mistake, not a joke?", "variants": []}, {"who": "npc", "text": "That was me. Sorry about the old map too.", "audio": "assets/audio/l01/s2_04.mp3", "words": [{"text": "That", "start": 0.1, "end": 0.4}, {"text": "was", "start": 0.412, "end": 0.613}, {"text": "me", "start": 0.613, "end": 0.762}, {"text": "Sorry", "start": 1.712, "end": 2.112}, {"text": "about", "start": 2.138, "end": 2.425}, {"text": "the", "start": 2.5, "end": 2.575}, {"text": "old", "start": 2.65, "end": 2.875}, {"text": "map", "start": 2.913, "end": 3.087}, {"text": "too", "start": 3.188, "end": 3.337}]}, {"who": "you", "text": "It annoyed me for ten minutes, and the noise is starting to annoy me again.", "variants": []}, {"who": "npc", "text": "That's the club fair. Go and make an impression.", "audio": "assets/audio/l01/s2_05.mp3", "words": [{"text": "That's", "start": 0.1, "end": 0.425}, {"text": "the", "start": 0.487, "end": 0.537}, {"text": "club", "start": 0.613, "end": 0.838}, {"text": "fair", "start": 0.887, "end": 1.175}, {"text": "Go", "start": 2.112, "end": 2.337}, {"text": "and", "start": 2.388, "end": 2.538}, {"text": "make", "start": 2.575, "end": 2.788}, {"text": "an", "start": 2.837, "end": 2.95}, {"text": "impression", "start": 2.95, "end": 3.513}]}, {"who": "you", "text": "I'm really not sure I can impress anyone today.", "variants": []}, {"who": "npc", "text": "Everyone says that. Then they join three clubs and cry.", "audio": "assets/audio/l01/s2_06.mp3", "words": [{"text": "Everyone", "start": 0.1, "end": 0.6}, {"text": "says", "start": 0.637, "end": 0.9}, {"text": "that", "start": 0.95, "end": 1.15}, {"text": "Then", "start": 2.188, "end": 2.388}, {"text": "they", "start": 2.462, "end": 2.538}, {"text": "join", "start": 2.612, "end": 2.837}, {"text": "three", "start": 2.913, "end": 3.075}, {"text": "clubs", "start": 3.15, "end": 3.5}, {"text": "and", "start": 3.55, "end": 3.725}, {"text": "cry", "start": 3.75, "end": 4.025}]}, {"who": "you", "text": "What if I join none and just explore?", "variants": []}, {"who": "npc", "text": "Then you'll have a quiet year. Leave the printer alone, by the way.", "audio": "assets/audio/l01/s2_07.mp3", "words": [{"text": "Then", "start": 0.1, "end": 0.35}, {"text": "you'll", "start": 0.463, "end": 0.613}, {"text": "have", "start": 0.613, "end": 0.825}, {"text": "a", "start": 0.85, "end": 0.887}, {"text": "quiet", "start": 0.975, "end": 1.325}, {"text": "year", "start": 1.35, "end": 1.5}, {"text": "Leave", "start": 2.438, "end": 2.638}, {"text": "the", "start": 2.7, "end": 2.775}, {"text": "printer", "start": 2.85, "end": 3.175}, {"text": "alone", "start": 3.237, "end": 3.612}, {"text": "by", "start": 4.025, "end": 4.138}, {"text": "the", "start": 4.213, "end": 4.287}, {"text": "way", "start": 4.35, "end": 4.487}]}, {"who": "you", "text": "I wasn't touching it, I'm just curious.", "variants": []}, {"who": "npc", "text": "You're quiet. My personality is louder than my style.", "audio": "assets/audio/l01/s2_08.mp3", "words": [{"text": "You're", "start": 0.1, "end": 0.237}, {"text": "quiet", "start": 0.312, "end": 0.688}, {"text": "My", "start": 1.712, "end": 1.875}, {"text": "personality", "start": 1.938, "end": 2.55}, {"text": "is", "start": 2.575, "end": 2.712}, {"text": "louder", "start": 2.75, "end": 3.062}, {"text": "than", "start": 3.125, "end": 3.225}, {"text": "my", "start": 3.288, "end": 3.413}, {"text": "style", "start": 3.462, "end": 3.837}]}, {"who": "you", "text": "I'm not outgoing, but I like your company.", "variants": []}]}, {"no": 3, "name": "The Study Center Has Rules", "short": "学习中心", "place": "Northgate study center, front desk", "goal": "book a weekly study slot before 6 p.m.", "obstacle": "the center only takes partner bookings, and the student has no partner", "npc": "Mr. Okafor", "bg": "assets/bg/M01S3.webp", "lines": [{"who": "npc", "text": "You're the new exchange student. I'm Mr. Okafor, and I organise this centre.", "audio": "assets/audio/l01/s3_01.mp3", "words": [{"text": "You're", "start": 0.1, "end": 0.339}, {"text": "the", "start": 0.353, "end": 0.459}, {"text": "new", "start": 0.472, "end": 0.752}, {"text": "exchange", "start": 0.765, "end": 1.297}, {"text": "student", "start": 1.31, "end": 1.895}, {"text": "I'm", "start": 2.816, "end": 3.015}, {"text": "Mr.", "start": 3.029, "end": 3.295}, {"text": "Okafor", "start": 3.308, "end": 3.906}, {"text": "and", "start": 4.106, "end": 4.212}, {"text": "I", "start": 4.226, "end": 4.332}, {"text": "organise", "start": 4.345, "end": 4.824}, {"text": "this", "start": 4.837, "end": 5.037}, {"text": "centre", "start": 5.05, "end": 5.542}]}, {"who": "you", "text": "Hello, I'd like to book a study slot, please.", "variants": []}, {"who": "npc", "text": "I look forward to seeing your name on the list. We only take partner bookings, though.", "audio": "assets/audio/l01/s3_02.mp3", "words": [{"text": "I", "start": 0.1, "end": 0.246}, {"text": "look", "start": 0.26, "end": 0.459}, {"text": "forward", "start": 0.472, "end": 0.818}, {"text": "to", "start": 0.831, "end": 0.898}, {"text": "seeing", "start": 0.911, "end": 1.217}, {"text": "your", "start": 1.23, "end": 1.39}, {"text": "name", "start": 1.403, "end": 1.762}, {"text": "on", "start": 1.776, "end": 1.882}, {"text": "the", "start": 1.895, "end": 1.962}, {"text": "list", "start": 1.975, "end": 2.44}, {"text": "We", "start": 3.361, "end": 3.587}, {"text": "only", "start": 3.601, "end": 3.853}, {"text": "take", "start": 3.866, "end": 4.132}, {"text": "partner", "start": 4.146, "end": 4.558}, {"text": "bookings", "start": 4.571, "end": 5.196}, {"text": "though", "start": 5.343, "end": 5.688}]}, {"who": "you", "text": "I don't know anyone yet.", "variants": []}, {"who": "npc", "text": "Then you have a goal for today. The strategy is simple: talk to one person.", "audio": "assets/audio/l01/s3_03.mp3", "words": [{"text": "Then", "start": 0.1, "end": 0.313}, {"text": "you", "start": 0.326, "end": 0.432}, {"text": "have", "start": 0.446, "end": 0.605}, {"text": "a", "start": 0.619, "end": 0.685}, {"text": "goal", "start": 0.698, "end": 0.964}, {"text": "for", "start": 0.978, "end": 1.084}, {"text": "today", "start": 1.097, "end": 1.616}, {"text": "The", "start": 2.537, "end": 2.71}, {"text": "strategy", "start": 2.723, "end": 3.321}, {"text": "is", "start": 3.335, "end": 3.534}, {"text": "simple", "start": 3.547, "end": 3.973}, {"text": "talk", "start": 4.226, "end": 4.518}, {"text": "to", "start": 4.531, "end": 4.638}, {"text": "one", "start": 4.651, "end": 4.944}, {"text": "person", "start": 4.957, "end": 5.542}]}, {"who": "you", "text": "That sounds like an experiment in being social.", "variants": []}, {"who": "npc", "text": "It is. Students from every nation join, and most improve in three weeks.", "audio": "assets/audio/l01/s3_04.mp3", "words": [{"text": "It", "start": 0.1, "end": 0.299}, {"text": "is", "start": 0.313, "end": 0.712}, {"text": "Students", "start": 1.632, "end": 2.191}, {"text": "from", "start": 2.204, "end": 2.377}, {"text": "every", "start": 2.39, "end": 2.643}, {"text": "nation", "start": 2.656, "end": 3.069}, {"text": "join", "start": 3.082, "end": 3.494}, {"text": "and", "start": 3.68, "end": 3.827}, {"text": "most", "start": 3.84, "end": 4.132}, {"text": "improve", "start": 4.146, "end": 4.638}, {"text": "in", "start": 4.651, "end": 4.797}, {"text": "three", "start": 4.811, "end": 5.13}, {"text": "weeks", "start": 5.143, "end": 5.675}]}, {"who": "you", "text": "Forty minutes of concentrating sounds hard.", "variants": []}, {"who": "npc", "text": "We concentrate on one subject, then take notes and revise. The organisation is strict about phones.", "audio": "assets/audio/l01/s3_05.mp3", "words": [{"text": "We", "start": 0.1, "end": 0.299}, {"text": "concentrate", "start": 0.313, "end": 0.978}, {"text": "on", "start": 0.991, "end": 1.124}, {"text": "one", "start": 1.137, "end": 1.39}, {"text": "subject", "start": 1.403, "end": 2.002}, {"text": "then", "start": 2.174, "end": 2.387}, {"text": "take", "start": 2.401, "end": 2.68}, {"text": "notes", "start": 2.693, "end": 3.052}, {"text": "and", "start": 3.065, "end": 3.198}, {"text": "revise", "start": 3.212, "end": 3.983}, {"text": "The", "start": 4.904, "end": 5.09}, {"text": "organisation", "start": 5.103, "end": 5.901}, {"text": "is", "start": 5.914, "end": 6.047}, {"text": "strict", "start": 6.061, "end": 6.42}, {"text": "about", "start": 6.433, "end": 6.739}, {"text": "phones", "start": 6.752, "end": 7.404}]}, {"who": "you", "text": "Do we use flash cards?", "variants": []}, {"who": "npc", "text": "Only if you make them yourself. The flash card machine is broken.", "audio": "assets/audio/l01/s3_06.mp3", "words": [{"text": "Only", "start": 0.1, "end": 0.432}, {"text": "if", "start": 0.446, "end": 0.552}, {"text": "you", "start": 0.565, "end": 0.685}, {"text": "make", "start": 0.698, "end": 0.938}, {"text": "them", "start": 0.951, "end": 1.084}, {"text": "yourself", "start": 1.097, "end": 1.802}, {"text": "The", "start": 2.723, "end": 2.882}, {"text": "flash", "start": 2.896, "end": 3.241}, {"text": "card", "start": 3.255, "end": 3.547}, {"text": "machine", "start": 3.561, "end": 3.96}, {"text": "is", "start": 3.973, "end": 4.132}, {"text": "broken", "start": 4.146, "end": 4.691}]}, {"who": "you", "text": "Then I'll bring my own.", "variants": []}, {"who": "npc", "text": "We also run a lecture every Friday at 6 p.m.", "audio": "assets/audio/l01/s3_07.mp3", "words": [{"text": "We", "start": 0.1, "end": 0.313}, {"text": "also", "start": 0.326, "end": 0.672}, {"text": "run", "start": 0.685, "end": 0.911}, {"text": "a", "start": 0.924, "end": 0.964}, {"text": "lecture", "start": 0.978, "end": 1.39}, {"text": "every", "start": 1.403, "end": 1.696}, {"text": "Friday", "start": 1.709, "end": 2.254}, {"text": "at", "start": 2.268, "end": 2.44}, {"text": "6 p.m.", "start": 2.454, "end": 3.385}]}, {"who": "you", "text": "I'll be there, because I'm curious about the lecture.", "variants": []}, {"who": "npc", "text": "Bring a partner, or you'll be the only student in the room. Confidence is useful, but results are better.", "audio": "assets/audio/l01/s3_08.mp3", "words": [{"text": "Bring", "start": 0.1, "end": 0.419}, {"text": "a", "start": 0.432, "end": 0.499}, {"text": "partner", "start": 0.512, "end": 0.951}, {"text": "or", "start": 1.164, "end": 1.217}, {"text": "you'll", "start": 1.23, "end": 1.456}, {"text": "be", "start": 1.47, "end": 1.589}, {"text": "the", "start": 1.603, "end": 1.762}, {"text": "only", "start": 1.776, "end": 2.055}, {"text": "student", "start": 2.068, "end": 2.507}, {"text": "in", "start": 2.52, "end": 2.6}, {"text": "the", "start": 2.613, "end": 2.68}, {"text": "room", "start": 2.693, "end": 3.132}, {"text": "Confidence", "start": 4.053, "end": 4.678}, {"text": "is", "start": 4.691, "end": 4.824}, {"text": "useful", "start": 4.837, "end": 5.356}, {"text": "but", "start": 5.529, "end": 5.675}, {"text": "results", "start": 5.688, "end": 6.114}, {"text": "are", "start": 6.127, "end": 6.313}, {"text": "better", "start": 6.327, "end": 6.832}]}, {"who": "you", "text": "I'll find one, and I'm confident I can.", "variants": []}]}], "words": [{"word": "anxious", "pos": "adj.", "zh": "焦虑的；不安的", "core": true}, {"word": "awkward", "pos": "adj.", "zh": "令人尴尬的；难对付的", "core": true}, {"word": "campus", "pos": "n.", "zh": "校园；校区", "core": true}, {"word": "concentrate", "pos": "v.", "zh": "集中（注意力）", "core": true}, {"word": "confident", "pos": "adj.", "zh": "自信的；有把握的", "core": true}, {"word": "curious", "pos": "adj.", "zh": "好奇的；求知欲强的", "core": true}, {"word": "impression", "pos": "n.", "zh": "印象；感想", "core": true}, {"word": "improve", "pos": "v.", "zh": "改进；改善", "core": true}, {"word": "look forward to", "pos": "phr.", "zh": "盼望；期待", "core": true}, {"word": "outgoing", "pos": "adj.", "zh": "爱交际的；外向的", "core": true}, {"word": "partner", "pos": "n.", "zh": "同伴；合伙人", "core": true}, {"word": "registration", "pos": "n.", "zh": "登记；注册", "core": true}, {"word": "senior", "pos": "adj. & n.", "zh": "级别高的；较年长的人", "core": true}, {"word": "strategy", "pos": "n.", "zh": "策略；策划", "core": true}], "bgm": [{"src": "assets/audio/bgm/01_focus_piano.mp3", "title": "专注 · 钢琴"}, {"src": "assets/audio/bgm/02_focus_guitar.mp3", "title": "专注 · 吉他"}, {"src": "assets/audio/bgm/03_focus_strings.mp3", "title": "专注 · 弦乐"}, {"src": "assets/audio/bgm/04_melancholy_piano.mp3", "title": "淡悲 · 钢琴"}, {"src": "assets/audio/bgm/05_melancholy_guitar.mp3", "title": "淡悲 · 吉他"}, {"src": "assets/audio/bgm/06_melancholy_ensemble.mp3", "title": "淡悲 · 合奏"}, {"src": "assets/audio/bgm/07_melancholy_strings.mp3", "title": "淡悲 · 弦乐"}]};
 (function(){
@@ -328,6 +362,7 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
     .filter(t => t && (typeof t === "string" ? t : t.src))
     .map(t => typeof t === "string" ? {src:t, title:""} : t);
   const BGM_VOL = 0.07, BGM_DUCK = 0.028;
+  const ALL_LESSONS = [{"lesson": "L01", "title": "First Light on a Strange Campus", "file": "lesson01.html", "cover": "assets/bg/M01S1.webp"}, {"lesson": "L02", "title": "Two Clubs, One Thursday", "file": "lesson02.html", "cover": "assets/bg/M02S1.webp"}, {"lesson": "L03", "title": "The Body Keeps Score", "file": "lesson03.html", "cover": "assets/bg/M03S1.webp"}, {"lesson": "L04", "title": "Rehearsal Room Roulette", "file": "lesson04.html", "cover": "assets/bg/M04S1.webp"}, {"lesson": "L05", "title": "Borrowed Tongues", "file": "lesson05.html", "cover": "assets/bg/M05S1.webp"}, {"lesson": "L06", "title": "The Silence Between Gestures", "file": "lesson06.html", "cover": "assets/bg/M06S1.webp"}, {"lesson": "L07", "title": "The Price of Everything", "file": "lesson07.html", "cover": "assets/bg/M07S1.webp"}, {"lesson": "L08", "title": "Salt, Smoke and Stories", "file": "lesson08.html", "cover": "assets/bg/M08S1.webp"}, {"lesson": "L09", "title": "Sleep Is a Skill", "file": "lesson09.html", "cover": "assets/bg/M09S1.webp"}, {"lesson": "L10", "title": "The First Sixty Seconds", "file": "lesson10.html", "cover": "assets/bg/M10S1.webp"}, {"lesson": "L11", "title": "Signal Lost", "file": "lesson11.html", "cover": "assets/bg/M11S1.webp"}, {"lesson": "L12", "title": "Ask the Exhibit", "file": "lesson12.html", "cover": "assets/bg/M12S1.webp"}];
   bgm.removeAttribute("loop");
   bgm.volume = BGM_VOL;
   let bgmOrder = [], bgmPos = 0, bgmCurrent = -1, bgmDuck = false;
@@ -337,7 +372,9 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
   let scene = 0, idx = 0, started = false, auto = false, bgmOn = false;
   let audio = null, audioCtx = null, analyser = null, source = null, dataArr = null;
   let raf = 0, mouthOpen = 0, pulseUntil = 0, lastWord = -1;
-  let micCtrl = null, micToken = 0, listening = false;
+  let micCtrl = null, micToken = 0, listening = false, recordingOnly = false;
+  let blindOn = false;
+  try { blindOn = localStorage.getItem("me2d.blindAll") === "1"; } catch(e){}
   let autoTimer = 0, speakSeq = 0;
   let useUserVoice = localStorage.getItem("me2d.useUserVoice") !== "0";
   let micRecorder = null, micStream = null, micChunks = [], micRecKey = "";
@@ -545,12 +582,29 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
     actor.style.setProperty("--mw", c.mw + "%");
     actor.style.setProperty("--mh", c.mh + "%");
     const img = el("actorImg");
+    if (el("actorInitial")) el("actorInitial").textContent = String(s.npc || "?").charAt(0).toUpperCase();
+    if (el("actorName")) el("actorName").textContent = s.npc || "";
     if (img.getAttribute("src") !== c.img){
       actor.classList.add("out");
+      actor.classList.remove("no-img");
       setTimeout(()=>{ img.src = c.img; img.alt = s.npc; actor.classList.remove("out"); }, 150);
     }
   }
 
+  function applyBlind(on, quiet){
+    blindOn = !!on;
+    const line = el("line");
+    if (line) line.classList.toggle("blind", blindOn);
+    const b = el("blindBtn");
+    if (b){
+      b.setAttribute("aria-pressed", blindOn ? "true" : "false");
+      b.textContent = blindOn ? "显示字幕" : "盲听";
+      b.title = blindOn ? "全站盲听已开：所有课都隐藏字幕" : "隐藏字幕，只靠听；全站所有课联动";
+      b.classList.toggle("on", blindOn);
+    }
+    if (blindOn && window.EnHance) window.EnHance.close();
+    if (!quiet){ try { localStorage.setItem("me2d.blindAll", blindOn ? "1" : "0"); } catch(e){} }
+  }
   function renderLine(autoplay){
     const s = curScene(), line = curLine(), c = castFor(s);
     window.__me2dLine = { line: line, lessonId: DATA.lesson, lessonTitle: DATA.title, scene: scene + 1, index: idx };
@@ -560,9 +614,8 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
     el("speaker").className = "speaker" + (line.who === "you" ? " you" : "");
     el("speakerRole").textContent = line.who === "you" ? "你的回答" : (c.cn || c.role || "");
     el("line").className = "line" + (line.who === "you" ? " you" : "");
-    el("line").classList.remove("blind");
-    if (el("blindBtn")) el("blindBtn").setAttribute("aria-pressed", "false");
     renderWords(line.text, line.who === "npc" ? line.words : null);
+    applyBlind(blindOn, true);
     if (el("practiceInput")) el("practiceInput").value = "";
     el("lineProgress").textContent = (idx+1) + " / " + s.lines.length;
     const done = (scene*16 + idx + 1) / 48 * 100;
@@ -643,7 +696,15 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
         }
       };
       rec.start(250);
-    }).catch(() => {});
+    }).catch(() => {
+      if (recordingOnly){
+        listening = false; recordingOnly = false; bgmDuckTo(false);
+        const mb = el("micBtn"); if (mb){ mb.classList.remove("listening"); mb.disabled = false; }
+        el("feedback").className = "feedback bad";
+        el("feedback").textContent = "无法访问麦克风。允许权限后重试，或直接输入文字提交。";
+        if (el("practiceInput")) el("practiceInput").focus();
+      }
+    });
   }
   function stopRecorder(){
     if (micRecorder){ try { if (micRecorder.state !== "inactive") micRecorder.stop(); } catch(e){} }
@@ -684,7 +745,45 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
     if (micCtrl){ try { micCtrl.stop(); } catch(e){} micCtrl = null; }
     bgmDuckTo(false);
     listening = false;
-    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; }
+    recordingOnly = false;
+    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; b.setAttribute("aria-label", "按住说话"); }
+  }
+  function startRecordOnly(){
+    const line = curLine();
+    if (!line) return;
+    if (!window.VoiceCheck || !VoiceCheck.recordingSupported()){
+      if (el("practiceInput")) el("practiceInput").focus();
+      el("feedback").className = "feedback bad";
+      el("feedback").textContent = "这台设备不能语音识别，也不能录音；直接用下面的输入框打英文，回车提交。";
+      toast("先用输入框练习，效果一样按句评分。");
+      return;
+    }
+    stopAudio();
+    bgmDuckTo(true);
+    listening = true;
+    recordingOnly = true;
+    micToken++;
+    const b = el("micBtn");
+    b.classList.add("listening");
+    b.setAttribute("aria-label", "结束录音");
+    el("feedback").className = "feedback";
+    el("feedback").textContent = "录音中……说完再点一次麦克风结束；可以先回放听自己的发音。";
+    el("live").textContent = "这台设备不支持自动转写，先录音回放，或在下面输入框提交文字。";
+    startRecorder(lineKey(line));
+  }
+  function finishRecordOnly(){
+    const line = curLine();
+    if (!line) return;
+    stopRecorder();
+    listening = false;
+    recordingOnly = false;
+    bgmDuckTo(false);
+    const b = el("micBtn");
+    b.classList.remove("listening");
+    b.setAttribute("aria-label", "按住说话");
+    el("feedback").className = "feedback ok";
+    el("feedback").textContent = "录音结束。正在回放你的声音；想评分就用下面的输入框提交文字。";
+    setTimeout(() => { if (started) playUserAnswer(line.text, line); }, 380);
   }
   function npcLineFor(line, at){
     if (line && line.who === "npc") return line;
@@ -750,20 +849,20 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
     applyVoiceResult(r, line);
   }
   function startMic(){
+    if (listening && recordingOnly){ finishRecordOnly(); return; }
     if (listening){ stopMic(); return; }
     const line = curLine();
     if (!line) return;
     stopAudio();
     if (!window.VoiceCheck || !VoiceCheck.supported()){
-      el("feedback").className = "feedback bad";
-      el("feedback").textContent = "这个浏览器不支持语音识别。用 Chrome / Edge 打开，或点“跳过”。";
+      startRecordOnly();
       return;
     }
     ensureCtx();
     bgmDuckTo(true);
     const token = ++micToken;
     listening = true;
-    startRecorder(lineKey(line));
+    recordingOnly = false;
     const b = el("micBtn"); b.classList.add("listening"); b.disabled = false;
     el("feedback").className = "feedback";
     el("feedback").textContent = "在听……说完停 1 秒会自动判分。";
@@ -776,7 +875,7 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
       },
       onResult: (r) => {
         if (token !== micToken) return;
-        listening = false; micCtrl = null;
+        listening = false; recordingOnly = false; micCtrl = null;
         stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening"); b.disabled = false;
@@ -784,12 +883,22 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
       },
       onError: (e) => {
         if (token !== micToken) return;
-        listening = false; micCtrl = null;
+        listening = false; recordingOnly = false; micCtrl = null;
         stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening");
+        const msg = {
+          "not-allowed": "麦克风被拒绝。点地址栏的锁图标允许麦克风，再点一次。",
+          "service-not-allowed": "浏览器禁用了语音服务。用 Chrome / Edge，或直接输入文字提交。",
+          "audio-capture": "没有找到麦克风。检查系统输入设备，或直接输入文字提交。",
+          "network": "语音识别服务没连上。换 Chrome / Edge，或直接输入文字提交。",
+          "no-speech": "没听到声音。靠近麦克风再说一次，或直接输入文字提交。",
+          "unsupported": "这台浏览器不支持语音识别，已切到录音/文字模式。"
+        }[e] || ("没听清（" + e + "）。再点一次麦克风，或直接输入文字提交。");
         el("feedback").className = "feedback bad";
-        el("feedback").textContent = e === "not-allowed" ? "麦克风被拒绝。允许权限后重试，或点“跳过”。" : "没听清（" + e + "）。再点一次麦克风。";
+        el("feedback").textContent = msg;
+        if (["network", "not-allowed", "audio-capture", "service-not-allowed"].indexOf(e) >= 0 && el("practiceInput")) el("practiceInput").focus();
+        if (window.VoiceCheck && !VoiceCheck.supported() && el("practiceInput")) el("practiceInput").focus();
       }
     });
     if (!micCtrl){ listening = false; b.classList.remove("listening"); }
@@ -945,7 +1054,53 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
   }
   bgm.addEventListener("ended", () => { if (bgmOn) playNextBgm(); });
 
-  /* ---------- end ---------- */
+  /* ---------- end / course picker ---------- */
+  function readDone(){
+    try { return JSON.parse(localStorage.getItem("me2d.done.v1") || "{}") || {}; } catch(e){ return {}; }
+  }
+  function markDone(){
+    try {
+      const done = readDone();
+      done[DATA.lesson] = { ts: Date.now(), pass: stats.pass, npc: stats.npc };
+      localStorage.setItem("me2d.done.v1", JSON.stringify(done));
+    } catch(e){}
+  }
+  function nextLessonInfo(){
+    if (!ALL_LESSONS.length) return null;
+    const at = ALL_LESSONS.findIndex(l => l.lesson === DATA.lesson);
+    if (at >= 0 && ALL_LESSONS[at + 1]) return ALL_LESSONS[at + 1];
+    const done = readDone();
+    return ALL_LESSONS.find(l => l.lesson !== DATA.lesson && !done[l.lesson]) || ALL_LESSONS[0];
+  }
+  function renderPicker(){
+    const grid = el("pickerGrid");
+    if (!grid) return;
+    const done = readDone();
+    grid.innerHTML = ALL_LESSONS.map((l) => {
+      const isDone = !!done[l.lesson];
+      const cur = l.lesson === DATA.lesson;
+      const state = cur ? "正在上" : (isDone ? "已完成" : "");
+      return '<a class="picker-item' + (isDone ? " done" : "") + '" href="' + esc(l.file) + '" data-lesson="' + esc(l.lesson) + '">' +
+        (state ? '<em class="pk-state">' + state + '</em>' : '') +
+        (l.cover ? '<img src="' + esc(l.cover) + '" alt="" loading="lazy" decoding="async">' : '') +
+        '<b>' + esc(l.lesson) + '</b><strong>' + esc(l.title) + '</strong>' +
+        '<span>' + (isDone ? "本机已完成 · 可以再走一遍" : "3 场景 · 24 轮 · 45 分钟") + '</span></a>';
+    }).join("");
+  }
+  function openPicker(){
+    renderPicker();
+    const p = el("lessonPicker");
+    if (!p) return;
+    p.classList.add("show");
+    p.setAttribute("aria-hidden", "false");
+    const b = el("pickerClose"); if (b) b.focus();
+  }
+  function closePicker(){
+    const p = el("lessonPicker");
+    if (!p) return;
+    p.classList.remove("show");
+    p.setAttribute("aria-hidden", "true");
+  }
   function finish(){
     stopAudio(); stopMic();
     el("statNpc").textContent = stats.npc;
@@ -954,6 +1109,18 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
     auto = false;
     el("autoBtn").classList.remove("on");
     el("autoBtn").textContent = "▶ 自动";
+    markDone();
+    const next = nextLessonInfo();
+    const btn = el("nextLessonBtn");
+    if (next && btn){
+      btn.dataset.href = next.file;
+      btn.textContent = "下一课 " + next.lesson + " →";
+      el("endNext").innerHTML = "下一课是 <b>" + esc(next.lesson) + " · " + esc(next.title) + "</b>；也可以点“自选课程”挑一节。";
+    } else if (btn){
+      btn.textContent = "回到 L01 →";
+      btn.dataset.href = "lesson01.html";
+      el("endNext").textContent = "12 节都走完了。可以回 L01 再走一遍，或自选课程复盘。";
+    }
     el("end").classList.add("show");
     el("nextBtn").disabled = true;
   }
@@ -978,9 +1145,8 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
   el("prevBtn").onclick = back;
   el("replayBtn").onclick = playLine;
   function toggleBlind(){
-    const on = el("line").classList.toggle("blind");
-    if (on && window.EnHance) window.EnHance.close();
-    if (el("blindBtn")) { el("blindBtn").setAttribute("aria-pressed", on ? "true" : "false"); el("blindBtn").textContent = on ? "显示字幕" : "盲听"; }
+    applyBlind(!blindOn);
+    toast(blindOn ? "全站盲听已开启：所有课都隐藏字幕" : "全站盲听已关闭：恢复字幕");
   }
   if (el("blindBtn")) el("blindBtn").onclick = toggleBlind;
   el("speaker").onclick = toggleBlind;
@@ -1035,6 +1201,12 @@ const DATA = {"id": "M01", "lesson": "L01", "title": "First Light on a Strange C
   el("tReset").onclick = () => resetTimer(45);
   el("againBtn").onclick = restart;
   el("closeEnd").onclick = () => el("end").classList.remove("show");
+  el("nextLessonBtn").onclick = (e) => { const h = e.currentTarget.dataset.href; if (h) location.href = h; };
+  el("pickLessonBtn").onclick = openPicker;
+  el("pickerClose").onclick = closePicker;
+  el("lessonPicker").onclick = (e) => { if (e.target === el("lessonPicker")) closePicker(); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePicker(); });
+  applyBlind(blindOn, true);
   document.addEventListener("keydown", (e) => {
     if (!started) { if (e.key === "Enter") start(); return; }
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;

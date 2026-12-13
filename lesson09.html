@@ -67,6 +67,10 @@ body.started .start{display:none}
 .loc p{font-size:11.5px;line-height:1.55;margin:0;color:rgba(255,255,255,.72)}
 .actor{position:absolute;left:clamp(2%,5vw,8%);bottom:10vh;height:min(60vh,680px);width:auto;z-index:6;pointer-events:none;filter:drop-shadow(0 30px 38px rgba(0,0,0,.45));transition:opacity .25s,transform .35s}
 .actor img{display:block;height:100%;width:auto;max-width:none;animation:actorIn .45s ease both}
+.actor-fallback{display:none;width:min(34vh,300px);height:min(46vh,420px);border-radius:22px 22px 0 0;background:linear-gradient(160deg,rgba(246,240,228,.96),rgba(215,196,164,.92));border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.35);place-items:center;align-content:center;gap:6px;color:#4A3D2C;text-align:center}
+.actor-fallback b{font:700 64px/1 Georgia,"Times New Roman",serif;color:#A94E38}
+.actor-fallback span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#6B5B45}
+.actor.no-img img{display:none}.actor.no-img .actor-fallback{display:grid}
 .actor.out{opacity:0;transform:translateY(10px)}
 @keyframes actorIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -152,6 +156,26 @@ body.drawer-open .drawer{transform:none}
 .end-actions{display:flex;gap:8px;flex-wrap:wrap}
 .end-actions button,.end-actions a{border:1px solid #D3C3A9;background:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;color:var(--ink)}
 .end-actions .primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.end-next{font-size:12px;line-height:1.65;color:#6B5B45;background:#EFE5D4;border:1px solid #E0D2B9;border-radius:10px;padding:9px 11px;margin:0 0 12px}
+.end-next b{color:var(--brick2)}
+.picker{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(5,10,8,.82);padding:16px}
+.picker.show{display:grid}
+.picker-card{width:min(920px,96vw);max-height:90vh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 18px}
+.picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.picker-head small{display:block;font-size:10px;letter-spacing:.16em;color:var(--brick);font-weight:900;text-transform:uppercase}
+.picker-head h3{font-family:var(--serif);font-size:28px;margin:3px 0 0}
+.picker-close{border:0;background:#E7DCC8;width:36px;height:36px;border-radius:50%;font-size:19px;cursor:pointer;color:var(--ink);flex:0 0 auto}
+.picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.picker-item{position:relative;display:block;border:1px solid #DCCCB2;background:#FFFDF7;border-radius:12px;padding:11px 12px 10px;text-decoration:none;color:var(--ink);min-height:96px}
+.picker-item:hover{border-color:var(--brick);transform:translateY(-1px)}
+.picker-item img{width:100%;height:58px;object-fit:cover;border-radius:7px;margin-bottom:7px;display:block;background:#E9DFCC}
+.picker-item b{display:block;font-size:11px;color:var(--brick);letter-spacing:.06em}
+.picker-item strong{display:block;font-family:var(--serif);font-size:15px;line-height:1.25;margin:1px 0 3px}
+.picker-item span{display:block;font-size:10.5px;line-height:1.4;color:#6B5B45}
+.picker-item .pk-state{position:absolute;right:9px;top:9px;font-size:9.5px;font-weight:900;background:#1F4A3A;color:#fff;border-radius:999px;padding:3px 7px}
+.picker-item.done .pk-state{background:#7FA38F}
+.picker-note{font-size:11.5px;line-height:1.6;color:#6B5B45;margin:12px 0 0}
+@media(max-width:700px){.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:18px 16px 14px}.picker-head h3{font-size:23px}}
 .toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,14px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.18);padding:9px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -214,7 +238,7 @@ body.drawer-open .drawer{transform:none}
 .practice-row button:hover{background:rgba(255,255,255,.2)}
 @media(max-width:600px){.practice-row input{font-size:11px;padding:6px 8px}.practice-row button{padding:6px 9px;font-size:11px}}
 </style>
-<link rel="stylesheet" href="en-hance.css?v=7">
+<link rel="stylesheet" href="en-hance.css?v=8">
 </head>
 <body>
 <div class="start" id="start">
@@ -255,7 +279,8 @@ body.drawer-open .drawer{transform:none}
     </section>
 
     <div class="actor" id="actor" style="--mx:50.0%;--my:51.19%;--mw:7.0%;--mh:2.94%">
-      <img id="actorImg" src="assets/chars/noor.webp" alt="Noor Haddad" onerror="this.style.visibility='hidden'">
+      <img id="actorImg" src="assets/chars/noor.webp" alt="Noor Haddad" onerror="this.closest('.actor').classList.add('no-img')">
+      <div class="actor-fallback" id="actorFallback" aria-hidden="true"><b id="actorInitial">W</b><span id="actorName">Wren</span></div>
     </div>
 
     <section class="dock" aria-label="当前台词与回答">
@@ -301,7 +326,16 @@ body.drawer-open .drawer{transform:none}
     <h2>三幕走完了。</h2>
     <p>你刚刚在三个真实场景里说了 24 轮英语。现在用 60 秒复述：你从哪里来、卡在哪、怎么解决、最后定下了什么。</p>
     <div class="end-stats"><div><b id="statNpc">0</b><span>NPC 句听完</span></div><div><b id="statPass">0</b><span>语音通过</span></div><div><b id="statTime">0:00</b><span>用时</span></div></div>
-    <div class="end-actions"><button class="primary" id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+    <div class="end-next" id="endNext">下一课会在这里出现；你也可以自己挑一节。</div>
+    <div class="end-actions"><button class="primary" id="nextLessonBtn" type="button">下一课 →</button><button id="pickLessonBtn" type="button">自选课程</button><button id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+  </div>
+</div>
+
+<div class="picker" id="lessonPicker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-hidden="true">
+  <div class="picker-card">
+    <div class="picker-head"><div><small>COURSE PICKER · 12 LESSONS</small><h3 id="pickerTitle">挑一节课</h3></div><button class="picker-close" id="pickerClose" type="button" aria-label="关闭课程选择">×</button></div>
+    <div class="picker-grid" id="pickerGrid"></div>
+    <p class="picker-note">点任意一节课直接进入；已完成课程会标“已完成”，当前课会标“正在上”。课程进度保存在本机浏览器。</p>
   </div>
 </div>
 
@@ -314,9 +348,9 @@ body.drawer-open .drawer{transform:none}
   <ol class="mp-list" id="mpList"></ol>
   <div class="mp-foot"><button type="button" id="mpPlay">▶ 播放</button><span>点曲目直接播放</span></div>
 </div>
-<script src="voice.js"></script>
-<script src="en-hance.js?v=7"></script>
-<script src="feedback.js?v=7"></script>
+<script src="voice.js?v=8"></script>
+<script src="en-hance.js?v=8"></script>
+<script src="feedback.js?v=8"></script>
 <script>
 const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme": "用一周改掉熬夜习惯：从校医室拿规则，到健身房抢名额，再去超市按预算换早餐", "setting": "a school clinic, then the gym downstairs, then a supermarket near the school", "cast": {"Noor Haddad": {"role": "Noor Haddad", "cn": "校医室", "img": "assets/chars/noor.webp", "bg": "assets/bg/M09S1.webp", "mx": 50.0, "my": 51.19, "mw": 7.0, "mh": 2.94}, "Gym Coach": {"role": "Gym Coach", "cn": "健身房", "img": "assets/chars/gymcoach.webp", "bg": "assets/bg/M09S2.webp", "mx": 50.0, "my": 42.0, "mw": 5.2, "mh": 2.4}, "Supermarket Assistant": {"role": "Supermarket Assistant", "cn": "超市", "img": "assets/chars/supermarket.webp", "bg": "assets/bg/M09S3.webp", "mx": 50.0, "my": 56.0, "mw": 7.0, "mh": 2.94}}, "scenes": [{"no": 1, "name": "The Rule on a Card", "short": "校医室", "place": "school clinic", "goal": "get a plan for the morning dizziness before the weekend", "obstacle": "the nurse will not hand out pills; she hands out rules and a card", "npc": "Noor Haddad", "bg": "assets/bg/M09S1.webp", "lines": [{"who": "npc", "text": "Sit down. You look worn out, and your face is grey.", "audio": "assets/audio/l09/s1_01.mp3", "words": [{"text": "Sit", "start": 0.102, "end": 0.349}, {"text": "down", "start": 0.376, "end": 0.779}, {"text": "You", "start": 1.875, "end": 2.018}, {"text": "look", "start": 2.031, "end": 2.214}, {"text": "worn", "start": 2.24, "end": 2.5}, {"text": "out", "start": 2.539, "end": 2.813}, {"text": "and", "start": 3.125, "end": 3.281}, {"text": "your", "start": 3.307, "end": 3.424}, {"text": "face", "start": 3.464, "end": 3.75}, {"text": "is", "start": 3.776, "end": 3.893}, {"text": "grey", "start": 3.906, "end": 4.219}]}, {"who": "you", "text": "I feel dizzy every morning, and I skip breakfast most days.", "variants": []}, {"who": "npc", "text": "How long has this been going on, and how often do you wake?", "audio": "assets/audio/l09/s1_02.mp3", "words": [{"text": "How", "start": 0.102, "end": 0.232}, {"text": "long", "start": 0.349, "end": 0.558}, {"text": "has", "start": 0.662, "end": 0.857}, {"text": "this", "start": 0.896, "end": 1.053}, {"text": "been", "start": 1.066, "end": 1.235}, {"text": "going", "start": 1.274, "end": 1.547}, {"text": "on", "start": 1.613, "end": 1.795}, {"text": "and", "start": 2.016, "end": 2.329}, {"text": "how", "start": 2.368, "end": 2.511}, {"text": "often", "start": 2.615, "end": 2.902}, {"text": "do", "start": 2.915, "end": 3.045}, {"text": "you", "start": 3.045, "end": 3.123}, {"text": "wake", "start": 3.136, "end": 3.461}]}, {"who": "you", "text": "Three weeks, and I wake up repeatedly around two in the morning.", "variants": []}, {"who": "npc", "text": "Any flu or fever? I need to examine you properly.", "audio": "assets/audio/l09/s1_03.mp3", "words": [{"text": "Any", "start": 0.102, "end": 0.336}, {"text": "flu", "start": 0.376, "end": 0.688}, {"text": "or", "start": 0.74, "end": 0.844}, {"text": "fever", "start": 0.922, "end": 1.313}, {"text": "I", "start": 2.396, "end": 2.422}, {"text": "need", "start": 2.552, "end": 2.786}, {"text": "to", "start": 2.8, "end": 2.943}, {"text": "examine", "start": 2.995, "end": 3.464}, {"text": "you", "start": 3.49, "end": 3.633}, {"text": "properly", "start": 3.646, "end": 4.102}]}, {"who": "you", "text": "No fever, but I feel stressed out before every test.", "variants": []}, {"who": "npc", "text": "Your pulse is fine. How many sugary drinks do you have daily?", "audio": "assets/audio/l09/s1_04.mp3", "words": [{"text": "Your", "start": 0.102, "end": 0.219}, {"text": "pulse", "start": 0.271, "end": 0.61}, {"text": "is", "start": 0.649, "end": 0.792}, {"text": "fine", "start": 0.818, "end": 1.222}, {"text": "How", "start": 2.305, "end": 2.435}, {"text": "many", "start": 2.526, "end": 2.76}, {"text": "sugary", "start": 2.8, "end": 3.164}, {"text": "drinks", "start": 3.216, "end": 3.529}, {"text": "do", "start": 3.594, "end": 3.75}, {"text": "you", "start": 3.75, "end": 3.854}, {"text": "have", "start": 3.88, "end": 4.023}, {"text": "daily", "start": 4.062, "end": 4.453}]}, {"who": "you", "text": "Two bottles, usually late, and a pill when my head hurts.", "variants": []}, {"who": "npc", "text": "That late sugar is a cue for your brain to stay awake.", "audio": "assets/audio/l09/s1_05.mp3", "words": [{"text": "That", "start": 0.102, "end": 0.297}, {"text": "late", "start": 0.336, "end": 0.584}, {"text": "sugar", "start": 0.623, "end": 1.014}, {"text": "is", "start": 1.118, "end": 1.313}, {"text": "a", "start": 1.313, "end": 1.417}, {"text": "cue", "start": 1.43, "end": 1.743}, {"text": "for", "start": 1.834, "end": 1.951}, {"text": "your", "start": 1.951, "end": 2.068}, {"text": "brain", "start": 2.094, "end": 2.433}, {"text": "to", "start": 2.472, "end": 2.615}, {"text": "stay", "start": 2.615, "end": 2.823}, {"text": "awake", "start": 2.915, "end": 3.266}]}, {"who": "you", "text": "So sugar keeps me awake, and I rely on it to study?", "variants": []}, {"who": "npc", "text": "Exactly. So no screens after ten thirty, and start straight away.", "audio": "assets/audio/l09/s1_06.mp3", "words": [{"text": "Exactly", "start": 0.102, "end": 0.727}, {"text": "So", "start": 1.797, "end": 2.018}, {"text": "no", "start": 2.083, "end": 2.24}, {"text": "screens", "start": 2.318, "end": 2.786}, {"text": "after", "start": 2.826, "end": 3.229}, {"text": "ten", "start": 3.229, "end": 3.464}, {"text": "thirty", "start": 3.542, "end": 3.997}, {"text": "and", "start": 4.245, "end": 4.505}, {"text": "start", "start": 4.583, "end": 4.935}, {"text": "straight", "start": 5.0, "end": 5.339}, {"text": "away", "start": 5.365, "end": 5.664}]}, {"who": "you", "text": "What if the light from my phone disturbs my roommate?", "variants": []}, {"who": "npc", "text": "Then read paper. Come back Monday at eight, before your first class.", "audio": "assets/audio/l09/s1_07.mp3", "words": [{"text": "Then", "start": 0.102, "end": 0.362}, {"text": "read", "start": 0.441, "end": 0.714}, {"text": "paper", "start": 0.805, "end": 1.196}, {"text": "Come", "start": 2.292, "end": 2.474}, {"text": "back", "start": 2.539, "end": 2.799}, {"text": "Monday", "start": 2.878, "end": 3.281}, {"text": "at", "start": 3.385, "end": 3.49}, {"text": "eight", "start": 3.555, "end": 3.854}, {"text": "before", "start": 4.154, "end": 4.544}, {"text": "your", "start": 4.57, "end": 4.688}, {"text": "first", "start": 4.74, "end": 5.091}, {"text": "class", "start": 5.169, "end": 5.534}]}, {"who": "you", "text": "Monday at eight, no screens after ten thirty. That is clear.", "variants": []}, {"who": "npc", "text": "One more thing: the gym plan starts Thursday at five, room twelve, twelve places.", "audio": "assets/audio/l09/s1_08.mp3", "words": [{"text": "One", "start": 0.102, "end": 0.336}, {"text": "more", "start": 0.389, "end": 0.597}, {"text": "thing", "start": 0.623, "end": 0.87}, {"text": "the", "start": 1.287, "end": 1.443}, {"text": "gym", "start": 1.456, "end": 1.691}, {"text": "plan", "start": 1.756, "end": 2.042}, {"text": "starts", "start": 2.12, "end": 2.524}, {"text": "Thursday", "start": 2.563, "end": 3.084}, {"text": "at", "start": 3.214, "end": 3.305}, {"text": "five", "start": 3.357, "end": 3.774}, {"text": "room", "start": 4.034, "end": 4.295}, {"text": "twelve", "start": 4.36, "end": 4.79}, {"text": "twelve", "start": 4.946, "end": 5.415}, {"text": "places", "start": 5.467, "end": 5.935}]}, {"who": "you", "text": "Is it free, or do I need a specialist's note?", "variants": []}]}, {"no": 2, "name": "Thirteen Names", "short": "健身房", "place": "gym room twelve", "goal": "take one of the twelve places on the sleep and movement plan", "obstacle": "the list is closed, because twelve names plus one extra already fill it", "npc": "Gym Coach", "bg": "assets/bg/M09S2.webp", "lines": [{"who": "npc", "text": "You are early. Is this your first time in room twelve?", "audio": "assets/audio/l09/s2_01.mp3", "words": [{"text": "You", "start": 0.102, "end": 0.349}, {"text": "are", "start": 0.362, "end": 0.545}, {"text": "early", "start": 0.571, "end": 1.066}, {"text": "Is", "start": 1.966, "end": 2.188}, {"text": "this", "start": 2.214, "end": 2.396}, {"text": "your", "start": 2.422, "end": 2.578}, {"text": "first", "start": 2.591, "end": 2.904}, {"text": "time", "start": 2.93, "end": 3.177}, {"text": "in", "start": 3.203, "end": 3.333}, {"text": "room", "start": 3.359, "end": 3.568}, {"text": "twelve", "start": 3.594, "end": 4.102}]}, {"who": "you", "text": "Yes, the nurse sent me, and I brought her card.", "variants": []}, {"who": "npc", "text": "Good. But the list is full: twelve names, and one extra.", "audio": "assets/audio/l09/s2_02.mp3", "words": [{"text": "Good", "start": 0.102, "end": 0.61}, {"text": "But", "start": 1.51, "end": 1.68}, {"text": "the", "start": 1.706, "end": 1.81}, {"text": "list", "start": 1.836, "end": 2.135}, {"text": "is", "start": 2.161, "end": 2.279}, {"text": "full", "start": 2.292, "end": 2.617}, {"text": "twelve", "start": 2.8, "end": 3.099}, {"text": "names", "start": 3.125, "end": 3.503}, {"text": "and", "start": 3.698, "end": 3.854}, {"text": "one", "start": 3.867, "end": 4.063}, {"text": "extra", "start": 4.089, "end": 4.531}]}, {"who": "you", "text": "She told me twelve places, so I thought I had one.", "variants": []}, {"who": "npc", "text": "Number twelve stopped coming, so I closed the list.", "audio": "assets/audio/l09/s2_03.mp3", "words": [{"text": "Number", "start": 0.102, "end": 0.493}, {"text": "twelve", "start": 0.506, "end": 0.792}, {"text": "stopped", "start": 0.818, "end": 1.144}, {"text": "coming", "start": 1.17, "end": 1.56}, {"text": "so", "start": 1.834, "end": 1.99}, {"text": "I", "start": 2.003, "end": 2.068}, {"text": "closed", "start": 2.094, "end": 2.472}, {"text": "the", "start": 2.498, "end": 2.589}, {"text": "list", "start": 2.602, "end": 3.006}]}, {"who": "you", "text": "Then put me on the waitlist for next week.", "variants": []}, {"who": "npc", "text": "Fine, but come twice a week, or you lose the place.", "audio": "assets/audio/l09/s2_04.mp3", "words": [{"text": "Fine", "start": 0.102, "end": 0.532}, {"text": "but", "start": 0.792, "end": 0.948}, {"text": "come", "start": 0.975, "end": 1.157}, {"text": "twice", "start": 1.183, "end": 1.469}, {"text": "a", "start": 1.495, "end": 1.573}, {"text": "week", "start": 1.599, "end": 1.886}, {"text": "or", "start": 2.081, "end": 2.198}, {"text": "you", "start": 2.224, "end": 2.342}, {"text": "lose", "start": 2.368, "end": 2.589}, {"text": "the", "start": 2.615, "end": 2.719}, {"text": "place", "start": 2.745, "end": 3.201}]}, {"who": "you", "text": "Tuesdays and Fridays work, because my classes end early.", "variants": []}, {"who": "npc", "text": "Good. Our plan will be composed of three parts: move, eat, sleep.", "audio": "assets/audio/l09/s2_05.mp3", "words": [{"text": "Good", "start": 0.102, "end": 0.61}, {"text": "Our", "start": 1.51, "end": 1.771}, {"text": "plan", "start": 1.784, "end": 2.057}, {"text": "will", "start": 2.07, "end": 2.174}, {"text": "be", "start": 2.201, "end": 2.318}, {"text": "composed", "start": 2.344, "end": 2.839}, {"text": "of", "start": 2.865, "end": 2.956}, {"text": "three", "start": 2.982, "end": 3.203}, {"text": "parts", "start": 3.216, "end": 3.62}, {"text": "move", "start": 3.789, "end": 4.128}, {"text": "eat", "start": 4.349, "end": 4.544}, {"text": "sleep", "start": 4.753, "end": 5.182}]}, {"who": "you", "text": "Which part will help most with falling asleep?", "variants": []}, {"who": "npc", "text": "Movement. Twenty minutes of physical work, then a slow walk.", "audio": "assets/audio/l09/s2_06.mp3", "words": [{"text": "Movement", "start": 0.102, "end": 0.935}, {"text": "Twenty", "start": 1.836, "end": 2.201}, {"text": "minutes", "start": 2.214, "end": 2.578}, {"text": "of", "start": 2.591, "end": 2.708}, {"text": "physical", "start": 2.734, "end": 3.203}, {"text": "work", "start": 3.229, "end": 3.555}, {"text": "then", "start": 3.724, "end": 3.893}, {"text": "a", "start": 3.919, "end": 3.984}, {"text": "slow", "start": 4.01, "end": 4.284}, {"text": "walk", "start": 4.297, "end": 4.714}]}, {"who": "you", "text": "Does the walk enhance my sleep, or just refresh my legs?", "variants": []}, {"who": "npc", "text": "Both. A small reward each week keeps the discipline going.", "audio": "assets/audio/l09/s2_07.mp3", "words": [{"text": "Both", "start": 0.102, "end": 0.636}, {"text": "A", "start": 1.536, "end": 1.667}, {"text": "small", "start": 1.68, "end": 2.018}, {"text": "reward", "start": 2.031, "end": 2.422}, {"text": "each", "start": 2.448, "end": 2.643}, {"text": "week", "start": 2.669, "end": 2.956}, {"text": "keeps", "start": 2.982, "end": 3.229}, {"text": "the", "start": 3.242, "end": 3.359}, {"text": "discipline", "start": 3.385, "end": 3.867}, {"text": "going", "start": 3.88, "end": 4.297}]}, {"who": "you", "text": "A reward sounds better than a pill, honestly.", "variants": []}, {"who": "npc", "text": "Then pick one small reward for Sunday, and tell me what it is.", "audio": "assets/audio/l09/s2_08.mp3", "words": [{"text": "Then", "start": 0.102, "end": 0.336}, {"text": "pick", "start": 0.362, "end": 0.571}, {"text": "one", "start": 0.597, "end": 0.818}, {"text": "small", "start": 0.831, "end": 1.144}, {"text": "reward", "start": 1.157, "end": 1.547}, {"text": "for", "start": 1.573, "end": 1.73}, {"text": "Sunday", "start": 1.756, "end": 2.198}, {"text": "and", "start": 2.342, "end": 2.472}, {"text": "tell", "start": 2.498, "end": 2.693}, {"text": "me", "start": 2.706, "end": 2.81}, {"text": "what", "start": 2.836, "end": 3.006}, {"text": "it", "start": 3.032, "end": 3.136}, {"text": "is", "start": 3.149, "end": 3.527}]}, {"who": "you", "text": "I'll choose a new water bottle, not a dessert.", "variants": []}]}, {"no": 3, "name": "Sunday Aisle Nine", "short": "超市", "place": "supermarket, nutrition aisle nine", "goal": "swap the sweet cereal for something cheaper that keeps you full", "obstacle": "the cheap cereal is sugary, and the nut bar costs more per gram", "npc": "Supermarket Assistant", "bg": "assets/bg/M09S3.webp", "lines": [{"who": "npc", "text": "This is the aisle I meant. Read the label before you decide.", "audio": "assets/audio/l09/s3_01.mp3", "words": [{"text": "This", "start": 0.1, "end": 0.35}, {"text": "is", "start": 0.362, "end": 0.463}, {"text": "the", "start": 0.475, "end": 0.6}, {"text": "aisle", "start": 0.613, "end": 0.925}, {"text": "I", "start": 0.938, "end": 1.012}, {"text": "meant", "start": 1.025, "end": 1.488}, {"text": "Read", "start": 2.35, "end": 2.6}, {"text": "the", "start": 2.612, "end": 2.712}, {"text": "label", "start": 2.725, "end": 3.075}, {"text": "before", "start": 3.087, "end": 3.438}, {"text": "you", "start": 3.45, "end": 3.562}, {"text": "decide", "start": 3.575, "end": 4.162}]}, {"who": "you", "text": "It says sugary on the front, but how much is inside?", "variants": []}, {"who": "npc", "text": "Nine grams a bowl. The nut bar has none, and it costs less.", "audio": "assets/audio/l09/s3_02.mp3", "words": [{"text": "Nine", "start": 0.1, "end": 0.412}, {"text": "grams", "start": 0.425, "end": 0.738}, {"text": "a", "start": 0.75, "end": 0.8}, {"text": "bowl", "start": 0.812, "end": 1.262}, {"text": "The", "start": 2.125, "end": 2.25}, {"text": "nut", "start": 2.263, "end": 2.487}, {"text": "bar", "start": 2.5, "end": 2.725}, {"text": "has", "start": 2.737, "end": 2.925}, {"text": "none", "start": 2.938, "end": 3.35}, {"text": "and", "start": 3.562, "end": 3.663}, {"text": "it", "start": 3.675, "end": 3.775}, {"text": "costs", "start": 3.788, "end": 4.188}, {"text": "less", "start": 4.2, "end": 4.725}]}, {"who": "you", "text": "The nut bar is cheaper, but will it keep me full?", "variants": []}, {"who": "npc", "text": "Yes, with yogurt. Now look behind you, at the escalator.", "audio": "assets/audio/l09/s3_03.mp3", "words": [{"text": "Yes", "start": 0.1, "end": 0.613}, {"text": "with", "start": 0.725, "end": 0.887}, {"text": "yogurt", "start": 0.9, "end": 1.45}, {"text": "Now", "start": 2.312, "end": 2.525}, {"text": "look", "start": 2.538, "end": 2.725}, {"text": "behind", "start": 2.737, "end": 3.138}, {"text": "you", "start": 3.15, "end": 3.4}, {"text": "at", "start": 3.55, "end": 3.675}, {"text": "the", "start": 3.688, "end": 3.763}, {"text": "escalator", "start": 3.775, "end": 4.55}]}, {"who": "you", "text": "Why are the cigarette and alcohol shelves near the escalator?", "variants": []}, {"who": "npc", "text": "Because the shop wants them seen. That is psychology, not health.", "audio": "assets/audio/l09/s3_04.mp3", "words": [{"text": "Because", "start": 0.1, "end": 0.438}, {"text": "the", "start": 0.45, "end": 0.537}, {"text": "shop", "start": 0.55, "end": 0.887}, {"text": "wants", "start": 0.9, "end": 1.15}, {"text": "them", "start": 1.163, "end": 1.312}, {"text": "seen", "start": 1.325, "end": 1.812}, {"text": "That", "start": 2.675, "end": 2.913}, {"text": "is", "start": 2.925, "end": 3.025}, {"text": "psychology", "start": 3.038, "end": 3.825}, {"text": "not", "start": 3.975, "end": 4.175}, {"text": "health", "start": 4.188, "end": 4.65}]}, {"who": "you", "text": "So the shop lets sugar dominate the whole aisle on purpose?", "variants": []}, {"who": "npc", "text": "Yes. And tobacco is still sold here, which I find negative.", "audio": "assets/audio/l09/s3_05.mp3", "words": [{"text": "Yes", "start": 0.1, "end": 0.7}, {"text": "And", "start": 1.562, "end": 1.725}, {"text": "tobacco", "start": 1.738, "end": 2.212}, {"text": "is", "start": 2.225, "end": 2.337}, {"text": "still", "start": 2.35, "end": 2.562}, {"text": "sold", "start": 2.575, "end": 2.85}, {"text": "here", "start": 2.862, "end": 3.15}, {"text": "which", "start": 3.35, "end": 3.513}, {"text": "I", "start": 3.525, "end": 3.587}, {"text": "find", "start": 3.6, "end": 3.875}, {"text": "negative", "start": 3.888, "end": 4.487}]}, {"who": "you", "text": "I will take the nut bar and delete the sweet drinks.", "variants": []}, {"who": "npc", "text": "Good. The three-for-two offer ends Sunday, so decide tonight.", "audio": "assets/audio/l09/s3_06.mp3", "words": [{"text": "Good", "start": 0.1, "end": 0.55}, {"text": "The", "start": 1.413, "end": 1.55}, {"text": "three-for-two", "start": 1.562, "end": 2.138}, {"text": "offer", "start": 2.15, "end": 2.475}, {"text": "ends", "start": 2.487, "end": 2.663}, {"text": "Sunday", "start": 2.675, "end": 3.175}, {"text": "so", "start": 3.288, "end": 3.462}, {"text": "decide", "start": 3.475, "end": 3.85}, {"text": "tonight", "start": 3.862, "end": 4.375}]}, {"who": "you", "text": "Then I will decide on the nut bar before Sunday.", "variants": []}, {"who": "npc", "text": "And see the dentist, because sugary drinks leave marks.", "audio": "assets/audio/l09/s3_07.mp3", "words": [{"text": "And", "start": 0.1, "end": 0.287}, {"text": "see", "start": 0.3, "end": 0.45}, {"text": "the", "start": 0.463, "end": 0.562}, {"text": "dentist", "start": 0.575, "end": 1.188}, {"text": "because", "start": 1.288, "end": 1.587}, {"text": "sugary", "start": 1.6, "end": 2.0}, {"text": "drinks", "start": 2.013, "end": 2.337}, {"text": "leave", "start": 2.35, "end": 2.513}, {"text": "marks", "start": 2.525, "end": 3.1}]}, {"who": "you", "text": "I have not seen a dentist in two years, actually.", "variants": []}, {"who": "npc", "text": "And cut the sugary drinks to one a week, starting tomorrow.", "audio": "assets/audio/l09/s3_08.mp3", "words": [{"text": "And", "start": 0.1, "end": 0.275}, {"text": "cut", "start": 0.287, "end": 0.475}, {"text": "the", "start": 0.487, "end": 0.562}, {"text": "sugary", "start": 0.575, "end": 0.975}, {"text": "drinks", "start": 0.988, "end": 1.275}, {"text": "to", "start": 1.288, "end": 1.375}, {"text": "one", "start": 1.387, "end": 1.55}, {"text": "a", "start": 1.562, "end": 1.613}, {"text": "week", "start": 1.625, "end": 1.988}, {"text": "starting", "start": 2.138, "end": 2.513}, {"text": "tomorrow", "start": 2.525, "end": 3.138}]}, {"who": "you", "text": "One a week, and water with meals after that.", "variants": []}]}], "words": [{"word": "alcohol", "pos": "n.", "zh": "酒；酒精", "core": true}, {"word": "cue", "pos": "n.; vt.", "zh": "提示；暗示；信号；给（某人）暗示（或提示）", "core": true}, {"word": "discipline", "pos": "n.; vt.", "zh": "自制力；纪律；学科；自我控制；管教；处罚", "core": true}, {"word": "dizzy", "pos": "adj.", "zh": "头晕目眩的", "core": true}, {"word": "examine", "pos": "vt.", "zh": "（仔细）检查；审查；测验", "core": true}, {"word": "negative", "pos": "adj.", "zh": "消极的；有害的；否定的", "core": true}, {"word": "physical", "pos": "adj.", "zh": "身体的；客观存在的；物理学的", "core": true}, {"word": "rely on", "pos": "", "zh": "依赖；依靠；信赖", "core": true}, {"word": "reward", "pos": "n.; vt.", "zh": "回报；奖励；报酬；奖励；奖赏；给以报酬", "core": true}, {"word": "sugary", "pos": "adj.", "zh": "含糖的；甜的", "core": true}, {"word": "tobacco", "pos": "n.", "zh": "烟草；烟叶", "core": true}, {"word": "worn out", "pos": "", "zh": "筋疲力尽的；疲惫的", "core": true}, {"word": "absorb", "pos": "vt.", "zh": "吸引全部注意力；吸收", "core": false}, {"word": "abuse", "pos": "n.; vt.", "zh": "滥用；虐待；辱骂；滥用；虐待；辱骂", "core": false}], "bgm": [{"src": "assets/audio/bgm/01_focus_piano.mp3", "title": "专注 · 钢琴"}, {"src": "assets/audio/bgm/02_focus_guitar.mp3", "title": "专注 · 吉他"}, {"src": "assets/audio/bgm/03_focus_strings.mp3", "title": "专注 · 弦乐"}, {"src": "assets/audio/bgm/04_melancholy_piano.mp3", "title": "淡悲 · 钢琴"}, {"src": "assets/audio/bgm/05_melancholy_guitar.mp3", "title": "淡悲 · 吉他"}, {"src": "assets/audio/bgm/06_melancholy_ensemble.mp3", "title": "淡悲 · 合奏"}, {"src": "assets/audio/bgm/07_melancholy_strings.mp3", "title": "淡悲 · 弦乐"}]};
 (function(){
@@ -328,6 +362,7 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
     .filter(t => t && (typeof t === "string" ? t : t.src))
     .map(t => typeof t === "string" ? {src:t, title:""} : t);
   const BGM_VOL = 0.07, BGM_DUCK = 0.028;
+  const ALL_LESSONS = [{"lesson": "L01", "title": "First Light on a Strange Campus", "file": "lesson01.html", "cover": "assets/bg/M01S1.webp"}, {"lesson": "L02", "title": "Two Clubs, One Thursday", "file": "lesson02.html", "cover": "assets/bg/M02S1.webp"}, {"lesson": "L03", "title": "The Body Keeps Score", "file": "lesson03.html", "cover": "assets/bg/M03S1.webp"}, {"lesson": "L04", "title": "Rehearsal Room Roulette", "file": "lesson04.html", "cover": "assets/bg/M04S1.webp"}, {"lesson": "L05", "title": "Borrowed Tongues", "file": "lesson05.html", "cover": "assets/bg/M05S1.webp"}, {"lesson": "L06", "title": "The Silence Between Gestures", "file": "lesson06.html", "cover": "assets/bg/M06S1.webp"}, {"lesson": "L07", "title": "The Price of Everything", "file": "lesson07.html", "cover": "assets/bg/M07S1.webp"}, {"lesson": "L08", "title": "Salt, Smoke and Stories", "file": "lesson08.html", "cover": "assets/bg/M08S1.webp"}, {"lesson": "L09", "title": "Sleep Is a Skill", "file": "lesson09.html", "cover": "assets/bg/M09S1.webp"}, {"lesson": "L10", "title": "The First Sixty Seconds", "file": "lesson10.html", "cover": "assets/bg/M10S1.webp"}, {"lesson": "L11", "title": "Signal Lost", "file": "lesson11.html", "cover": "assets/bg/M11S1.webp"}, {"lesson": "L12", "title": "Ask the Exhibit", "file": "lesson12.html", "cover": "assets/bg/M12S1.webp"}];
   bgm.removeAttribute("loop");
   bgm.volume = BGM_VOL;
   let bgmOrder = [], bgmPos = 0, bgmCurrent = -1, bgmDuck = false;
@@ -337,7 +372,9 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
   let scene = 0, idx = 0, started = false, auto = false, bgmOn = false;
   let audio = null, audioCtx = null, analyser = null, source = null, dataArr = null;
   let raf = 0, mouthOpen = 0, pulseUntil = 0, lastWord = -1;
-  let micCtrl = null, micToken = 0, listening = false;
+  let micCtrl = null, micToken = 0, listening = false, recordingOnly = false;
+  let blindOn = false;
+  try { blindOn = localStorage.getItem("me2d.blindAll") === "1"; } catch(e){}
   let autoTimer = 0, speakSeq = 0;
   let useUserVoice = localStorage.getItem("me2d.useUserVoice") !== "0";
   let micRecorder = null, micStream = null, micChunks = [], micRecKey = "";
@@ -545,12 +582,29 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
     actor.style.setProperty("--mw", c.mw + "%");
     actor.style.setProperty("--mh", c.mh + "%");
     const img = el("actorImg");
+    if (el("actorInitial")) el("actorInitial").textContent = String(s.npc || "?").charAt(0).toUpperCase();
+    if (el("actorName")) el("actorName").textContent = s.npc || "";
     if (img.getAttribute("src") !== c.img){
       actor.classList.add("out");
+      actor.classList.remove("no-img");
       setTimeout(()=>{ img.src = c.img; img.alt = s.npc; actor.classList.remove("out"); }, 150);
     }
   }
 
+  function applyBlind(on, quiet){
+    blindOn = !!on;
+    const line = el("line");
+    if (line) line.classList.toggle("blind", blindOn);
+    const b = el("blindBtn");
+    if (b){
+      b.setAttribute("aria-pressed", blindOn ? "true" : "false");
+      b.textContent = blindOn ? "显示字幕" : "盲听";
+      b.title = blindOn ? "全站盲听已开：所有课都隐藏字幕" : "隐藏字幕，只靠听；全站所有课联动";
+      b.classList.toggle("on", blindOn);
+    }
+    if (blindOn && window.EnHance) window.EnHance.close();
+    if (!quiet){ try { localStorage.setItem("me2d.blindAll", blindOn ? "1" : "0"); } catch(e){} }
+  }
   function renderLine(autoplay){
     const s = curScene(), line = curLine(), c = castFor(s);
     window.__me2dLine = { line: line, lessonId: DATA.lesson, lessonTitle: DATA.title, scene: scene + 1, index: idx };
@@ -560,9 +614,8 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
     el("speaker").className = "speaker" + (line.who === "you" ? " you" : "");
     el("speakerRole").textContent = line.who === "you" ? "你的回答" : (c.cn || c.role || "");
     el("line").className = "line" + (line.who === "you" ? " you" : "");
-    el("line").classList.remove("blind");
-    if (el("blindBtn")) el("blindBtn").setAttribute("aria-pressed", "false");
     renderWords(line.text, line.who === "npc" ? line.words : null);
+    applyBlind(blindOn, true);
     if (el("practiceInput")) el("practiceInput").value = "";
     el("lineProgress").textContent = (idx+1) + " / " + s.lines.length;
     const done = (scene*16 + idx + 1) / 48 * 100;
@@ -643,7 +696,15 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
         }
       };
       rec.start(250);
-    }).catch(() => {});
+    }).catch(() => {
+      if (recordingOnly){
+        listening = false; recordingOnly = false; bgmDuckTo(false);
+        const mb = el("micBtn"); if (mb){ mb.classList.remove("listening"); mb.disabled = false; }
+        el("feedback").className = "feedback bad";
+        el("feedback").textContent = "无法访问麦克风。允许权限后重试，或直接输入文字提交。";
+        if (el("practiceInput")) el("practiceInput").focus();
+      }
+    });
   }
   function stopRecorder(){
     if (micRecorder){ try { if (micRecorder.state !== "inactive") micRecorder.stop(); } catch(e){} }
@@ -684,7 +745,45 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
     if (micCtrl){ try { micCtrl.stop(); } catch(e){} micCtrl = null; }
     bgmDuckTo(false);
     listening = false;
-    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; }
+    recordingOnly = false;
+    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; b.setAttribute("aria-label", "按住说话"); }
+  }
+  function startRecordOnly(){
+    const line = curLine();
+    if (!line) return;
+    if (!window.VoiceCheck || !VoiceCheck.recordingSupported()){
+      if (el("practiceInput")) el("practiceInput").focus();
+      el("feedback").className = "feedback bad";
+      el("feedback").textContent = "这台设备不能语音识别，也不能录音；直接用下面的输入框打英文，回车提交。";
+      toast("先用输入框练习，效果一样按句评分。");
+      return;
+    }
+    stopAudio();
+    bgmDuckTo(true);
+    listening = true;
+    recordingOnly = true;
+    micToken++;
+    const b = el("micBtn");
+    b.classList.add("listening");
+    b.setAttribute("aria-label", "结束录音");
+    el("feedback").className = "feedback";
+    el("feedback").textContent = "录音中……说完再点一次麦克风结束；可以先回放听自己的发音。";
+    el("live").textContent = "这台设备不支持自动转写，先录音回放，或在下面输入框提交文字。";
+    startRecorder(lineKey(line));
+  }
+  function finishRecordOnly(){
+    const line = curLine();
+    if (!line) return;
+    stopRecorder();
+    listening = false;
+    recordingOnly = false;
+    bgmDuckTo(false);
+    const b = el("micBtn");
+    b.classList.remove("listening");
+    b.setAttribute("aria-label", "按住说话");
+    el("feedback").className = "feedback ok";
+    el("feedback").textContent = "录音结束。正在回放你的声音；想评分就用下面的输入框提交文字。";
+    setTimeout(() => { if (started) playUserAnswer(line.text, line); }, 380);
   }
   function npcLineFor(line, at){
     if (line && line.who === "npc") return line;
@@ -750,20 +849,20 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
     applyVoiceResult(r, line);
   }
   function startMic(){
+    if (listening && recordingOnly){ finishRecordOnly(); return; }
     if (listening){ stopMic(); return; }
     const line = curLine();
     if (!line) return;
     stopAudio();
     if (!window.VoiceCheck || !VoiceCheck.supported()){
-      el("feedback").className = "feedback bad";
-      el("feedback").textContent = "这个浏览器不支持语音识别。用 Chrome / Edge 打开，或点“跳过”。";
+      startRecordOnly();
       return;
     }
     ensureCtx();
     bgmDuckTo(true);
     const token = ++micToken;
     listening = true;
-    startRecorder(lineKey(line));
+    recordingOnly = false;
     const b = el("micBtn"); b.classList.add("listening"); b.disabled = false;
     el("feedback").className = "feedback";
     el("feedback").textContent = "在听……说完停 1 秒会自动判分。";
@@ -776,7 +875,7 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
       },
       onResult: (r) => {
         if (token !== micToken) return;
-        listening = false; micCtrl = null;
+        listening = false; recordingOnly = false; micCtrl = null;
         stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening"); b.disabled = false;
@@ -784,12 +883,22 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
       },
       onError: (e) => {
         if (token !== micToken) return;
-        listening = false; micCtrl = null;
+        listening = false; recordingOnly = false; micCtrl = null;
         stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening");
+        const msg = {
+          "not-allowed": "麦克风被拒绝。点地址栏的锁图标允许麦克风，再点一次。",
+          "service-not-allowed": "浏览器禁用了语音服务。用 Chrome / Edge，或直接输入文字提交。",
+          "audio-capture": "没有找到麦克风。检查系统输入设备，或直接输入文字提交。",
+          "network": "语音识别服务没连上。换 Chrome / Edge，或直接输入文字提交。",
+          "no-speech": "没听到声音。靠近麦克风再说一次，或直接输入文字提交。",
+          "unsupported": "这台浏览器不支持语音识别，已切到录音/文字模式。"
+        }[e] || ("没听清（" + e + "）。再点一次麦克风，或直接输入文字提交。");
         el("feedback").className = "feedback bad";
-        el("feedback").textContent = e === "not-allowed" ? "麦克风被拒绝。允许权限后重试，或点“跳过”。" : "没听清（" + e + "）。再点一次麦克风。";
+        el("feedback").textContent = msg;
+        if (["network", "not-allowed", "audio-capture", "service-not-allowed"].indexOf(e) >= 0 && el("practiceInput")) el("practiceInput").focus();
+        if (window.VoiceCheck && !VoiceCheck.supported() && el("practiceInput")) el("practiceInput").focus();
       }
     });
     if (!micCtrl){ listening = false; b.classList.remove("listening"); }
@@ -945,7 +1054,53 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
   }
   bgm.addEventListener("ended", () => { if (bgmOn) playNextBgm(); });
 
-  /* ---------- end ---------- */
+  /* ---------- end / course picker ---------- */
+  function readDone(){
+    try { return JSON.parse(localStorage.getItem("me2d.done.v1") || "{}") || {}; } catch(e){ return {}; }
+  }
+  function markDone(){
+    try {
+      const done = readDone();
+      done[DATA.lesson] = { ts: Date.now(), pass: stats.pass, npc: stats.npc };
+      localStorage.setItem("me2d.done.v1", JSON.stringify(done));
+    } catch(e){}
+  }
+  function nextLessonInfo(){
+    if (!ALL_LESSONS.length) return null;
+    const at = ALL_LESSONS.findIndex(l => l.lesson === DATA.lesson);
+    if (at >= 0 && ALL_LESSONS[at + 1]) return ALL_LESSONS[at + 1];
+    const done = readDone();
+    return ALL_LESSONS.find(l => l.lesson !== DATA.lesson && !done[l.lesson]) || ALL_LESSONS[0];
+  }
+  function renderPicker(){
+    const grid = el("pickerGrid");
+    if (!grid) return;
+    const done = readDone();
+    grid.innerHTML = ALL_LESSONS.map((l) => {
+      const isDone = !!done[l.lesson];
+      const cur = l.lesson === DATA.lesson;
+      const state = cur ? "正在上" : (isDone ? "已完成" : "");
+      return '<a class="picker-item' + (isDone ? " done" : "") + '" href="' + esc(l.file) + '" data-lesson="' + esc(l.lesson) + '">' +
+        (state ? '<em class="pk-state">' + state + '</em>' : '') +
+        (l.cover ? '<img src="' + esc(l.cover) + '" alt="" loading="lazy" decoding="async">' : '') +
+        '<b>' + esc(l.lesson) + '</b><strong>' + esc(l.title) + '</strong>' +
+        '<span>' + (isDone ? "本机已完成 · 可以再走一遍" : "3 场景 · 24 轮 · 45 分钟") + '</span></a>';
+    }).join("");
+  }
+  function openPicker(){
+    renderPicker();
+    const p = el("lessonPicker");
+    if (!p) return;
+    p.classList.add("show");
+    p.setAttribute("aria-hidden", "false");
+    const b = el("pickerClose"); if (b) b.focus();
+  }
+  function closePicker(){
+    const p = el("lessonPicker");
+    if (!p) return;
+    p.classList.remove("show");
+    p.setAttribute("aria-hidden", "true");
+  }
   function finish(){
     stopAudio(); stopMic();
     el("statNpc").textContent = stats.npc;
@@ -954,6 +1109,18 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
     auto = false;
     el("autoBtn").classList.remove("on");
     el("autoBtn").textContent = "▶ 自动";
+    markDone();
+    const next = nextLessonInfo();
+    const btn = el("nextLessonBtn");
+    if (next && btn){
+      btn.dataset.href = next.file;
+      btn.textContent = "下一课 " + next.lesson + " →";
+      el("endNext").innerHTML = "下一课是 <b>" + esc(next.lesson) + " · " + esc(next.title) + "</b>；也可以点“自选课程”挑一节。";
+    } else if (btn){
+      btn.textContent = "回到 L01 →";
+      btn.dataset.href = "lesson01.html";
+      el("endNext").textContent = "12 节都走完了。可以回 L01 再走一遍，或自选课程复盘。";
+    }
     el("end").classList.add("show");
     el("nextBtn").disabled = true;
   }
@@ -978,9 +1145,8 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
   el("prevBtn").onclick = back;
   el("replayBtn").onclick = playLine;
   function toggleBlind(){
-    const on = el("line").classList.toggle("blind");
-    if (on && window.EnHance) window.EnHance.close();
-    if (el("blindBtn")) { el("blindBtn").setAttribute("aria-pressed", on ? "true" : "false"); el("blindBtn").textContent = on ? "显示字幕" : "盲听"; }
+    applyBlind(!blindOn);
+    toast(blindOn ? "全站盲听已开启：所有课都隐藏字幕" : "全站盲听已关闭：恢复字幕");
   }
   if (el("blindBtn")) el("blindBtn").onclick = toggleBlind;
   el("speaker").onclick = toggleBlind;
@@ -1035,6 +1201,12 @@ const DATA = {"id": "M09", "lesson": "L09", "title": "Sleep Is a Skill", "theme"
   el("tReset").onclick = () => resetTimer(45);
   el("againBtn").onclick = restart;
   el("closeEnd").onclick = () => el("end").classList.remove("show");
+  el("nextLessonBtn").onclick = (e) => { const h = e.currentTarget.dataset.href; if (h) location.href = h; };
+  el("pickLessonBtn").onclick = openPicker;
+  el("pickerClose").onclick = closePicker;
+  el("lessonPicker").onclick = (e) => { if (e.target === el("lessonPicker")) closePicker(); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePicker(); });
+  applyBlind(blindOn, true);
   document.addEventListener("keydown", (e) => {
     if (!started) { if (e.key === "Enter") start(); return; }
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;

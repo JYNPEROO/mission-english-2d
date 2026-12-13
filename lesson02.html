@@ -67,6 +67,10 @@ body.started .start{display:none}
 .loc p{font-size:11.5px;line-height:1.55;margin:0;color:rgba(255,255,255,.72)}
 .actor{position:absolute;left:clamp(2%,5vw,8%);bottom:10vh;height:min(60vh,680px);width:auto;z-index:6;pointer-events:none;filter:drop-shadow(0 30px 38px rgba(0,0,0,.45));transition:opacity .25s,transform .35s}
 .actor img{display:block;height:100%;width:auto;max-width:none;animation:actorIn .45s ease both}
+.actor-fallback{display:none;width:min(34vh,300px);height:min(46vh,420px);border-radius:22px 22px 0 0;background:linear-gradient(160deg,rgba(246,240,228,.96),rgba(215,196,164,.92));border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.35);place-items:center;align-content:center;gap:6px;color:#4A3D2C;text-align:center}
+.actor-fallback b{font:700 64px/1 Georgia,"Times New Roman",serif;color:#A94E38}
+.actor-fallback span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#6B5B45}
+.actor.no-img img{display:none}.actor.no-img .actor-fallback{display:grid}
 .actor.out{opacity:0;transform:translateY(10px)}
 @keyframes actorIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -152,6 +156,26 @@ body.drawer-open .drawer{transform:none}
 .end-actions{display:flex;gap:8px;flex-wrap:wrap}
 .end-actions button,.end-actions a{border:1px solid #D3C3A9;background:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;color:var(--ink)}
 .end-actions .primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.end-next{font-size:12px;line-height:1.65;color:#6B5B45;background:#EFE5D4;border:1px solid #E0D2B9;border-radius:10px;padding:9px 11px;margin:0 0 12px}
+.end-next b{color:var(--brick2)}
+.picker{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(5,10,8,.82);padding:16px}
+.picker.show{display:grid}
+.picker-card{width:min(920px,96vw);max-height:90vh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 18px}
+.picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.picker-head small{display:block;font-size:10px;letter-spacing:.16em;color:var(--brick);font-weight:900;text-transform:uppercase}
+.picker-head h3{font-family:var(--serif);font-size:28px;margin:3px 0 0}
+.picker-close{border:0;background:#E7DCC8;width:36px;height:36px;border-radius:50%;font-size:19px;cursor:pointer;color:var(--ink);flex:0 0 auto}
+.picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.picker-item{position:relative;display:block;border:1px solid #DCCCB2;background:#FFFDF7;border-radius:12px;padding:11px 12px 10px;text-decoration:none;color:var(--ink);min-height:96px}
+.picker-item:hover{border-color:var(--brick);transform:translateY(-1px)}
+.picker-item img{width:100%;height:58px;object-fit:cover;border-radius:7px;margin-bottom:7px;display:block;background:#E9DFCC}
+.picker-item b{display:block;font-size:11px;color:var(--brick);letter-spacing:.06em}
+.picker-item strong{display:block;font-family:var(--serif);font-size:15px;line-height:1.25;margin:1px 0 3px}
+.picker-item span{display:block;font-size:10.5px;line-height:1.4;color:#6B5B45}
+.picker-item .pk-state{position:absolute;right:9px;top:9px;font-size:9.5px;font-weight:900;background:#1F4A3A;color:#fff;border-radius:999px;padding:3px 7px}
+.picker-item.done .pk-state{background:#7FA38F}
+.picker-note{font-size:11.5px;line-height:1.6;color:#6B5B45;margin:12px 0 0}
+@media(max-width:700px){.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:18px 16px 14px}.picker-head h3{font-size:23px}}
 .toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,14px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.18);padding:9px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -214,7 +238,7 @@ body.drawer-open .drawer{transform:none}
 .practice-row button:hover{background:rgba(255,255,255,.2)}
 @media(max-width:600px){.practice-row input{font-size:11px;padding:6px 8px}.practice-row button{padding:6px 9px;font-size:11px}}
 </style>
-<link rel="stylesheet" href="en-hance.css?v=7">
+<link rel="stylesheet" href="en-hance.css?v=8">
 </head>
 <body>
 <div class="start" id="start">
@@ -255,7 +279,8 @@ body.drawer-open .drawer{transform:none}
     </section>
 
     <div class="actor" id="actor" style="--mx:50.0%;--my:56.0%;--mw:7.0%;--mh:2.94%">
-      <img id="actorImg" src="assets/chars/dilan.webp?v=fix20261213" alt="Dilan Ross" onerror="this.style.visibility='hidden'">
+      <img id="actorImg" src="assets/chars/dilan.webp?v=fix20261213" alt="Dilan Ross" onerror="this.closest('.actor').classList.add('no-img')">
+      <div class="actor-fallback" id="actorFallback" aria-hidden="true"><b id="actorInitial">W</b><span id="actorName">Wren</span></div>
     </div>
 
     <section class="dock" aria-label="当前台词与回答">
@@ -301,7 +326,16 @@ body.drawer-open .drawer{transform:none}
     <h2>三幕走完了。</h2>
     <p>你刚刚在三个真实场景里说了 24 轮英语。现在用 60 秒复述：你从哪里来、卡在哪、怎么解决、最后定下了什么。</p>
     <div class="end-stats"><div><b id="statNpc">0</b><span>NPC 句听完</span></div><div><b id="statPass">0</b><span>语音通过</span></div><div><b id="statTime">0:00</b><span>用时</span></div></div>
-    <div class="end-actions"><button class="primary" id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+    <div class="end-next" id="endNext">下一课会在这里出现；你也可以自己挑一节。</div>
+    <div class="end-actions"><button class="primary" id="nextLessonBtn" type="button">下一课 →</button><button id="pickLessonBtn" type="button">自选课程</button><button id="againBtn" type="button">再走一遍</button><a href="index.html">回课程目录</a><button id="closeEnd" type="button">留在这里</button></div>
+  </div>
+</div>
+
+<div class="picker" id="lessonPicker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-hidden="true">
+  <div class="picker-card">
+    <div class="picker-head"><div><small>COURSE PICKER · 12 LESSONS</small><h3 id="pickerTitle">挑一节课</h3></div><button class="picker-close" id="pickerClose" type="button" aria-label="关闭课程选择">×</button></div>
+    <div class="picker-grid" id="pickerGrid"></div>
+    <p class="picker-note">点任意一节课直接进入；已完成课程会标“已完成”，当前课会标“正在上”。课程进度保存在本机浏览器。</p>
   </div>
 </div>
 
@@ -314,9 +348,9 @@ body.drawer-open .drawer{transform:none}
   <ol class="mp-list" id="mpList"></ol>
   <div class="mp-foot"><button type="button" id="mpPlay">▶ 播放</button><span>点曲目直接播放</span></div>
 </div>
-<script src="voice.js"></script>
-<script src="en-hance.js?v=7"></script>
-<script src="feedback.js?v=7"></script>
+<script src="voice.js?v=8"></script>
+<script src="en-hance.js?v=8"></script>
+<script src="feedback.js?v=8"></script>
 <script>
 const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", "theme": "在同一个周四报名合唱团和机器人社，并在截止前把时间表谈成", "setting": "Elmfield High, last Thursday of September, 4:40 p.m.", "cast": {"Dilan Ross": {"role": "Dilan Ross", "cn": "社团展", "img": "assets/chars/dilan.webp?v=fix20261213", "bg": "assets/bg/M02S1.webp", "mx": 50.0, "my": 56.0, "mw": 7.0, "mh": 2.94}, "Key Desk Clerk": {"role": "Key Desk Clerk", "cn": "钥匙台", "img": "assets/chars/keyclerk.webp?v=fix20261213", "bg": "assets/bg/M02S2.webp", "mx": 50.0, "my": 51.88, "mw": 6.7, "mh": 2.81}, "Sports Office Clerk": {"role": "Sports Office Clerk", "cn": "球场办公室", "img": "assets/chars/sportsclerk.webp?v=fix20261213", "bg": "assets/bg/M02S3.webp", "mx": 50.0, "my": 42.0, "mw": 5.2, "mh": 2.4}}, "scenes": [{"no": 1, "name": "The Table With Two Lists", "short": "社团展", "place": "club fair, east hall", "goal": "sign up for a Thursday club before the five o'clock deadline", "obstacle": "the printed form is full of template placeholders, and only one Thursday club is allowed", "npc": "Dilan Ross", "bg": "assets/bg/M02S1.webp", "lines": [{"who": "npc", "text": "You are late, freshman. The sign-up table closes at five.", "audio": "assets/audio/l02/s1_01.mp3", "words": [{"text": "You", "start": 0.1, "end": 0.237}, {"text": "are", "start": 0.312, "end": 0.512}, {"text": "late", "start": 0.525, "end": 0.925}, {"text": "freshman", "start": 1.025, "end": 1.688}, {"text": "The", "start": 2.562, "end": 2.663}, {"text": "sign-up", "start": 2.663, "end": 3.2}, {"text": "table", "start": 3.225, "end": 3.562}, {"text": "closes", "start": 3.562, "end": 4.1}, {"text": "at", "start": 4.175, "end": 4.4}, {"text": "five", "start": 4.4, "end": 4.787}]}, {"who": "you", "text": "I ran from the bus, so where do I sign?", "variants": []}, {"who": "npc", "text": "Here. But the printer left a line that says sign up for something.", "audio": "assets/audio/l02/s1_02.mp3", "words": [{"text": "Here", "start": 0.1, "end": 0.425}, {"text": "But", "start": 1.325, "end": 1.562}, {"text": "the", "start": 1.613, "end": 1.75}, {"text": "printer", "start": 1.75, "end": 2.2}, {"text": "left", "start": 2.2, "end": 2.538}, {"text": "a", "start": 2.612, "end": 2.688}, {"text": "line", "start": 2.688, "end": 3.1}, {"text": "that", "start": 3.275, "end": 3.575}, {"text": "says", "start": 3.575, "end": 3.987}, {"text": "sign", "start": 4.037, "end": 4.412}, {"text": "up", "start": 4.412, "end": 4.638}, {"text": "for", "start": 4.638, "end": 4.912}, {"text": "something", "start": 4.912, "end": 5.487}]}, {"who": "you", "text": "It is confusing, so does that mean a club name?", "variants": []}, {"who": "npc", "text": "No, the template broke. Ignore it and write your name.", "audio": "assets/audio/l02/s1_03.mp3", "words": [{"text": "No", "start": 0.1, "end": 0.312}, {"text": "the", "start": 0.537, "end": 0.675}, {"text": "template", "start": 0.688, "end": 1.238}, {"text": "broke", "start": 1.275, "end": 1.7}, {"text": "Ignore", "start": 2.6, "end": 3.025}, {"text": "it", "start": 3.1, "end": 3.288}, {"text": "and", "start": 3.362, "end": 3.638}, {"text": "write", "start": 3.638, "end": 3.925}, {"text": "your", "start": 3.938, "end": 4.225}, {"text": "name", "start": 4.225, "end": 4.662}]}, {"who": "you", "text": "Actually I want two clubs, the choir and the robotics team.", "variants": []}, {"who": "npc", "text": "One Thursday club only. That is teenage life here, and every teenager knows it.", "audio": "assets/audio/l02/s1_04.mp3", "words": [{"text": "One", "start": 0.1, "end": 0.4}, {"text": "Thursday", "start": 0.4, "end": 1.038}, {"text": "club", "start": 1.05, "end": 1.425}, {"text": "only", "start": 1.512, "end": 1.962}, {"text": "That", "start": 2.862, "end": 3.15}, {"text": "is", "start": 3.163, "end": 3.375}, {"text": "teenage", "start": 3.375, "end": 3.862}, {"text": "life", "start": 3.9, "end": 4.263}, {"text": "here", "start": 4.263, "end": 4.638}, {"text": "and", "start": 4.975, "end": 5.213}, {"text": "every", "start": 5.287, "end": 5.65}, {"text": "teenager", "start": 5.662, "end": 6.25}, {"text": "knows", "start": 6.25, "end": 6.625}, {"text": "it", "start": 6.625, "end": 6.85}]}, {"who": "you", "text": "Two clubs on one Thursday is a real challenge for me.", "variants": []}, {"who": "npc", "text": "Two graduates quit in June, so two places opened. The choir attracts freshmen, and robotics is full.", "audio": "assets/audio/l02/s1_05.mp3", "words": [{"text": "Two", "start": 0.1, "end": 0.188}, {"text": "graduates", "start": 0.225, "end": 0.9}, {"text": "quit", "start": 0.9, "end": 1.188}, {"text": "in", "start": 1.262, "end": 1.462}, {"text": "June", "start": 1.462, "end": 1.913}, {"text": "so", "start": 2.1, "end": 2.325}, {"text": "two", "start": 2.35, "end": 2.45}, {"text": "places", "start": 2.475, "end": 2.987}, {"text": "opened", "start": 3.062, "end": 3.487}, {"text": "The", "start": 4.388, "end": 4.475}, {"text": "choir", "start": 4.475, "end": 4.925}, {"text": "attracts", "start": 5.0, "end": 5.513}, {"text": "freshmen", "start": 5.525, "end": 6.075}, {"text": "and", "start": 6.263, "end": 6.475}, {"text": "robotics", "start": 6.475, "end": 7.138}, {"text": "is", "start": 7.2, "end": 7.412}, {"text": "full", "start": 7.412, "end": 7.775}]}, {"who": "you", "text": "I prefer to keep both, so is there a solution before five?", "variants": []}, {"who": "npc", "text": "Form 12 moves a club to another day, and it needs two signatures by four tomorrow.", "audio": "assets/audio/l02/s1_06.mp3", "words": [{"text": "Form", "start": 0.1, "end": 0.5}, {"text": "12", "start": 0.5, "end": 0.85}, {"text": "moves", "start": 0.85, "end": 1.262}, {"text": "a", "start": 1.337, "end": 1.413}, {"text": "club", "start": 1.438, "end": 1.8}, {"text": "to", "start": 1.812, "end": 1.925}, {"text": "another", "start": 1.988, "end": 2.438}, {"text": "day", "start": 2.438, "end": 2.725}, {"text": "and", "start": 3.175, "end": 3.375}, {"text": "it", "start": 3.375, "end": 3.513}, {"text": "needs", "start": 3.55, "end": 4.0}, {"text": "two", "start": 4.05, "end": 4.138}, {"text": "signatures", "start": 4.138, "end": 4.95}, {"text": "by", "start": 4.963, "end": 5.213}, {"text": "four", "start": 5.213, "end": 5.55}, {"text": "tomorrow", "start": 5.55, "end": 6.05}]}, {"who": "you", "text": "Then which club do you recommend for a beginner like me?", "variants": []}, {"who": "npc", "text": "The choir. It is suitable for a beginner, and every generation sings there.", "audio": "assets/audio/l02/s1_07.mp3", "words": [{"text": "The", "start": 0.1, "end": 0.188}, {"text": "choir", "start": 0.188, "end": 0.688}, {"text": "It", "start": 1.6, "end": 1.675}, {"text": "is", "start": 1.712, "end": 1.913}, {"text": "suitable", "start": 1.962, "end": 2.513}, {"text": "for", "start": 2.513, "end": 2.763}, {"text": "a", "start": 2.763, "end": 2.8}, {"text": "beginner", "start": 2.812, "end": 3.375}, {"text": "and", "start": 3.65, "end": 3.875}, {"text": "every", "start": 3.938, "end": 4.312}, {"text": "generation", "start": 4.312, "end": 4.987}, {"text": "sings", "start": 4.987, "end": 5.338}, {"text": "there", "start": 5.338, "end": 5.713}]}, {"who": "you", "text": "I might be attracted to robots, but the choir is my home.", "variants": []}, {"who": "npc", "text": "Then write your name. The editor of the school paper wants a photo later.", "audio": "assets/audio/l02/s1_08.mp3", "words": [{"text": "Then", "start": 0.1, "end": 0.388}, {"text": "write", "start": 0.388, "end": 0.713}, {"text": "your", "start": 0.762, "end": 1.062}, {"text": "name", "start": 1.062, "end": 1.5}, {"text": "The", "start": 2.337, "end": 2.5}, {"text": "editor", "start": 2.6, "end": 3.075}, {"text": "of", "start": 3.163, "end": 3.337}, {"text": "the", "start": 3.337, "end": 3.475}, {"text": "school", "start": 3.475, "end": 3.862}, {"text": "paper", "start": 3.875, "end": 4.287}, {"text": "wants", "start": 4.287, "end": 4.7}, {"text": "a", "start": 4.775, "end": 4.862}, {"text": "photo", "start": 4.862, "end": 5.263}, {"text": "later", "start": 5.263, "end": 5.725}]}, {"who": "you", "text": "So the content of the form is only my name, right?", "variants": []}]}, {"no": 2, "name": "Twenty Minutes in Room 4", "short": "钥匙台", "place": "music block key desk, ground floor", "goal": "book a piano room and record a trial tape before Friday", "obstacle": "the youth choir has Room B, the ballet class takes Room 4 at six, and the key comes with a forty-yuan deposit", "npc": "Key Desk Clerk", "bg": "assets/bg/M02S2.webp", "lines": [{"who": "npc", "text": "Key desk. Make it quick, I lock up at six.", "audio": "assets/audio/l02/s2_01.mp3", "words": [{"text": "Key", "start": 0.101, "end": 0.241}, {"text": "desk", "start": 0.369, "end": 0.828}, {"text": "Make", "start": 1.875, "end": 2.092}, {"text": "it", "start": 2.117, "end": 2.207}, {"text": "quick", "start": 2.219, "end": 2.551}, {"text": "I", "start": 2.972, "end": 3.099}, {"text": "lock", "start": 3.214, "end": 3.406}, {"text": "up", "start": 3.444, "end": 3.571}, {"text": "at", "start": 3.622, "end": 3.724}, {"text": "six", "start": 3.776, "end": 4.082}]}, {"who": "you", "text": "I need a piano room for the choir trial tonight.", "variants": []}, {"who": "npc", "text": "The youth choir has Room B until seven, and the ballet class has Room 4 at six.", "audio": "assets/audio/l02/s2_02.mp3", "words": [{"text": "The", "start": 0.101, "end": 0.165}, {"text": "youth", "start": 0.178, "end": 0.42}, {"text": "choir", "start": 0.484, "end": 0.841}, {"text": "has", "start": 0.892, "end": 1.083}, {"text": "Room", "start": 1.121, "end": 1.364}, {"text": "B", "start": 1.389, "end": 1.568}, {"text": "until", "start": 1.683, "end": 1.989}, {"text": "seven", "start": 2.002, "end": 2.346}, {"text": "and", "start": 2.537, "end": 2.831}, {"text": "the", "start": 2.843, "end": 2.945}, {"text": "ballet", "start": 2.945, "end": 3.252}, {"text": "class", "start": 3.315, "end": 3.66}, {"text": "has", "start": 3.698, "end": 3.864}, {"text": "Room 4", "start": 3.902, "end": 4.502}, {"text": "at", "start": 4.54, "end": 4.667}, {"text": "six", "start": 4.718, "end": 5.05}]}, {"who": "you", "text": "Then give me any slot before six, because I am not picky.", "variants": []}, {"who": "npc", "text": "Room 4, four forty to five. Twenty minutes, and the key is your responsibility.", "audio": "assets/audio/l02/s2_03.mp3", "words": [{"text": "Room 4", "start": 0.101, "end": 0.701}, {"text": "four", "start": 0.93, "end": 1.236}, {"text": "forty", "start": 1.274, "end": 1.632}, {"text": "to", "start": 1.683, "end": 1.785}, {"text": "five", "start": 1.785, "end": 2.167}, {"text": "Twenty", "start": 3.163, "end": 3.508}, {"text": "minutes", "start": 3.546, "end": 3.903}, {"text": "and", "start": 4.133, "end": 4.413}, {"text": "the", "start": 4.426, "end": 4.541}, {"text": "key", "start": 4.554, "end": 4.783}, {"text": "is", "start": 4.936, "end": 5.051}, {"text": "your", "start": 5.064, "end": 5.204}, {"text": "responsibility", "start": 5.23, "end": 6.11}]}, {"who": "you", "text": "I will keep it in my bag and focus on one song.", "variants": []}, {"who": "npc", "text": "The advanced choir sings at eight, so book in advance next time.", "audio": "assets/audio/l02/s2_04.mp3", "words": [{"text": "The", "start": 0.101, "end": 0.19}, {"text": "advanced", "start": 0.254, "end": 0.688}, {"text": "choir", "start": 0.764, "end": 1.096}, {"text": "sings", "start": 1.147, "end": 1.44}, {"text": "at", "start": 1.453, "end": 1.555}, {"text": "eight", "start": 1.606, "end": 1.887}, {"text": "so", "start": 2.206, "end": 2.703}, {"text": "book", "start": 2.754, "end": 2.971}, {"text": "in", "start": 2.984, "end": 3.06}, {"text": "advance", "start": 3.098, "end": 3.545}, {"text": "next", "start": 3.621, "end": 3.889}, {"text": "time", "start": 3.902, "end": 4.234}]}, {"who": "you", "text": "I only need one room for tonight, not far in advance.", "variants": []}, {"who": "npc", "text": "Lose the key and you pay forty yuan. Write the title and topic here.", "audio": "assets/audio/l02/s2_05.mp3", "words": [{"text": "Lose", "start": 0.101, "end": 0.369}, {"text": "the", "start": 0.382, "end": 0.509}, {"text": "key", "start": 0.522, "end": 0.79}, {"text": "and", "start": 0.981, "end": 1.198}, {"text": "you", "start": 1.236, "end": 1.376}, {"text": "pay", "start": 1.389, "end": 1.581}, {"text": "forty", "start": 1.683, "end": 2.065}, {"text": "yuan", "start": 2.116, "end": 2.601}, {"text": "Write", "start": 3.622, "end": 3.903}, {"text": "the", "start": 3.941, "end": 4.043}, {"text": "title", "start": 4.043, "end": 4.528}, {"text": "and", "start": 4.566, "end": 4.719}, {"text": "topic", "start": 4.758, "end": 5.115}, {"text": "here", "start": 5.153, "end": 5.357}]}, {"who": "you", "text": "The title is \"Paper Boats\", and the topic is leaving home.", "variants": []}, {"who": "npc", "text": "Do not confuse the verses. An adult must be in the building.", "audio": "assets/audio/l02/s2_06.mp3", "words": [{"text": "Do", "start": 0.101, "end": 0.229}, {"text": "not", "start": 0.254, "end": 0.471}, {"text": "confuse", "start": 0.547, "end": 1.07}, {"text": "the", "start": 1.096, "end": 1.211}, {"text": "verses", "start": 1.211, "end": 1.721}, {"text": "An", "start": 2.806, "end": 2.908}, {"text": "adult", "start": 2.985, "end": 3.418}, {"text": "must", "start": 3.533, "end": 3.801}, {"text": "be", "start": 3.878, "end": 3.992}, {"text": "in", "start": 4.082, "end": 4.145}, {"text": "the", "start": 4.158, "end": 4.26}, {"text": "building", "start": 4.26, "end": 4.719}]}, {"who": "you", "text": "I am confused about the high note in the second line.", "variants": []}, {"who": "npc", "text": "Breathe low, then sing it twice. Our tuner is an expert at high notes.", "audio": "assets/audio/l02/s2_07.mp3", "words": [{"text": "Breathe", "start": 0.101, "end": 0.394}, {"text": "low", "start": 0.433, "end": 0.675}, {"text": "then", "start": 1.07, "end": 1.3}, {"text": "sing", "start": 1.377, "end": 1.555}, {"text": "it", "start": 1.606, "end": 1.683}, {"text": "twice", "start": 1.683, "end": 2.091}, {"text": "Our", "start": 3.189, "end": 3.355}, {"text": "tuner", "start": 3.367, "end": 3.814}, {"text": "is", "start": 3.903, "end": 4.082}, {"text": "an", "start": 4.082, "end": 4.184}, {"text": "expert", "start": 4.247, "end": 4.77}, {"text": "at", "start": 4.872, "end": 5.013}, {"text": "high", "start": 5.038, "end": 5.217}, {"text": "notes", "start": 5.306, "end": 5.638}]}, {"who": "you", "text": "Then an expert can show me where to breathe in that line.", "variants": []}, {"who": "npc", "text": "Extra noise is not allowed. I am the volunteer at the door tonight.", "audio": "assets/audio/l02/s2_08.mp3", "words": [{"text": "Extra", "start": 0.101, "end": 0.496}, {"text": "noise", "start": 0.496, "end": 0.828}, {"text": "is", "start": 0.879, "end": 1.058}, {"text": "not", "start": 1.07, "end": 1.313}, {"text": "allowed", "start": 1.351, "end": 1.772}, {"text": "I", "start": 2.844, "end": 2.87}, {"text": "am", "start": 3.023, "end": 3.061}, {"text": "the", "start": 3.099, "end": 3.189}, {"text": "volunteer", "start": 3.189, "end": 3.763}, {"text": "at", "start": 3.89, "end": 4.094}, {"text": "the", "start": 4.094, "end": 4.209}, {"text": "door", "start": 4.222, "end": 4.439}, {"text": "tonight", "start": 4.49, "end": 4.923}]}, {"who": "you", "text": "I am addicted to singing, so I will keep the noise down.", "variants": []}]}, {"no": 3, "name": "The Pitch Is Not Free at Seven", "short": "球场办公室", "place": "sports office window, beside the football pitch", "goal": "book the pitch for the class team and keep the choir place", "obstacle": "the pitch is taken at seven, the only free hour is five to six, and the choir starts at six thirty", "npc": "Sports Office Clerk", "bg": "assets/bg/M02S3.webp", "lines": [{"who": "npc", "text": "Sports office. Pitch bookings only, and I close at five.", "audio": "assets/audio/l02/s3_01.mp3", "words": [{"text": "Sports", "start": 0.102, "end": 0.623}, {"text": "office", "start": 0.636, "end": 1.209}, {"text": "Pitch", "start": 2.122, "end": 2.396}, {"text": "bookings", "start": 2.422, "end": 2.839}, {"text": "only", "start": 2.865, "end": 3.203}, {"text": "and", "start": 3.425, "end": 3.555}, {"text": "I", "start": 3.581, "end": 3.646}, {"text": "close", "start": 3.672, "end": 3.971}, {"text": "at", "start": 3.997, "end": 4.089}, {"text": "five", "start": 4.115, "end": 4.609}]}, {"who": "you", "text": "I need the pitch on Thursday at seven for my class team.", "variants": []}, {"who": "npc", "text": "Seven is gone. The year two team has it until eight.", "audio": "assets/audio/l02/s3_02.mp3", "words": [{"text": "Seven", "start": 0.102, "end": 0.571}, {"text": "is", "start": 0.597, "end": 0.727}, {"text": "gone", "start": 0.753, "end": 1.183}, {"text": "The", "start": 2.083, "end": 2.201}, {"text": "year", "start": 2.227, "end": 2.448}, {"text": "two", "start": 2.474, "end": 2.695}, {"text": "team", "start": 2.721, "end": 3.008}, {"text": "has", "start": 3.034, "end": 3.255}, {"text": "it", "start": 3.281, "end": 3.372}, {"text": "until", "start": 3.398, "end": 3.711}, {"text": "eight", "start": 3.737, "end": 4.063}]}, {"who": "you", "text": "So when is it free, because we only need one hour?", "variants": []}, {"who": "npc", "text": "Five to six is free, but you must clean up by six ten.", "audio": "assets/audio/l02/s3_03.mp3", "words": [{"text": "Five", "start": 0.102, "end": 0.376}, {"text": "to", "start": 0.389, "end": 0.467}, {"text": "six", "start": 0.493, "end": 0.779}, {"text": "is", "start": 0.805, "end": 0.935}, {"text": "free", "start": 0.961, "end": 1.313}, {"text": "but", "start": 1.508, "end": 1.678}, {"text": "you", "start": 1.691, "end": 1.795}, {"text": "must", "start": 1.821, "end": 2.055}, {"text": "clean", "start": 2.068, "end": 2.342}, {"text": "up", "start": 2.368, "end": 2.485}, {"text": "by", "start": 2.498, "end": 2.641}, {"text": "six", "start": 2.667, "end": 2.98}, {"text": "ten", "start": 3.006, "end": 3.344}]}, {"who": "you", "text": "Five to six works, because my choir starts at six thirty.", "variants": []}, {"who": "npc", "text": "The choir freshman with the full schedule. You are responsible for the keys.", "audio": "assets/audio/l02/s3_04.mp3", "words": [{"text": "The", "start": 0.102, "end": 0.258}, {"text": "choir", "start": 0.284, "end": 0.649}, {"text": "freshman", "start": 0.675, "end": 1.17}, {"text": "with", "start": 1.183, "end": 1.326}, {"text": "the", "start": 1.352, "end": 1.469}, {"text": "full", "start": 1.482, "end": 1.73}, {"text": "schedule", "start": 1.756, "end": 2.316}, {"text": "You", "start": 3.242, "end": 3.464}, {"text": "are", "start": 3.477, "end": 3.607}, {"text": "responsible", "start": 3.62, "end": 4.388}, {"text": "for", "start": 4.414, "end": 4.557}, {"text": "the", "start": 4.57, "end": 4.674}, {"text": "keys", "start": 4.701, "end": 5.26}]}, {"who": "you", "text": "I want to be responsible for the pitch as well, not just the keys.", "variants": []}, {"who": "npc", "text": "Being responsible means the keys, the nets, and good behaviour.", "audio": "assets/audio/l02/s3_05.mp3", "words": [{"text": "Being", "start": 0.102, "end": 0.402}, {"text": "responsible", "start": 0.415, "end": 1.105}, {"text": "means", "start": 1.131, "end": 1.391}, {"text": "the", "start": 1.417, "end": 1.534}, {"text": "keys", "start": 1.56, "end": 2.003}, {"text": "the", "start": 2.172, "end": 2.29}, {"text": "nets", "start": 2.316, "end": 2.654}, {"text": "and", "start": 2.862, "end": 3.032}, {"text": "good", "start": 3.058, "end": 3.24}, {"text": "behaviour", "start": 3.253, "end": 3.917}]}, {"who": "you", "text": "Then my team can clean up and carry the cones back to the shed.", "variants": []}, {"who": "npc", "text": "Cones and nets, and the shed key comes back to me by six.", "audio": "assets/audio/l02/s3_06.mp3", "words": [{"text": "Cones", "start": 0.102, "end": 0.48}, {"text": "and", "start": 0.493, "end": 0.571}, {"text": "nets", "start": 0.597, "end": 0.909}, {"text": "and", "start": 1.105, "end": 1.235}, {"text": "the", "start": 1.261, "end": 1.352}, {"text": "shed", "start": 1.365, "end": 1.652}, {"text": "key", "start": 1.678, "end": 1.834}, {"text": "comes", "start": 1.86, "end": 2.146}, {"text": "back", "start": 2.172, "end": 2.42}, {"text": "to", "start": 2.433, "end": 2.524}, {"text": "me", "start": 2.55, "end": 2.68}, {"text": "by", "start": 2.706, "end": 2.836}, {"text": "six", "start": 2.862, "end": 3.396}]}, {"who": "you", "text": "Weak movement is why we need the practice, obviously.", "variants": []}, {"who": "npc", "text": "Fine. Five to six, no studs, and one adult stays on the grass.", "audio": "assets/audio/l02/s3_07.mp3", "words": [{"text": "Fine", "start": 0.102, "end": 0.649}, {"text": "Five", "start": 1.55, "end": 1.797}, {"text": "to", "start": 1.823, "end": 1.901}, {"text": "six", "start": 1.927, "end": 2.305}, {"text": "no", "start": 2.487, "end": 2.643}, {"text": "studs", "start": 2.669, "end": 3.099}, {"text": "and", "start": 3.255, "end": 3.411}, {"text": "one", "start": 3.438, "end": 3.62}, {"text": "adult", "start": 3.646, "end": 3.971}, {"text": "stays", "start": 3.997, "end": 4.31}, {"text": "on", "start": 4.336, "end": 4.427}, {"text": "the", "start": 4.453, "end": 4.531}, {"text": "grass", "start": 4.557, "end": 5.052}]}, {"who": "you", "text": "What about the form for the club move, and does one adult stay?", "variants": []}, {"who": "npc", "text": "Form 12, office by Friday at four, signed by both leaders.", "audio": "assets/audio/l02/s3_08.mp3", "words": [{"text": "Form", "start": 0.102, "end": 0.454}, {"text": "12", "start": 0.48, "end": 0.883}, {"text": "office", "start": 1.092, "end": 1.404}, {"text": "by", "start": 1.43, "end": 1.586}, {"text": "Friday", "start": 1.613, "end": 1.99}, {"text": "at", "start": 2.016, "end": 2.12}, {"text": "four", "start": 2.146, "end": 2.524}, {"text": "signed", "start": 2.68, "end": 3.006}, {"text": "by", "start": 3.019, "end": 3.136}, {"text": "both", "start": 3.162, "end": 3.422}, {"text": "leaders", "start": 3.448, "end": 3.982}]}, {"who": "you", "text": "Then I have one day to find two signatures.", "variants": []}]}], "words": [{"word": "actually", "pos": "adv.", "zh": "事实上；的确", "core": true}, {"word": "challenge", "pos": "n. & vt.", "zh": "挑战；艰巨任务；怀疑；向……挑战", "core": true}, {"word": "confusing", "pos": "adj.", "zh": "难以理解的；不清楚的", "core": true}, {"word": "focus on", "pos": "", "zh": "集中；特别关注", "core": true}, {"word": "freshman", "pos": "n.", "zh": "（大学或高中）一年级新生", "core": true}, {"word": "prefer", "pos": "vt.", "zh": "较喜欢", "core": true}, {"word": "quit", "pos": "vi. & vt.", "zh": "停止；戒掉；离开（工作职位、学校等）", "core": true}, {"word": "recommend", "pos": "vt.", "zh": "建议；推荐；介绍", "core": true}, {"word": "responsibility", "pos": "n.", "zh": "责任；义务", "core": true}, {"word": "schedule", "pos": "n. & vt.", "zh": "工作计划；日程安排；安排；预定", "core": true}, {"word": "solution", "pos": "n.", "zh": "解决办法；答案", "core": true}, {"word": "suitable for", "pos": "", "zh": "对……适合的", "core": true}, {"word": "addict", "pos": "n.", "zh": "对……入迷的人；吸毒成瘾的人", "core": false}, {"word": "addicted", "pos": "adj.", "zh": "有瘾的；上瘾的；入迷的", "core": false}], "bgm": [{"src": "assets/audio/bgm/01_focus_piano.mp3", "title": "专注 · 钢琴"}, {"src": "assets/audio/bgm/02_focus_guitar.mp3", "title": "专注 · 吉他"}, {"src": "assets/audio/bgm/03_focus_strings.mp3", "title": "专注 · 弦乐"}, {"src": "assets/audio/bgm/04_melancholy_piano.mp3", "title": "淡悲 · 钢琴"}, {"src": "assets/audio/bgm/05_melancholy_guitar.mp3", "title": "淡悲 · 吉他"}, {"src": "assets/audio/bgm/06_melancholy_ensemble.mp3", "title": "淡悲 · 合奏"}, {"src": "assets/audio/bgm/07_melancholy_strings.mp3", "title": "淡悲 · 弦乐"}]};
 (function(){
@@ -328,6 +362,7 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
     .filter(t => t && (typeof t === "string" ? t : t.src))
     .map(t => typeof t === "string" ? {src:t, title:""} : t);
   const BGM_VOL = 0.07, BGM_DUCK = 0.028;
+  const ALL_LESSONS = [{"lesson": "L01", "title": "First Light on a Strange Campus", "file": "lesson01.html", "cover": "assets/bg/M01S1.webp"}, {"lesson": "L02", "title": "Two Clubs, One Thursday", "file": "lesson02.html", "cover": "assets/bg/M02S1.webp"}, {"lesson": "L03", "title": "The Body Keeps Score", "file": "lesson03.html", "cover": "assets/bg/M03S1.webp"}, {"lesson": "L04", "title": "Rehearsal Room Roulette", "file": "lesson04.html", "cover": "assets/bg/M04S1.webp"}, {"lesson": "L05", "title": "Borrowed Tongues", "file": "lesson05.html", "cover": "assets/bg/M05S1.webp"}, {"lesson": "L06", "title": "The Silence Between Gestures", "file": "lesson06.html", "cover": "assets/bg/M06S1.webp"}, {"lesson": "L07", "title": "The Price of Everything", "file": "lesson07.html", "cover": "assets/bg/M07S1.webp"}, {"lesson": "L08", "title": "Salt, Smoke and Stories", "file": "lesson08.html", "cover": "assets/bg/M08S1.webp"}, {"lesson": "L09", "title": "Sleep Is a Skill", "file": "lesson09.html", "cover": "assets/bg/M09S1.webp"}, {"lesson": "L10", "title": "The First Sixty Seconds", "file": "lesson10.html", "cover": "assets/bg/M10S1.webp"}, {"lesson": "L11", "title": "Signal Lost", "file": "lesson11.html", "cover": "assets/bg/M11S1.webp"}, {"lesson": "L12", "title": "Ask the Exhibit", "file": "lesson12.html", "cover": "assets/bg/M12S1.webp"}];
   bgm.removeAttribute("loop");
   bgm.volume = BGM_VOL;
   let bgmOrder = [], bgmPos = 0, bgmCurrent = -1, bgmDuck = false;
@@ -337,7 +372,9 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
   let scene = 0, idx = 0, started = false, auto = false, bgmOn = false;
   let audio = null, audioCtx = null, analyser = null, source = null, dataArr = null;
   let raf = 0, mouthOpen = 0, pulseUntil = 0, lastWord = -1;
-  let micCtrl = null, micToken = 0, listening = false;
+  let micCtrl = null, micToken = 0, listening = false, recordingOnly = false;
+  let blindOn = false;
+  try { blindOn = localStorage.getItem("me2d.blindAll") === "1"; } catch(e){}
   let autoTimer = 0, speakSeq = 0;
   let useUserVoice = localStorage.getItem("me2d.useUserVoice") !== "0";
   let micRecorder = null, micStream = null, micChunks = [], micRecKey = "";
@@ -545,12 +582,29 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
     actor.style.setProperty("--mw", c.mw + "%");
     actor.style.setProperty("--mh", c.mh + "%");
     const img = el("actorImg");
+    if (el("actorInitial")) el("actorInitial").textContent = String(s.npc || "?").charAt(0).toUpperCase();
+    if (el("actorName")) el("actorName").textContent = s.npc || "";
     if (img.getAttribute("src") !== c.img){
       actor.classList.add("out");
+      actor.classList.remove("no-img");
       setTimeout(()=>{ img.src = c.img; img.alt = s.npc; actor.classList.remove("out"); }, 150);
     }
   }
 
+  function applyBlind(on, quiet){
+    blindOn = !!on;
+    const line = el("line");
+    if (line) line.classList.toggle("blind", blindOn);
+    const b = el("blindBtn");
+    if (b){
+      b.setAttribute("aria-pressed", blindOn ? "true" : "false");
+      b.textContent = blindOn ? "显示字幕" : "盲听";
+      b.title = blindOn ? "全站盲听已开：所有课都隐藏字幕" : "隐藏字幕，只靠听；全站所有课联动";
+      b.classList.toggle("on", blindOn);
+    }
+    if (blindOn && window.EnHance) window.EnHance.close();
+    if (!quiet){ try { localStorage.setItem("me2d.blindAll", blindOn ? "1" : "0"); } catch(e){} }
+  }
   function renderLine(autoplay){
     const s = curScene(), line = curLine(), c = castFor(s);
     window.__me2dLine = { line: line, lessonId: DATA.lesson, lessonTitle: DATA.title, scene: scene + 1, index: idx };
@@ -560,9 +614,8 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
     el("speaker").className = "speaker" + (line.who === "you" ? " you" : "");
     el("speakerRole").textContent = line.who === "you" ? "你的回答" : (c.cn || c.role || "");
     el("line").className = "line" + (line.who === "you" ? " you" : "");
-    el("line").classList.remove("blind");
-    if (el("blindBtn")) el("blindBtn").setAttribute("aria-pressed", "false");
     renderWords(line.text, line.who === "npc" ? line.words : null);
+    applyBlind(blindOn, true);
     if (el("practiceInput")) el("practiceInput").value = "";
     el("lineProgress").textContent = (idx+1) + " / " + s.lines.length;
     const done = (scene*16 + idx + 1) / 48 * 100;
@@ -643,7 +696,15 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
         }
       };
       rec.start(250);
-    }).catch(() => {});
+    }).catch(() => {
+      if (recordingOnly){
+        listening = false; recordingOnly = false; bgmDuckTo(false);
+        const mb = el("micBtn"); if (mb){ mb.classList.remove("listening"); mb.disabled = false; }
+        el("feedback").className = "feedback bad";
+        el("feedback").textContent = "无法访问麦克风。允许权限后重试，或直接输入文字提交。";
+        if (el("practiceInput")) el("practiceInput").focus();
+      }
+    });
   }
   function stopRecorder(){
     if (micRecorder){ try { if (micRecorder.state !== "inactive") micRecorder.stop(); } catch(e){} }
@@ -684,7 +745,45 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
     if (micCtrl){ try { micCtrl.stop(); } catch(e){} micCtrl = null; }
     bgmDuckTo(false);
     listening = false;
-    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; }
+    recordingOnly = false;
+    const b = el("micBtn"); if (b){ b.classList.remove("listening"); b.disabled = false; b.setAttribute("aria-label", "按住说话"); }
+  }
+  function startRecordOnly(){
+    const line = curLine();
+    if (!line) return;
+    if (!window.VoiceCheck || !VoiceCheck.recordingSupported()){
+      if (el("practiceInput")) el("practiceInput").focus();
+      el("feedback").className = "feedback bad";
+      el("feedback").textContent = "这台设备不能语音识别，也不能录音；直接用下面的输入框打英文，回车提交。";
+      toast("先用输入框练习，效果一样按句评分。");
+      return;
+    }
+    stopAudio();
+    bgmDuckTo(true);
+    listening = true;
+    recordingOnly = true;
+    micToken++;
+    const b = el("micBtn");
+    b.classList.add("listening");
+    b.setAttribute("aria-label", "结束录音");
+    el("feedback").className = "feedback";
+    el("feedback").textContent = "录音中……说完再点一次麦克风结束；可以先回放听自己的发音。";
+    el("live").textContent = "这台设备不支持自动转写，先录音回放，或在下面输入框提交文字。";
+    startRecorder(lineKey(line));
+  }
+  function finishRecordOnly(){
+    const line = curLine();
+    if (!line) return;
+    stopRecorder();
+    listening = false;
+    recordingOnly = false;
+    bgmDuckTo(false);
+    const b = el("micBtn");
+    b.classList.remove("listening");
+    b.setAttribute("aria-label", "按住说话");
+    el("feedback").className = "feedback ok";
+    el("feedback").textContent = "录音结束。正在回放你的声音；想评分就用下面的输入框提交文字。";
+    setTimeout(() => { if (started) playUserAnswer(line.text, line); }, 380);
   }
   function npcLineFor(line, at){
     if (line && line.who === "npc") return line;
@@ -750,20 +849,20 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
     applyVoiceResult(r, line);
   }
   function startMic(){
+    if (listening && recordingOnly){ finishRecordOnly(); return; }
     if (listening){ stopMic(); return; }
     const line = curLine();
     if (!line) return;
     stopAudio();
     if (!window.VoiceCheck || !VoiceCheck.supported()){
-      el("feedback").className = "feedback bad";
-      el("feedback").textContent = "这个浏览器不支持语音识别。用 Chrome / Edge 打开，或点“跳过”。";
+      startRecordOnly();
       return;
     }
     ensureCtx();
     bgmDuckTo(true);
     const token = ++micToken;
     listening = true;
-    startRecorder(lineKey(line));
+    recordingOnly = false;
     const b = el("micBtn"); b.classList.add("listening"); b.disabled = false;
     el("feedback").className = "feedback";
     el("feedback").textContent = "在听……说完停 1 秒会自动判分。";
@@ -776,7 +875,7 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
       },
       onResult: (r) => {
         if (token !== micToken) return;
-        listening = false; micCtrl = null;
+        listening = false; recordingOnly = false; micCtrl = null;
         stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening"); b.disabled = false;
@@ -784,12 +883,22 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
       },
       onError: (e) => {
         if (token !== micToken) return;
-        listening = false; micCtrl = null;
+        listening = false; recordingOnly = false; micCtrl = null;
         stopRecorder();
         bgmDuckTo(false);
         b.classList.remove("listening");
+        const msg = {
+          "not-allowed": "麦克风被拒绝。点地址栏的锁图标允许麦克风，再点一次。",
+          "service-not-allowed": "浏览器禁用了语音服务。用 Chrome / Edge，或直接输入文字提交。",
+          "audio-capture": "没有找到麦克风。检查系统输入设备，或直接输入文字提交。",
+          "network": "语音识别服务没连上。换 Chrome / Edge，或直接输入文字提交。",
+          "no-speech": "没听到声音。靠近麦克风再说一次，或直接输入文字提交。",
+          "unsupported": "这台浏览器不支持语音识别，已切到录音/文字模式。"
+        }[e] || ("没听清（" + e + "）。再点一次麦克风，或直接输入文字提交。");
         el("feedback").className = "feedback bad";
-        el("feedback").textContent = e === "not-allowed" ? "麦克风被拒绝。允许权限后重试，或点“跳过”。" : "没听清（" + e + "）。再点一次麦克风。";
+        el("feedback").textContent = msg;
+        if (["network", "not-allowed", "audio-capture", "service-not-allowed"].indexOf(e) >= 0 && el("practiceInput")) el("practiceInput").focus();
+        if (window.VoiceCheck && !VoiceCheck.supported() && el("practiceInput")) el("practiceInput").focus();
       }
     });
     if (!micCtrl){ listening = false; b.classList.remove("listening"); }
@@ -945,7 +1054,53 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
   }
   bgm.addEventListener("ended", () => { if (bgmOn) playNextBgm(); });
 
-  /* ---------- end ---------- */
+  /* ---------- end / course picker ---------- */
+  function readDone(){
+    try { return JSON.parse(localStorage.getItem("me2d.done.v1") || "{}") || {}; } catch(e){ return {}; }
+  }
+  function markDone(){
+    try {
+      const done = readDone();
+      done[DATA.lesson] = { ts: Date.now(), pass: stats.pass, npc: stats.npc };
+      localStorage.setItem("me2d.done.v1", JSON.stringify(done));
+    } catch(e){}
+  }
+  function nextLessonInfo(){
+    if (!ALL_LESSONS.length) return null;
+    const at = ALL_LESSONS.findIndex(l => l.lesson === DATA.lesson);
+    if (at >= 0 && ALL_LESSONS[at + 1]) return ALL_LESSONS[at + 1];
+    const done = readDone();
+    return ALL_LESSONS.find(l => l.lesson !== DATA.lesson && !done[l.lesson]) || ALL_LESSONS[0];
+  }
+  function renderPicker(){
+    const grid = el("pickerGrid");
+    if (!grid) return;
+    const done = readDone();
+    grid.innerHTML = ALL_LESSONS.map((l) => {
+      const isDone = !!done[l.lesson];
+      const cur = l.lesson === DATA.lesson;
+      const state = cur ? "正在上" : (isDone ? "已完成" : "");
+      return '<a class="picker-item' + (isDone ? " done" : "") + '" href="' + esc(l.file) + '" data-lesson="' + esc(l.lesson) + '">' +
+        (state ? '<em class="pk-state">' + state + '</em>' : '') +
+        (l.cover ? '<img src="' + esc(l.cover) + '" alt="" loading="lazy" decoding="async">' : '') +
+        '<b>' + esc(l.lesson) + '</b><strong>' + esc(l.title) + '</strong>' +
+        '<span>' + (isDone ? "本机已完成 · 可以再走一遍" : "3 场景 · 24 轮 · 45 分钟") + '</span></a>';
+    }).join("");
+  }
+  function openPicker(){
+    renderPicker();
+    const p = el("lessonPicker");
+    if (!p) return;
+    p.classList.add("show");
+    p.setAttribute("aria-hidden", "false");
+    const b = el("pickerClose"); if (b) b.focus();
+  }
+  function closePicker(){
+    const p = el("lessonPicker");
+    if (!p) return;
+    p.classList.remove("show");
+    p.setAttribute("aria-hidden", "true");
+  }
   function finish(){
     stopAudio(); stopMic();
     el("statNpc").textContent = stats.npc;
@@ -954,6 +1109,18 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
     auto = false;
     el("autoBtn").classList.remove("on");
     el("autoBtn").textContent = "▶ 自动";
+    markDone();
+    const next = nextLessonInfo();
+    const btn = el("nextLessonBtn");
+    if (next && btn){
+      btn.dataset.href = next.file;
+      btn.textContent = "下一课 " + next.lesson + " →";
+      el("endNext").innerHTML = "下一课是 <b>" + esc(next.lesson) + " · " + esc(next.title) + "</b>；也可以点“自选课程”挑一节。";
+    } else if (btn){
+      btn.textContent = "回到 L01 →";
+      btn.dataset.href = "lesson01.html";
+      el("endNext").textContent = "12 节都走完了。可以回 L01 再走一遍，或自选课程复盘。";
+    }
     el("end").classList.add("show");
     el("nextBtn").disabled = true;
   }
@@ -978,9 +1145,8 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
   el("prevBtn").onclick = back;
   el("replayBtn").onclick = playLine;
   function toggleBlind(){
-    const on = el("line").classList.toggle("blind");
-    if (on && window.EnHance) window.EnHance.close();
-    if (el("blindBtn")) { el("blindBtn").setAttribute("aria-pressed", on ? "true" : "false"); el("blindBtn").textContent = on ? "显示字幕" : "盲听"; }
+    applyBlind(!blindOn);
+    toast(blindOn ? "全站盲听已开启：所有课都隐藏字幕" : "全站盲听已关闭：恢复字幕");
   }
   if (el("blindBtn")) el("blindBtn").onclick = toggleBlind;
   el("speaker").onclick = toggleBlind;
@@ -1035,6 +1201,12 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
   el("tReset").onclick = () => resetTimer(45);
   el("againBtn").onclick = restart;
   el("closeEnd").onclick = () => el("end").classList.remove("show");
+  el("nextLessonBtn").onclick = (e) => { const h = e.currentTarget.dataset.href; if (h) location.href = h; };
+  el("pickLessonBtn").onclick = openPicker;
+  el("pickerClose").onclick = closePicker;
+  el("lessonPicker").onclick = (e) => { if (e.target === el("lessonPicker")) closePicker(); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePicker(); });
+  applyBlind(blindOn, true);
   document.addEventListener("keydown", (e) => {
     if (!started) { if (e.key === "Enter") start(); return; }
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
