@@ -180,3 +180,6 @@ body.film-open #bgm{opacity:0}
 @media (max-width:720px){
   .film-hint{white-space:normal;text-align:center;left:12px;right:12px}
 }
+@media (max-width:720px){
+  .film-hint{transform:none;width:auto}
+}
