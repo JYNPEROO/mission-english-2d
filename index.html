@@ -660,6 +660,58 @@
   .narr-step{background:rgba(255,255,255,.30)}
   .narr-step.active{background:rgba(255,255,255,.58)}
   .step p,.tools-head p,.tool-card p,.tool-note,.card .src,.section p,.narr-step p,.foot{color:#5F5548}
+
+  /* ── motion pass v2: card hover, press feedback, mobile-safe ── */
+  .card,.tool-card,.step,.go,.tool-go,.dock-cta,.dock-link{backface-visibility:hidden}
+  .card{
+    transition:transform .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s ease,border-color .34s ease;
+  }
+  .card:before{transition:width .34s cubic-bezier(.2,.8,.2,1),background .28s ease}
+  .card:after{
+    content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+    background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.45) 48%,transparent 68%);
+    transform:translateX(-130%); opacity:0; transition:transform .62s cubic-bezier(.2,.8,.2,1),opacity .2s;
+  }
+  .go,.tool-go{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+  .tool-card,.step{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease,background .3s ease}
+
+  @media (hover:hover){
+    .card:hover{
+      transform:translateY(-8px) scale(1.012);
+      border-color:#C9A97F;
+      box-shadow:0 28px 54px rgba(55,40,26,.18),0 4px 0 rgba(194,96,60,.08),inset 0 1px 0 #fff;
+    }
+    .card:hover:before{width:88px}
+    .card:hover:after{transform:translateX(130%); opacity:.8}
+    .card:hover .go{transform:translateX(4px)}
+    .tool-card:hover{
+      transform:translateY(-7px) scale(1.008);
+      border-color:#CDBFA8;
+      box-shadow:0 24px 44px rgba(60,50,35,.14),inset 0 1px 0 #fff;
+    }
+    .step:hover{transform:translateY(-4px);border-color:#D9C9B2;box-shadow:0 14px 28px rgba(55,40,26,.09)}
+    .dock-cta:hover{transform:translateY(-2px) scale(1.035)}
+  }
+
+  .card:active{transform:translateY(-2px) scale(.992)}
+  .tool-card:active{transform:scale(.99)}
+  .dock-cta:active{
+    transform:scale(.95);
+    box-shadow:0 3px 9px rgba(155,69,43,.24),inset 0 2px 8px rgba(80,30,15,.18);
+  }
+  .card .go:active,.tool-go:active,.dock-link:active{transform:scale(.94)}
+
+  @media (hover:none){
+    .card:hover{transform:none}
+    .card:active{transform:scale(.985);border-color:#C9A97F}
+    .tool-card:hover,.step:hover,.dock-cta:hover{transform:none}
+    .card:after{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card,.tool-card,.step,.go,.tool-go,.dock-cta,.dock-link{transition:none!important}
+    .card:hover,.tool-card:hover,.step:hover,.card:active,.tool-card:active,.dock-cta:hover,.dock-cta:active,.card .go:active,.tool-go:active,.dock-link:active{transform:none!important}
+    .card:after{display:none}
+  }
 </style>
 <link rel="stylesheet" href="en-hance.css?v=6">
 </head>
@@ -881,7 +933,7 @@
   </section>
 
   <p class="foot">语音识别使用浏览器 Web Speech API，建议 Chrome / Edge；首次需允许麦克风。<br>
-  内容与词表来自 <a href="../英语重置版_全七册/README.md">英语全七册</a>，人物与故事均为原创。</p>
+  内容与词表来自 <strong>MISSION ENGLISH · 12 节 2D 情景课</strong>，人物与故事均为原创。</p>
 </div>
 
 <script src="vendor/gsap.min.js"></script>
@@ -1165,17 +1217,30 @@
 
   /* ── 4. entrance + card reveal ── */
   function initEntrance(){
+    gsap.config({force3D:true});
     gsap.from('.hero .kicker, .hero h1, .hero .lead, .hero .hero-meta', {
-      y:22, autoAlpha:0, duration:.85, stagger:.08, ease:'power3.out'
+      y:30, autoAlpha:0, duration:.95, stagger:.1, ease:'power3.out'
     });
     if(window.ScrollTrigger){
+      gsap.utils.toArray('.section').forEach(function(sec){
+        gsap.from(sec,{y:26,autoAlpha:0,duration:.7,ease:'power3.out',clearProps:'transform',
+          scrollTrigger:{trigger:sec,start:'top 91%',once:true}});
+      });
       gsap.utils.toArray('.card').forEach(function(card,i){
-        gsap.from(card,{y:22,autoAlpha:0,duration:.6,ease:'power2.out',
-          scrollTrigger:{trigger:card,start:'top 92%',once:true},delay:(i%3)*0.04});
+        gsap.from(card,{y:38,scale:.97,autoAlpha:0,duration:.72,ease:'power3.out',clearProps:'transform',
+          scrollTrigger:{trigger:card,start:'top 90%',once:true},delay:(i%3)*0.07});
       });
       gsap.utils.toArray('.step').forEach(function(step,i){
-        gsap.from(step,{y:16,autoAlpha:0,duration:.55,ease:'power2.out',
-          scrollTrigger:{trigger:step,start:'top 94%',once:true},delay:i*0.04});
+        gsap.from(step,{y:24,autoAlpha:0,duration:.62,ease:'power3.out',clearProps:'transform',
+          scrollTrigger:{trigger:step,start:'top 94%',once:true},delay:i*0.06});
+      });
+      gsap.utils.toArray('.tool-card').forEach(function(card,i){
+        gsap.from(card,{y:26,autoAlpha:0,duration:.62,ease:'power3.out',clearProps:'transform',
+          scrollTrigger:{trigger:card,start:'top 92%',once:true},delay:i*0.07});
+      });
+      gsap.utils.toArray('.rail-head').forEach(function(head){
+        gsap.from(head,{y:22,autoAlpha:0,duration:.7,ease:'power3.out',clearProps:'transform',
+          scrollTrigger:{trigger:head,start:'top 92%',once:true}});
       });
     }
   }
