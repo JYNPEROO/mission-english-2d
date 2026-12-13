@@ -1088,6 +1088,7 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
     }).join("");
   }
   function openPicker(){
+    if (window.EnHance) window.EnHance.close();
     renderPicker();
     const p = el("lessonPicker");
     if (!p) return;
@@ -1102,6 +1103,7 @@ const DATA = {"id": "M10", "lesson": "L10", "title": "The First Sixty Seconds", 
     p.setAttribute("aria-hidden", "true");
   }
   function finish(){
+    if (window.EnHance) window.EnHance.close();
     stopAudio(); stopMic();
     el("statNpc").textContent = stats.npc;
     el("statPass").textContent = stats.pass;

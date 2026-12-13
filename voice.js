@@ -225,7 +225,7 @@
       if (opts.onError) opts.onError("start-failed");
       return null;
     }
-    maxTimer = setTimeout(function () { stop(); }, 30000);
+    maxTimer = setTimeout(function () { stop(); }, 16000);
 
     return { stop: stop, isDone: function () { return done; } };
   }

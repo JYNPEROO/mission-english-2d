@@ -1088,6 +1088,7 @@ const DATA = {"id": "M11", "lesson": "L11", "title": "Signal Lost", "theme": "ца
     }).join("");
   }
   function openPicker(){
+    if (window.EnHance) window.EnHance.close();
     renderPicker();
     const p = el("lessonPicker");
     if (!p) return;
@@ -1102,6 +1103,7 @@ const DATA = {"id": "M11", "lesson": "L11", "title": "Signal Lost", "theme": "ца
     p.setAttribute("aria-hidden", "true");
   }
   function finish(){
+    if (window.EnHance) window.EnHance.close();
     stopAudio(); stopMic();
     el("statNpc").textContent = stats.npc;
     el("statPass").textContent = stats.pass;

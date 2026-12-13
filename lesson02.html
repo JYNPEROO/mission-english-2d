@@ -1088,6 +1088,7 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
     }).join("");
   }
   function openPicker(){
+    if (window.EnHance) window.EnHance.close();
     renderPicker();
     const p = el("lessonPicker");
     if (!p) return;
@@ -1102,6 +1103,7 @@ const DATA = {"id": "M02", "lesson": "L02", "title": "Two Clubs, One Thursday", 
     p.setAttribute("aria-hidden", "true");
   }
   function finish(){
+    if (window.EnHance) window.EnHance.close();
     stopAudio(); stopMic();
     el("statNpc").textContent = stats.npc;
     el("statPass").textContent = stats.pass;
