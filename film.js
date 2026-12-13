@@ -304,6 +304,10 @@
     else $("filmLoading").classList.remove("on");
     if (view === "npc") { playVideo(npc); try { you.pause(); } catch (_) {} }
     else { playVideo(you); try { npc.pause(); } catch (_) {} }
+    var hint = document.querySelector(".film-hint");
+    if (hint) hint.textContent = view === "you"
+      ? "拖动画面看细节 · 选择一句接下去"
+      : "拖动画面看细节 · 点亮人物触发反应 · 选择一句接下去";
     if (view === "you") pauseLineAudio(); else playLineAudio();
     renderView(view);
   }
@@ -360,6 +364,7 @@
 
   function choose(text) {
     pauseLineAudio();
+    if (state.view !== "you") switchView("you");
     state.choiceLine = text;
     $("filmWho").textContent = "YOU";
     $("filmText").textContent = text;
